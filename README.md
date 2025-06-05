@@ -8,8 +8,8 @@ npm run dev
 
 Pour docker:
 
-docker:dev-build
-docker:dev
+npm run docker:dev-build
+npm run docker:dev
 
 Avant de push:
 
