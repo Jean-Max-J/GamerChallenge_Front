@@ -1,45 +1,39 @@
-import { defineConfig } from 'daisyui';
+import defineConfig from 'daisyui'
+import daisyui from 'daisyui'
 
 export default defineConfig({
-  themes: [
-    {
-      main: {
-        'color-scheme': 'light',
+  theme: {
+  daisyui: {
+    themes: [
+      {
+        main: {
+          'color-scheme': 'light',
+          'base-100': 'oklch(100% 0 0)',
+          'base-200': 'oklch(98% 0 0)',
+          'base-300': 'oklch(95% 0 0)',
+          'base-content': '#ffffff',
 
-        'base-100': 'oklch(100% 0 0)',
-        'base-200': 'oklch(98% 0 0)',
-        'base-300': 'oklch(95% 0 0)',
-        'base-content': 'oklch(21% 0.006 285.885)',
+          primary: '#350591',
+          'primary-content': 'oklch(93% 0.034 272.788)',
+          secondary: '#e2007a',
+          'secondary-content': 'oklch(94% 0.028 342.258)',
+          accent: '#3bf60d',
+          'accent-content': 'oklch(38% 0.063 188.416)',
+          neutral: '#1e0947',
+          'neutral-content': 'oklch(92% 0.004 286.32)',
+          info: 'oklch(74% 0.16 232.661)',
+          'info-content': 'oklch(29% 0.066 243.157)',
+          success: 'oklch(76% 0.177 163.223)',
+          'success-content': 'oklch(37% 0.077 168.94)',
+          warning: 'oklch(82% 0.189 84.429)',
+          'warning-content': 'oklch(41% 0.112 45.904)',
+          error: 'oklch(71% 0.194 13.428)',
+          'error-content': 'oklch(27% 0.105 12.094)',
 
-        primary: '#350591',
-        'primary-content': 'oklch(93% 0.034 272.788)',
-
-        secondary: '#e2007a',
-        'secondary-content': 'oklch(94% 0.028 342.258)',
-
-        accent: '#3bf60d',
-        'accent-content': 'oklch(38% 0.063 188.416)',
-
-        neutral: '#1e0947',
-        'neutral-content': 'oklch(92% 0.004 286.32)',
-
-        info: 'oklch(74% 0.16 232.661)',
-        'info-content': 'oklch(29% 0.066 243.157)',
-
-        success: 'oklch(76% 0.177 163.223)',
-        'success-content': 'oklch(37% 0.077 168.94)',
-
-        warning: 'oklch(82% 0.189 84.429)',
-        'warning-content': 'oklch(41% 0.112 45.904)',
-
-        error: 'oklch(71% 0.194 13.428)',
-        'error-content': 'oklch(27% 0.105 12.094)',
-
-        '--btn-font-family': '"Roboto", sans-serif',
-        '--rounded-box': '0.5rem',
-        '--rounded-btn': '0.5rem',
-        '--heading-font-family': '"Racing Sans One", cursive',
-      },
-    },
-  ],
-});
+          
+        },
+      },],
+  },
+},
+  plugins: [daisyui],
+})

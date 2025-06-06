@@ -1,3 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 @import "tailwindcss";
-/* @config "../../tailwind.config.js"; */
+@theme {
+    --font-heading: "Racing Sans One", cursive;
+    --font-roboto: "Roboto", sans-serif;
+    
+    --lr-gradient: linear-gradient(180deg, #350591 0%, #e2007a 100%);
+    --bt-gradient-lr: linear-gradient(180deg, #350591 0%, #e2007a 100%);
+    --tb-gradient: linear-gradient(180deg, #350591 0%, #e2007a 100%);
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 @plugin "daisyui";
