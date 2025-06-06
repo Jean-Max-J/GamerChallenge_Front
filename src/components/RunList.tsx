@@ -1,4 +1,4 @@
-import CardGame from './CardGame';
+import CardGame from './CardDefi';
 import games from '../data/games';
 
 export default function RunList() {
