@@ -3,15 +3,17 @@ import { useState } from "react";
 export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [message, setMessage] = useState('');
 
-    const handleSubmit = () => {
+    const handleAction = () => {
         console.log('connected');
+        setMessage('Connexion reussie : ' + email);
     }
     return (
         <div className="font-roboto h-full flex flex-col items-center bg-primary justify-center bg-transparent">
             <h1 className="mb-7 font-heading text-2xl font-bold" >Se connecter</h1>
 
-            <form className="flex flex-col" action={handleSubmit}>
+            <form className="flex flex-col" action={handleAction}>
                 <label htmlFor="email" className="text-white text-center font-medium">Identifiant</label>
                 <input type="text" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
 
@@ -22,6 +24,7 @@ export default function Login() {
             </form>
             <a href="/forgot-password" className="text-white hover:text-accent">Mot de passe oublié?</a>
             <a href="/register" className="text-white hover:text-accent">Pas encore inscrit?</a>
+            {message && <p className="text-center text-white mt-7">{message}</p>}
         </div>
     );
 }
