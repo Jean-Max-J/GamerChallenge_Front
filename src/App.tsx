@@ -1,16 +1,15 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 import { Login } from './pages/login';
-import Background from './ui/Background';
+import { Signup } from './pages/signup';
 
 function App() {
   return (
     <div className="w-screen h-screen">
-      <Background />
-      <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Login />} />
+          <Route path="/" />
+          <Route path="/se-connecter" element={<Login />} />
+          <Route path="/inscription" element={<Signup />} />
         </Routes>
-      </BrowserRouter>
     </div>
   );
 }
