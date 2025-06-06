@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 export default function NotFound() {
     const navigate = useNavigate();
     return (
-    <div className="font-roboto min-h-screen overflow-hidden flex flex-col items-center justify-center relative bg-gradient-to-br from-primary to-secondary p-4">
+    <div className="font-roboto h-screen overflow-hidden flex flex-col items-center justify-center relative bg-gradient-to-br from-primary to-secondary p-4">
 
       <div className="absolute w-[400px] h-[400px] bg-accent rounded-full blur-3xl opacity-50 animate-intensity z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
 
