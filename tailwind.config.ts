@@ -9,7 +9,7 @@ export default defineConfig({
         'base-100': 'oklch(100% 0 0)',
         'base-200': 'oklch(98% 0 0)',
         'base-300': 'oklch(95% 0 0)',
-        'base-content': 'oklch(21% 0.006 285.885)',
+        'base-content': '#ffffff',
 
         primary: '#350591',
         'primary-content': 'oklch(93% 0.034 272.788)',
@@ -34,11 +34,6 @@ export default defineConfig({
 
         error: 'oklch(71% 0.194 13.428)',
         'error-content': 'oklch(27% 0.105 12.094)',
-
-        '--btn-font-family': '"Roboto", sans-serif',
-        '--rounded-box': '0.5rem',
-        '--rounded-btn': '0.5rem',
-        '--heading-font-family': '"Racing Sans One", cursive',
       },
     },
   ],
