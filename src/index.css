@@ -9,6 +9,7 @@
     --lr-gradient: linear-gradient(180deg, #350591 0%, #e2007a 100%);
     --bt-gradient-lr: linear-gradient(180deg, #350591 0%, #e2007a 100%);
     --tb-gradient: linear-gradient(180deg, #350591 0%, #e2007a 100%);
+
 }
 @tailwind base;
 @tailwind components;
