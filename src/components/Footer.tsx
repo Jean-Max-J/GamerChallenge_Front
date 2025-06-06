@@ -19,10 +19,10 @@ export default function Footer() {
           Jeux
         </NavLink>
         <NavLink to="/" className={`col-start-2 sm:col-start-3 row-start-2 ${style.hover}`}>
-          Challenges
+          Jeux populaires
         </NavLink>
-        <NavLink to="/" className={`col-start-1 sm:col-start-2 row-start-3 ${style.hover}`}>
-          A propos
+        <NavLink to="/" className={`col-start-1 lg:col-start-2 row-start-3 ${style.hover}`}>
+          Challenges
         </NavLink>
         <NavLink to="/" className={`col-start-2 sm:col-start-3 row-start-4 ${style.hover}`}>
           Contact
@@ -31,13 +31,13 @@ export default function Footer() {
           Crée par...
         </span>
         <NavLink to="/" className={`col-start-4 sm:col-start-5 row-start-4 ${style.hover}`}>
-          Confidentialités
+          A propos
         </NavLink>
         <NavLink to="/" className={`col-start-5 sm:col-start-6 row-start-3 ${style.hover}`}>
-          Mentions <span className="hidden sm:inline">Légales</span>
+          Confidentialités
         </NavLink>
         <NavLink to="/" className={`col-start-4 sm:col-start-5 row-start-2 ${style.hover}`}>
-          Jeux populaires
+          Mentions <span className="hidden sm:inline">Légales</span>
         </NavLink>
         <span
           className={`col-start-3 sm:col-start-4 row-start-3 ${style.gamerChallenges} pointer-events-none`}
