@@ -1,4 +1,4 @@
-export function Signup() {
+export default function Signup() {
     return (
         <div className="font-roboto flex flex-col h-full items-center bg-primary justify-center bg-transparent">
             <h1 className="mb-7 font-heading text-2xl font-bold">Inscription</h1>

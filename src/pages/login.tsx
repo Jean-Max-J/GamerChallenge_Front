@@ -1,4 +1,4 @@
-export function Login() {
+export default function Login() {
     return (
         <div className="font-roboto h-full flex flex-col items-center bg-primary justify-center bg-transparent">
             <h1 className="mb-7 font-heading text-2xl font-bold" >Se connecter</h1>
