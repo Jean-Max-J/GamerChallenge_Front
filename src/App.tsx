@@ -1,13 +1,12 @@
 import './App.css';
-import CardGame from './components/card';
-
+import RunList from './components/RunList';
 import Background from './ui/Background';
 
 function App() {
      return (
-        <>
+        <div className="w-screen h-screen">
         <Background />
-<CardGame/>   </>  )
+<RunList />   </div>  )
 
 }
 export default App;
