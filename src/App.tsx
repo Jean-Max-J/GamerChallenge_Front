@@ -1,10 +1,13 @@
 import './App.css';
 import CardGame from './components/card';
 
+import Background from './ui/Background';
 
 function App() {
      return (
-<CardGame/>     )
+        <>
+        <Background />
+<CardGame/>   </>  )
 
 }
 export default App;
