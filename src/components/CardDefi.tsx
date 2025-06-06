@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
-import games from '../data/games';
 
-export default function CardGame({title,defi,rating,pseudo,videolink,image,avatar}:CardGameProps) {
+export default function CardDefi({title,defi,rating,pseudo,videolink,image,avatar}:CardGameProps) {
   function genererChaineAleatoire(longueur: number): string {
     const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     let resultat = "";
