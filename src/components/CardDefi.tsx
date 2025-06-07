@@ -23,41 +23,41 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
         />
       </figure>
 
-      <div className="card-body">
-        <div className="flex flex-grow ">
-          <div className='flex flex-grow flex-col'>
-            <h2 className="card-title">{title}</h2>
+      <div className=" card-body">
+        <div className="flex flex-grow gap-4 ">
+          <div className='flex flex-grow flex-col  '>
+            <h2 className="card-title ">{title}</h2>
             <p>{defi}</p>
             <div className="rating">
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="1 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="2 star"
                 
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="3 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="4 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="5 star"
               />
             </div>
