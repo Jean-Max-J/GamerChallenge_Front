@@ -13,8 +13,6 @@ export default function Signup() {
     const [message, setMessage] = useState('');
 
     const handleAction = () => {
-        console.log("action");
-        console.log(formData);
         setMessage('Inscription reussie : ' + formData.email);
     }
 
@@ -32,24 +30,24 @@ export default function Signup() {
                 <div className="flex flex-col sm:flex-row sm:gap-7">
                     <div className="LeftPart flex flex-col">
                     <label htmlFor="name" className="text-center font-medium hidden sm:inline-block">Nom</label>
-                    <input type="text" placeholder="Nom" onChange={handleChange} name="name" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                    <input type="text" placeholder="Nom" onChange={handleChange} name="name" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                     <label htmlFor="firstname" className="text-center font-medium hidden sm:inline-block">Prénom</label>
-                    <input type="text" placeholder="Prénom" onChange={handleChange} name="firstname" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                    <input type="text" placeholder="Prénom" onChange={handleChange} name="firstname" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                     <label htmlFor="username" className="text-center font-medium hidden sm:inline-block">Pseudo</label>
-                    <input type="text" placeholder="Pseudo" onChange={handleChange} name="username" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                    <input type="text" placeholder="Pseudo" onChange={handleChange} name="username" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
                     </div>
 
                     <div className="RightPart flex flex-col">
                     <label htmlFor="email" className="text-center font-medium hidden sm:inline-block">Email</label>
-                    <input type="email" placeholder="Email" onChange={handleChange} name="email" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                    <input type="email" placeholder="Email" onChange={handleChange} name="email" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                     <label htmlFor="password" className="text-center font-medium hidden sm:inline-block">Mot de passe</label>
-                    <input type="password" placeholder="Mot de passe" onChange={handleChange} name="password" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                    <input type="password" placeholder="Mot de passe" onChange={handleChange} name="password" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                     <label htmlFor="passwordConfirm" className="text-center font-medium hidden sm:inline-block">Confirmer le mot de passe</label>
-                    <input type="password" placeholder="Confirmer le mot de passe" onChange={handleChange} name="passwordConfirm" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                    <input type="password" placeholder="Confirmer le mot de passe" onChange={handleChange} name="passwordConfirm" className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
                     </div>
                 </div>
 

@@ -6,7 +6,6 @@ export default function Login() {
     const [message, setMessage] = useState('');
 
     const handleAction = () => {
-        console.log('connected');
         setMessage('Connexion reussie : ' + email);
     }
     return (
@@ -15,10 +14,10 @@ export default function Login() {
 
             <form className="flex flex-col" action={handleAction}>
                 <label htmlFor="email" className="text-white text-center font-medium">Identifiant</label>
-                <input type="text" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                <input type="text" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                 <label htmlFor="password" className="text-white text-center font-medium">Mot de passe</label>
-                <input type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} className="bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 text-center mb-7 hover:border-accent hover:border-2 text-left"/>
+                <input type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} className="bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                 <button type="submit" className="text-white bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer">Se connecter</button>
             </form>
