@@ -7,6 +7,7 @@
     --font-roboto: "Roboto", sans-serif;
     
     --lr-gradient: linear-gradient(to right, #350591 0%, #e2007a 100%);
+    --lr-gradient: linear-gradient(to left,  transparent 0%, #e2007a 100%);
     --bt-gradient-lr: linear-gradient(180deg, #350591 0%, #e2007a 100%);
     --tb-gradient: linear-gradient(to bottom, #e2007a 0%, transparent 100%);
 }
@@ -14,3 +15,5 @@
 @tailwind components;
 @tailwind utilities;
 @plugin "daisyui";
+
+

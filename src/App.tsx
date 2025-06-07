@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router';
 import { Login } from './pages/login';
 import { Signup } from './pages/signup';
 import Header from './components/Header/Header';
+import Footer from './components/Footer';
+
 
 function App() {
   return (
@@ -14,6 +16,12 @@ function App() {
           <Route path="/inscription" element={<Signup />} />
         </Routes>
       </main>
+      <Routes>
+        <Route path="/" />
+        <Route path="/se-connecter" element={<Login />} />
+        <Route path="/inscription" element={<Signup />} />
+      </Routes>
+      <Footer />
     </div>
   );
 }
