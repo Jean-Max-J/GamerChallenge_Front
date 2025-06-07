@@ -10,9 +10,9 @@ import DetailsJeu from './pages/[slugJeu]';
 
 function App() {
   return (
-    <div className="w-full h-screen">
+    <div className="w-full">
       <Header />
-      <main className="overflow-y-auto h-screen">
+      <main className="min-h-screen flex justify-around flex-col">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/se-connecter" element={<Login />} />
