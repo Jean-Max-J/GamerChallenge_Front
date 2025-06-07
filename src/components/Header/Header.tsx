@@ -6,7 +6,7 @@ export default function Header() {
   const isMobile = useIsMobile();
 
   return (
-    <header className="w-screen bg-[#e2007a] h-10 ">
+    <header className="w-screen bg-[#e2007a] h-10 mb-10">
       {isMobile ? <BurgerMenu /> : <NavLinks />}
     </header>
   );
