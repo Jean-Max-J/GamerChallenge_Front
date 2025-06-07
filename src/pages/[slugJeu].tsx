@@ -72,19 +72,83 @@ export default function DetailsJeu() {
           </p>
         </section>
       </div>
-      <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)]">
-        <ul className="w-full px-30 py-2">
+      <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)] overflow-y-auto max-md:text-center">
+        <ul className="w-full lg:px-30 py-2 px-4 ">
           <li className="border-b border-white py-2">
-            <article className="flex flex-row justify-between items-center">
-              <div className="w-1/3">
+            <article className="flex max-md:flex-col flex-row justify-between items-center">
+              <div className="sm:w-1/3 max-md:my-2">
                 <h2>{jeu.defi}</h2>
                 <span>{jeu.defi}</span>
               </div>
-              <div className="flex flex-row justify-around w-1/3">
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>Ratings</span>
                 <span>{jeu.pseudo}</span>
               </div>
-              <div className="flex flex-row justify-around w-1/3">
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>99 Participants</span>
+                <span>99 Votes</span>
+              </div>
+            </article>
+          </li>
+          <li className="border-b border-white py-2">
+            <article className="flex max-md:flex-col flex-row justify-between items-center">
+              <div className="sm:w-1/3 max-md:my-2">
+                <h2>{jeu.defi}</h2>
+                <span>{jeu.defi}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>Ratings</span>
+                <span>{jeu.pseudo}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>99 Participants</span>
+                <span>99 Votes</span>
+              </div>
+            </article>
+          </li>
+          <li className="border-b border-white py-2">
+            <article className="flex max-md:flex-col flex-row justify-between items-center">
+              <div className="sm:w-1/3 max-md:my-2">
+                <h2>{jeu.defi}</h2>
+                <span>{jeu.defi}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>Ratings</span>
+                <span>{jeu.pseudo}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>99 Participants</span>
+                <span>99 Votes</span>
+              </div>
+            </article>
+          </li>
+          <li className="border-b border-white py-2">
+            <article className="flex max-md:flex-col flex-row justify-between items-center">
+              <div className="sm:w-1/3 max-md:my-2">
+                <h2>{jeu.defi}</h2>
+                <span>{jeu.defi}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>Ratings</span>
+                <span>{jeu.pseudo}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>99 Participants</span>
+                <span>99 Votes</span>
+              </div>
+            </article>
+          </li>
+          <li className="border-b border-white py-2">
+            <article className="flex max-md:flex-col flex-row justify-between items-center">
+              <div className="sm:w-1/3 max-md:my-2">
+                <h2>{jeu.defi}</h2>
+                <span>{jeu.defi}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <span>Ratings</span>
+                <span>{jeu.pseudo}</span>
+              </div>
+              <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>99 Participants</span>
                 <span>99 Votes</span>
               </div>
