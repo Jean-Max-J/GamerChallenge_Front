@@ -1,9 +1,11 @@
 import { Route, Routes } from 'react-router';
+import Login from './pages/login';
+import Signup from './pages/signup';
+import NotFound from './pages/404';
 import { Login } from './pages/login';
 import { Signup } from './pages/signup';
 import Header from './components/Header/Header';
 import Footer from './components/Footer';
-
 
 function App() {
   return (
@@ -14,6 +16,7 @@ function App() {
           <Route path="/" />
           <Route path="/se-connecter" element={<Login />} />
           <Route path="/inscription" element={<Signup />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Routes>
