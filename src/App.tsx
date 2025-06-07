@@ -6,17 +6,19 @@ import ChallengeCreation from './pages/challengeCreation';
 import { Home } from './pages/home';
 import Header from './components/Header/Header';
 import Footer from './components/Footer';
+import DetailsJeu from './pages/[slugJeu]';
 
 function App() {
   return (
-    <div className="w-screen h-screen">
+    <div className="w-full h-screen">
       <Header />
-      <main className="h-[90%] overflow-scroll">
+      <main className="overflow-y-auto h-screen">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/se-connecter" element={<Login />} />
           <Route path="/inscription" element={<Signup />} />
           <Route path="/creer-un-defi" element={<ChallengeCreation />} />
+          <Route path="/jeux/:slugJeu" element={<DetailsJeu />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
