@@ -11,7 +11,7 @@ function App() {
   return (
     <div className="w-screen h-screen">
       <Header />
-      <main className="h-[90%]">
+      <main className="h-[90%] overflow-scroll">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/se-connecter" element={<Login />} />

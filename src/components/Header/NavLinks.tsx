@@ -3,7 +3,7 @@ import { useIsMobile } from '../../hooks/useIsMobile';
 
 const style = {
   inlineSpace:
-    'sm:px-4 hover:outline hover:outline-1 outline-[#1e0947] rounded active:scale-95 text-[#1e0947] text-shadow-[0_0_3px_#3bf60d] text-center',
+    'sm:px-4 hover:scale-110 hover:text-[#3bf60d] rounded active:scale-95 text-[#1e0947] text-shadow-[0_0_3px_#3bf60d] text-center',
 };
 
 export default function NavLinks() {
