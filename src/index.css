@@ -8,12 +8,12 @@
     
     --lr-gradient: linear-gradient(to right, #350591 0%, #e2007a 100%);
     --lr-gradient: linear-gradient(to left,  transparent 0%, #e2007a 100%);
-    --bt-gradient-lr: linear-gradient(180deg, #350591 0%, #e2007a 100%);
+    --bt-gradient-lr: linear-gradient(50deg, #e2007a 100%, transparent);
     --tb-gradient: linear-gradient(to bottom, #e2007a 0%, transparent 100%);
+    --bt-gradient: linear-gradient(to top, #e2007a 0%, transparent 100%);
+    --burger-gradient: linear-gradient(to top, #1e0947 0%, #e2007a 100%);
 }
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 @plugin "daisyui";
-
-

@@ -126,7 +126,7 @@ export default function Background() {
   }, []);
 
   return (
-    <div className="w-screen h-screen overflow-hidden absolute -z-1">
+    <div className="w-screen h-screen overflow-hidden fixed -z-1">
       {/* Fond d'écran */}
       <div style={style.gradientBackground} />
 
