@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.tsx';
@@ -8,8 +8,10 @@ import { BrowserRouter } from 'react-router';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <Background />
-      <App />
+      <Suspense fallback={<div>Chargement...</div>}>
+        <Background />
+        <App />
+      </Suspense>
     </BrowserRouter>
   </StrictMode>,
 );

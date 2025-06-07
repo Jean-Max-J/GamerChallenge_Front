@@ -17,3 +17,6 @@
 @tailwind components;
 @tailwind utilities;
 @plugin "daisyui";
+
+*{font-family: var(--font-roboto)}
+h1{font-family: var(--font-heading)}

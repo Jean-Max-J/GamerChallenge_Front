@@ -1,0 +1,97 @@
+import { useParams } from 'react-router';
+import { getGameBySlug } from '../services/data-placeholder';
+import { useState, useEffect } from 'react';
+import type { IGame } from '../data/games';
+
+export default function DetailsJeu() {
+  const { slugJeu } = useParams();
+  const [jeu, setJeu] = useState<IGame | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  //a voir pour refacto et mettre react query a la place
+  useEffect(() => {
+    async function fetchGame() {
+      if (!slugJeu) {
+        setError('Slug manquant');
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const gameData = await getGameBySlug(slugJeu);
+        setJeu(gameData);
+      } catch (err) {
+        setError(err + 'Erreur de fetch des donnée du jeu');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    fetchGame();
+  }, [slugJeu]);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  if (!jeu) {
+    return <div>No game data available</div>;
+  }
+
+  return (
+    <div className="flex justify-center flex-col">
+      <div className="mx-20 md:flex md:flex-row">
+        <aside className="flex-2/3">
+          <button className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg">
+            Proposer un défi
+          </button>
+          <img className="my-5" src={jeu.image} alt={jeu.title} />
+        </aside>
+        <section className="flex-4/3">
+          <div className="flex flex-col text-center mb-5">
+            <h1 className="text-4xl">{jeu.title}</h1>
+            <span>Sortie le: </span>
+            <span>Développé par :</span>
+            <span>Édité par :</span>
+          </div>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus soluta vel eaque
+            impedit exercitationem consequatur qui vero praesentium officiis at quam quibusdam velit
+            voluptate, eos cupiditate ad error repellendus porro. Dolorum fuga deserunt voluptate
+            sapiente enim ipsum dolorem rerum non, veniam id aliquam magni corporis adipisci
+            quaerat, repellendus commodi eum, molestiae quis! Exercitationem illo aspernatur impedit
+            error eos facilis doloremque. Eum magnam, ipsa earum quidem voluptatum aspernatur
+            nesciunt ad laboriosam aut error. Repellendus modi obcaecati sequi laudantium repellat
+            ipsam quaerat quas consequuntur vitae eveniet? Eum tempora aliquid cupiditate debitis
+            excepturi!
+          </p>
+        </section>
+      </div>
+      <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)]">
+        <ul className="w-full px-30 py-2">
+          <li className="border-b border-white py-2">
+            <article className="flex flex-row justify-between items-center">
+              <div className="w-1/3">
+                <h2>{jeu.defi}</h2>
+                <span>{jeu.defi}</span>
+              </div>
+              <div className="flex flex-row justify-around w-1/3">
+                <span>Ratings</span>
+                <span>{jeu.pseudo}</span>
+              </div>
+              <div className="flex flex-row justify-around w-1/3">
+                <span>99 Participants</span>
+                <span>99 Votes</span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}
