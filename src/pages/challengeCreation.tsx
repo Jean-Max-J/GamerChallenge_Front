@@ -30,6 +30,7 @@ export default function ChallengeCreation() {
             <h1 className="font-heading text-2xl font-bold mb-7">Créer un défi</h1>
             <form action={handleAction} className="flex flex-col items-center">
                 <label htmlFor="name" className="text-center font-medium">Nom du défi</label>
+
                 <input type="text" placeholder="Nom du défi" onChange={handleChange} name="name" className="bg-white sm:w-[300px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"/>
 
                 <label htmlFor="rules" className="text-center font-medium">Règles du défi</label>

@@ -7,6 +7,7 @@ import { Home } from './pages/home';
 import Header from './components/Header/Header';
 import Footer from './components/Footer';
 import DetailsJeu from './pages/[slugJeu]';
+import Profile from './pages/profile';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/inscription" element={<Signup />} />
           <Route path="/creer-un-defi" element={<ChallengeCreation />} />
           <Route path="/jeux/:slugJeu" element={<DetailsJeu />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
