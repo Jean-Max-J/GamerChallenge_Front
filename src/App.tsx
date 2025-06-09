@@ -8,12 +8,18 @@ import Header from './components/Header/Header';
 import Footer from './components/Footer';
 import DetailsJeu from './pages/[slugJeu]';
 import Profile from './pages/profile';
+import LoadingScreen from './components/LoadingSscreen';
+import { useState } from 'react';
 
 function App() {
+  const [isLoading, setIsLoading] = useState(false);
+
   return (
     <div className="w-full">
       <Header />
+
       <main className="min-h-screen flex justify-around flex-col">
+        {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/se-connecter" element={<Login />} />
