@@ -4,6 +4,13 @@ import RunList from '../components/RunList';
 export function Home() {
   return (
 <>
+<div>
+    <h1  style={{ color: 'white', fontSize: '2rem', fontFamily: 'Racing Sans One, cursive', textAlign:'center' }}> Le Gaming, pour les gamers</h1>
+    <h3 style={{color:'white', fontSize:'20px', fontFamily:'Roboto, sans-serif', textAlign:'center', marginBottom:'2rem'}}>Relevez le défi ! <br />
+    Bienveue sur GamerChallenges, la plateforme où les joueurs de tous niveaux s'affrontent à travers des challenges fun et créatifs. <br />
+    Propose,participe,vote...et grimpe dans le classement !</h3>
+</div>
+
     <div className="flex justify-center">
            
 

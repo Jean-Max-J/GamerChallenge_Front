@@ -20,10 +20,10 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
         <img
           src={image}
           alt="Image du jeux"
+          className="w-32 h-32 object-cover"
         />
       </figure>
-
-      <div className=" card-body">
+      <div className="card-body">
         <div className="flex flex-grow gap-4 ">
           <div className='flex flex-grow flex-col  '>
             <h2 className="card-title ">{title}</h2>
@@ -40,7 +40,6 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
                 name={ratingName}
                 className="mask mask-star-2 bg-accent"
                 aria-label="2 star"
-                
               />
               <input
                 type="radio"
@@ -62,7 +61,6 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
               />
             </div>
           </div>
-
           <div className="flex flex-col gap-2 justify-center">
             <div className="flex items-center gap-2">
               <div className="avatar">
