@@ -1,12 +1,12 @@
 import CardDefi from './CardDefi';
-import games from '../data/games';
+import type { IGame } from '../data/games';
 
-export default function RunList({title, gradient}: {title: string, gradient: string}) {
+export default function RunList({title, gradient, gameList}: {title: string, gradient: string, gameList: IGame[]}) {
   return (
     <div>
       <div className="font-heading text-gray-50 text-xl pl-4">{title}</div>
       <div className={`flex flex-col p-4 gap-4 bg-[image:${gradient}] text-gray-50`}>
-        {games.map((game) => (
+        {gameList.map((game) => (
           <CardDefi
             title={game.title}
             defi={game.defi}

@@ -1,5 +1,6 @@
 import profiles from "../data/profile";
 import RunList from "../components/RunList";
+import games from "../data/games";
 
 export default function Profile() {
     return (
@@ -25,10 +26,10 @@ export default function Profile() {
             </div>
             <div className="flex flex-col sm:flex-row gap-5">
                 <div>
-                    <RunList title="Runs réalisés" gradient="var(--tb-gradient)"/>
+                    <RunList title="Runs réalisés" gradient="var(--tb-gradient)" gameList={games}/>
                 </div>
                 <div>
-                    <RunList title="Runs en cours..." gradient="var(--bt-gradient)"/>
+                    <RunList title="Runs en cours..." gradient="var(--bt-gradient)" gameList={games}/>
                 </div>
             </div>
         </div>

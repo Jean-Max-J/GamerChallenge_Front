@@ -1,13 +1,5 @@
-export interface IProfile{
-    id: number;
-    firstname: string;
-    lastname: string;
-    username: string;
-    age: number;
-    email: string;
-    avatar: string;
-    createdAt: Date;
-}
+import type {IProfile} from "../@types/user";
+
 export default [
     {
         id: 1,
