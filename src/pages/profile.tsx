@@ -17,8 +17,10 @@ export default function Profile() {
                 <input type="number" placeholder="Age" name="age" className="input input-border no-spinner bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2" />
                 <label htmlFor="email" className="hidden sm:block text-center">Email</label>
                 <input type="email" placeholder="Email" name="email" className="input input-border bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2" />
-                <button type="submit" className="bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
+                <button type="submit" className="btn bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
             </form>
+            <div className="flex flex-row">
+            </div>
         </div>
     );
 }
