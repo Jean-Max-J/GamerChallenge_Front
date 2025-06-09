@@ -6,7 +6,7 @@ export function Home() {
     <div className="flex justify-center">
       <div className="flex gap-5 lg:max-w-3/4 xs:max-w-100% lg:flex-row flex-col">
         <div className="grow">
-          <RunList />
+          <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)"/>
         </div>
         <div>
           <GameList />
