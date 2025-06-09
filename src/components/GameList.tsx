@@ -1,5 +1,5 @@
-import CardGame from "./CardGame";
-import games from "../data/games";
+import CardGame from './CardGame';
+import games from '../data/games';
 
 export default function GameList() {
     return (
@@ -9,13 +9,11 @@ export default function GameList() {
         <div className="flex flex-col p-4 gap-4 bg-gradient-to-t from-primary to-secondary text-gray-50">
         {games.slice(0, 10).map((game) => (
             <CardGame
-            key={game.title}
-            title={game.title}
-            image={game.image}
-            />
+                key={game.title}
+                title={game.title}
+                image={game.image} slug={''}            />
         ))}
-        </div>
-        </div>
-        
-    );
-    }
+      </div>
+    </div>
+  );
+}

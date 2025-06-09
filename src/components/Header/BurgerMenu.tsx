@@ -15,14 +15,15 @@ export default function BurgerMenu() {
     burgerButton: 'bg-black block h-0.5 w-5 rounded-sm',
     isOpenHeader:
       'w-full flex justify-between border border-solid border-[#1e0947] mt-1 p-2 pr-10 bg-[#e2007a]',
-    isClosedHeader: 'w-full flex flex-row justify-end p-2 pr-10 h-10 border-[#1e0947]',
+    isClosedHeader:
+      'w-full flex flex-row justify-end p-2 pr-10 h-10 border-[#1e0947] w-full bg-[#e2007a]',
     transition: 'transition-all duration-300 ease-out',
     contentTransition:
-      'bg-[image:var(--tb-gradient)] pb-5 h-full scale-100 duration-500 ease-in-out transition-all ',
+      'bg-[image:var(--burger-gradient)] pb-5 h-full scale-100 duration-500 ease-in-out transition-all block',
   };
 
   return (
-    <div className={`${isOpen ? 'h-full absolute font-roboto ' : ''} w-screen fixed flex flex-col`}>
+    <div className={`${isOpen ? 'h-full font-roboto ' : ''} w-full fixed flex flex-col z-1`}>
       <header
         className={`${style.transition} ${!isOpen ? style.isClosedHeader : style.isOpenHeader}`}
       >

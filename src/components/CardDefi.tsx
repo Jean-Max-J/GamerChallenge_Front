@@ -1,9 +1,17 @@
 import { useMemo } from 'react';
 
-export default function CardDefi({title,defi,rating,pseudo,videolink,image,avatar}:CardGameProps) {
+export default function CardDefi({
+  title,
+  defi,
+  //rating,
+  pseudo,
+  videolink,
+  image,
+  avatar,
+}: CardGameProps) {
   function genererChaineAleatoire(longueur: number): string {
-    const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    let resultat = "";
+    const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let resultat = '';
     for (let i = 0; i < longueur; i++) {
       const index = Math.floor(Math.random() * caracteres.length);
       resultat += caracteres[index];
@@ -20,13 +28,12 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
         <img
           src={image}
           alt="Image du jeux"
-          className="w-32 h-32 object-cover"
         />
       </figure>
       <div className="card-body">
-        <div className="flex flex-grow gap-4 ">
-          <div className='flex flex-grow flex-col  '>
-            <h2 className="card-title ">{title}</h2>
+        <div className="flex flex-grow ">
+          <div className='flex flex-grow flex-col'>
+            <h2 className="card-title">{title}</h2>
             <p>{defi}</p>
             <div className="rating">
               <input
@@ -40,6 +47,7 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
                 name={ratingName}
                 className="mask mask-star-2 bg-accent"
                 aria-label="2 star"
+                
               />
               <input
                 type="radio"
@@ -72,7 +80,10 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                <path fill='white' d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9l0-176c0-8.7 4.7-16.7 12.3-20.9z" />
+                <path
+                  fill="white"
+                  d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9l0-176c0-8.7 4.7-16.7 12.3-20.9z"
+                />
               </svg>
               <a href={videolink}>Lien vers la vidéo</a>
             </div>
@@ -84,12 +95,11 @@ export default function CardDefi({title,defi,rating,pseudo,videolink,image,avata
 }
 
 interface CardGameProps {
-  title:string,
-  defi:string,
-  rating:number,
-  pseudo:string,
-  videolink:string,
-  image:string,
-  avatar:string
+  title: string;
+  defi: string;
+  rating: number;
+  pseudo: string;
+  videolink: string;
+  image: string;
+  avatar: string;
 }
-
