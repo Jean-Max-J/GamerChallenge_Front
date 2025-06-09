@@ -37,7 +37,7 @@ export default function Signup() {
               placeholder="Nom"
               onChange={handleChange}
               name="name"
-              className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+              className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
 
             <label htmlFor="firstname" className="text-center font-medium hidden sm:inline-block">
@@ -48,7 +48,7 @@ export default function Signup() {
               placeholder="Prénom"
               onChange={handleChange}
               name="firstname"
-              className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+              className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
 
             <label htmlFor="username" className="text-center font-medium hidden sm:inline-block">
@@ -59,7 +59,7 @@ export default function Signup() {
               placeholder="Pseudo"
               onChange={handleChange}
               name="username"
-              className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+              className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
           </div>
 
@@ -72,7 +72,7 @@ export default function Signup() {
               placeholder="Email"
               onChange={handleChange}
               name="email"
-              className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+              className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
 
             <label htmlFor="password" className="text-center font-medium hidden sm:inline-block">
@@ -83,7 +83,7 @@ export default function Signup() {
               placeholder="Mot de passe"
               onChange={handleChange}
               name="password"
-              className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+              className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
 
             <label
@@ -97,14 +97,14 @@ export default function Signup() {
               placeholder="Confirmer le mot de passe"
               onChange={handleChange}
               name="passwordConfirm"
-              className="bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+              className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
           </div>
         </div>
 
         <button
           type="submit"
-          className="bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer"
+          className="btn bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer"
         >
           S'inscrire
         </button>
