@@ -25,48 +25,19 @@ export default function CardDefi({
   return (
     <div className="card lg:card-side rounded-none shadow-none max-h-64 border-b-2 border-b-gray-50 pb-1">
       <figure>
-        <img
-          src={image}
-          alt="Image du jeux"
-        />
+        <img src={image} alt="Image du jeux" />
       </figure>
       <div className="card-body">
         <div className="flex flex-grow ">
-          <div className='flex flex-grow flex-col'>
+          <div className="flex flex-grow flex-col">
             <h2 className="card-title">{title}</h2>
             <p>{defi}</p>
             <div className="rating">
-              <input
-                type="radio"
-                name={ratingName}
-                className="mask mask-star-2 bg-accent"
-                aria-label="1 star"
-              />
-              <input
-                type="radio"
-                name={ratingName}
-                className="mask mask-star-2 bg-accent"
-                aria-label="2 star"
-                
-              />
-              <input
-                type="radio"
-                name={ratingName}
-                className="mask mask-star-2 bg-accent"
-                aria-label="3 star"
-              />
-              <input
-                type="radio"
-                name={ratingName}
-                className="mask mask-star-2 bg-accent"
-                aria-label="4 star"
-              />
-              <input
-                type="radio"
-                name={ratingName}
-                className="mask mask-star-2 bg-accent"
-                aria-label="5 star"
-              />
+              <div className="mask mask-star-2 bg-accent" aria-label="1 star"  />
+              <div className="mask mask-star-2 bg-accent" aria-label="2 star" />
+              <div className="mask mask-star-2 bg-accent" aria-label="3 star" />
+              <div className="mask mask-star-2 bg-accent" aria-label="4 star"aria-current="true" />
+              <div className="mask mask-star-2 bg-accent" aria-label="5 star" />
             </div>
           </div>
           <div className="flex flex-col gap-2 justify-center">

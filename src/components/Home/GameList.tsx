@@ -1,5 +1,5 @@
 import CardGame from './CardGame';
-import games from '../data/games';
+import games from '../../data/games';
 
 export default function GameList() {
     return (

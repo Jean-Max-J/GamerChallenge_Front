@@ -1,10 +1,11 @@
 import CardDefi from './CardDefi';
-import games from '../data/games';
+import games from '../../data/games';
 
 export default function RunList() {
+    
   return (
     <div>
-      <div className="font-heading text-gray-50 text-xl pl-4">Derniers run réalisés</div>
+      <div className="font-heading text-gray-50 text-xl pl-4 bg-[#1E0947] mt-4">Derniers run réalisés</div>
       <div className="flex flex-col p-4 gap-4 bg-[image:var(--tb-gradient)] text-gray-50">
         {games.map((game) => (
           <CardDefi

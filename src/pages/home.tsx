@@ -1,5 +1,5 @@
-import GameList from '../components/GameList';
-import RunList from '../components/RunList';
+import GameList from '../components/Home/GameList';
+import RunList from '../components/Home/RunList';
 
 export function Home() {
   return (
