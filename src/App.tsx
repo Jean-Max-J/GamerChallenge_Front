@@ -11,6 +11,7 @@ import Profile from './pages/profile';
 import LoadingScreen from './components/LoadingSscreen';
 import { useState } from 'react';
 import ChallengePage from './pages/[challengeId]';
+import AboutPage from './pages/aboutPage';
 import LegalNotice from './pages/legalNotices';
 import PrivacyPolicy from './pages/privacyPolicy';
 
@@ -31,6 +32,7 @@ function App() {
           <Route path="/jeux/:slugGame" element={<DetailsGame />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/challenges/:challengeId" element={<ChallengePage />} />
+          <Route path="/a-propos" element={<AboutPage />} />
           <Route path="/mentions-legales" element={<LegalNotice />} />
           <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
