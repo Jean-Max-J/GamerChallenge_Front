@@ -1,5 +1,4 @@
 import { useParams } from 'react-router';
-import { getGameBySlug } from '../services/data-placeholder';
 import {gameDetailsPage} from '../data/fullDataset';
 import { useState, useEffect } from 'react';
 import type { IGame } from '../@types/game';
