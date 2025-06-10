@@ -25,7 +25,7 @@ export default function CardRun({
             <div className="rating">
               {Array.from({ length: 5 }, (_, index) => (
                 <span className="text-3xl bg-transparent" key={index} style={{ color: index < (rating || 0) ? 'gold' : 'white' }}>
-                  ★
+                  {index < (rating || 0) ? '★' : '☆'}
                 </span>
               ))}
             </div>

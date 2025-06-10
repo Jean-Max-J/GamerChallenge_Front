@@ -107,7 +107,7 @@ export default function DetailsGame() {
                       <div className="rating">
                         {Array.from({ length: 5 }, (_, index) => (
                           <span className="text-3xl bg-transparent" key={index} style={{ color: index < (challenge.rating || 0) ? 'gold' : 'white' }}>
-                            ★
+                            {index < (challenge.rating || 0) ? '★' : '☆'}
                           </span>
                         ))}
                       </div>
