@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router';
 import { useIsMobile } from '../../hooks/useIsMobile';
+import logo from '../../assets/Gamer_Challenge.png';
 
 const style = {
   inlineSpace:
@@ -20,6 +21,14 @@ export default function NavLinks() {
     >
       <header className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'}`}>
         <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
+          <li className={style.inlineSpace}>
+            <NavLink to="/">
+              <img
+                src={logo}
+                className="h-8 shadow-[inset_0_0_40px_#1e0947] rounded place-self-center"
+              />
+            </NavLink>
+          </li>
           <li className={style.inlineSpace}>
             <NavLink
               /* pour souligner le lien actuel dans la navbar */
