@@ -23,50 +23,51 @@ export default function CardDefi({
   const ratingName = useMemo(() => genererChaineAleatoire(8), []);
 
   return (
-    <div className="card lg:card-side rounded-none shadow-none max-h-64 border-b-2 border-b-gray-50 pb-1">
-      <figure>
-        <img src={image} alt="Image du jeux" />
-      </figure>
+    <div className="card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
+      <img
+        src={image}
+        alt="Image du jeux"
+        className="max-h-32 max-w-32 sm:max-h-64 sm:max-w-64 place-self-center"
+      />
 
-      <div className="card-body">
-        <div className="flex flex-grow ">
-          <div className="flex flex-grow flex-col">
+      <div className="card-body ">
+        <div className="flex flex-grow max-lg:flex max-lg:flex-col items-center">
+          <div className="flex flex-grow flex-col items-center gap-2">
             <h2 className="card-title">{title}</h2>
             <p>{defi}</p>
-            <div className="rating">
+            <div className="rating mb-2">
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="1 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="2 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="3 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="4 star"
               />
               <input
                 type="radio"
                 name={ratingName}
-                className="mask mask-star-2 bg-secondary"
+                className="mask mask-star-2 bg-accent"
                 aria-label="5 star"
               />
             </div>
           </div>
-
           <div className="flex flex-col gap-2 justify-center">
             <div className="flex items-center gap-2">
               <div className="avatar">
