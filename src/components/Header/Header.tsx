@@ -6,7 +6,7 @@ export default function Header() {
   const isMobile = useIsMobile();
 
   return (
-    <header className="w-full bg-[#e2007a] h-10 mb-10 z-1">
+    <header className="w-full bg-[image:var(--lr-gradient)] h-15 mb-10 z-1">
       {isMobile ? <BurgerMenu /> : <NavLinks />}
     </header>
   );
