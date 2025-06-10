@@ -1,4 +1,7 @@
 export default function LegalNotice() {
+  const style = {
+    flex: 'my-2 flex flex-col',
+  };
   return (
     <div className="w-[50%] m-auto bg-[image:var(--tb-gradient)] p-5 h-full">
       <p className="my-5">
@@ -6,7 +9,7 @@ export default function LegalNotice() {
         mots
       </p>
       <p className="my-5">
-        <h2 className="my-2 text">🎮 Informations sur l'éditeur Nom de la société :</h2>
+        <em className={style.flex}>🎮 Informations sur l'éditeur Nom de la société :</em>
         PixelMaster Interactive SARL Forme juridique : SARL au capital de 42 000€ (oui, comme la
         réponse à tout dans l'univers) Siège social : 1337 Rue des Gamers, 75001 Paris, France RCS :
         Paris B 123 456 789 SIRET : 123 456 789 00042 APE : 6201Z (Programmation informatique... et
@@ -15,28 +18,30 @@ export default function LegalNotice() {
         amateur)
       </p>
       <p className="my-5">
-        <h2 className="my-2 text">Contact :</h2> 📧 contact@gamechallenge-pro.fr <br />
+        <em className={style.flex}>Contact :</em> 📧 contact@gamechallenge-pro.fr <br />
         📞 01.42.42.42.42 (disponible de 9h à 18h, sauf pendant les sessions de gaming intensives)
       </p>
 
       <p className="my-5">
-        <h2 className="my-2 text">🛡️ Hébergement Hébergeur :</h2> CloudGaming Solutions Adresse :
+        <em className={style.flex}>🛡️ Hébergement Hébergeur :</em> CloudGaming Solutions Adresse :
         404 Avenue Not Found, 69000 Lyon Téléphone : 04.20.69.13.37 Nos serveurs sont refroidis par
         les larmes de nos adversaires vaincus.
       </p>
 
       <p className="my-5">
-        <h2 className="my-2 text">
+        <em className={style.flex}>
           🎯 Objet du site GameChallenge Pro est une plateforme dédiée aux défis gaming où les
           joueurs peuvent :
-        </h2>{' '}
+        </em>{' '}
         Défier d'autres gamers dans des combats épiques Prouver leur supériorité dans tous les
         genres de jeux Gagner de la gloire éternelle (et accessoirement des points) Pleurer
         dignement après une défaite cuisante
       </p>
 
       <p className="my-5">
-        <h2 className="my-2 text">⚠️ Conditions d'utilisation Règles de base Pas de rage quit :</h2>
+        <em className={style.flex}>
+          ⚠️ Conditions d'utilisation Règles de base Pas de rage quit :
+        </em>
         Abandonner un défi en cours entraîne une pénalité de honte publique Fair-play obligatoire :
         Les insultes créatives sont tolérées, la toxicité non Pas de triche : Les aimbots, wallhacks
         et autres "astuces" sont formellement interdits (on vous voit venir) Age minimum : 13 ans ou
@@ -48,7 +53,7 @@ export default function LegalNotice() {
       </p>
 
       <p className="my-5">
-        <h2 className="my-2 text">🍪 Cookies et données personnelles</h2> Ce qu'on collecte Votre
+        <em className={style.flex}>🍪 Cookies et données personnelles</em> Ce qu'on collecte Votre
         pseudo de gamer (évidemment) Vos stats de jeu (pour alimenter votre ego ou votre dépression)
         Vos préférences gaming (pour mieux vous proposer des défis impossibles) L'historique de vos
         victoires ET de vos défaites (pour l'éternité) Pourquoi on le fait Pour personnaliser votre
@@ -61,7 +66,7 @@ export default function LegalNotice() {
       </p>
 
       <p className="my-5">
-        <h2 className="my-2 text">💎 Propriété intellectuelle</h2> Ce qui nous appartient Le nom
+        <em className={style.flex}>💎 Propriété intellectuelle</em> Ce qui nous appartient Le nom
         "GameChallenge Pro" et notre logo épique Tous les assets graphiques de la plateforme Notre
         algorithme secret de matchmaking (plus secret que la recette du Coca-Cola) Les replays de
         vos plus belles victoires (on les garde précieusement) Ce qui vous appartient Vos créations
