@@ -15,15 +15,3 @@ export interface IVote_Challenge{
     challenge_id: number;
     createdAt: Date;
 }
-
-
-export interface IChallengeCard{
-    id: number;
-    title: string;
-    username: string | null;
-    challenge_name: string;
-    game_avatar: string;
-    rating: number | null;
-    rank: number | null;
-    video_url: string;
-}

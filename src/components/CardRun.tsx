@@ -1,6 +1,6 @@
-import type { IChallengeCard } from '../@types/challenge';
+import type { IRun } from '../@types/run';
 
-export default function CardDefi({
+export default function CardRun({
   title,
   challenge_name,
   rating,
@@ -8,7 +8,7 @@ export default function CardDefi({
   rank,
   video_url,
   game_avatar,
-}: IChallengeCard) {
+}: IRun) {
 
 
   return (
@@ -23,41 +23,11 @@ export default function CardDefi({
             <h2 className="card-title">{title}</h2>
             <p>{challenge_name}</p>
             <div className="rating">
-              <input
-                type="radio"
-                name="rating"
-                className="mask mask-star-2 bg-secondary"
-                aria-label="1 star"
-                defaultChecked={rating === 1}
-              />
-              <input
-                type="radio"
-                name="rating"
-                className="mask mask-star-2 bg-secondary"
-                aria-label="2 star"
-                defaultChecked={rating === 2}
-              />
-              <input
-                type="radio"
-                name="rating"
-                className="mask mask-star-2 bg-secondary"
-                aria-label="3 star"
-                defaultChecked={rating === 3}
-              />
-              <input
-                type="radio"
-                name="rating"
-                className="mask mask-star-2 bg-secondary"
-                aria-label="4 star"
-                defaultChecked={rating === 4}
-              />
-              <input
-                type="radio"
-                name="rating"
-                className="mask mask-star-2 bg-secondary"
-                aria-label="5 star"
-                defaultChecked={rating === 5}
-              />
+              {Array.from({ length: 5 }, (_, index) => (
+                <span className="text-3xl bg-transparent" key={index} style={{ color: index < (rating || 0) ? 'gold' : 'white' }}>
+                  ★
+                </span>
+              ))}
             </div>
           </div>
 

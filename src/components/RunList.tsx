@@ -1,13 +1,13 @@
-import CardDefi from './CardDefi';
-import type { IChallengeCard } from '../@types/challenge';
+import CardRun from './CardRun';
+import type { IRun } from '../@types/run';
 
-export default function RunList({title, gradient, challengeList}: {title: string, gradient: string, challengeList?: IChallengeCard[]}) {
+export default function RunList({title, gradient, challengeList}: {title: string, gradient: string, challengeList?: IRun[]}) {
   return (
     <div>
       <div className="font-heading text-gray-50 text-xl pl-4">{title}</div>
       <div className={`flex flex-col p-4 gap-4 bg-[image:${gradient}] text-gray-50`}>
         {challengeList?.map((challenge) => (
-          <CardDefi
+          <CardRun
             key={challenge.id}
             id={challenge.id}
             title={challenge.title}

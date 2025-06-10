@@ -1,23 +1,21 @@
 
-import { type IGame, type IGameCard } from '../@types/game';
+import { type IGame } from '../@types/game';
 import { type IProfile } from '../@types/user';
-import { type IChallenge } from '../@types/challenge';
 
-import fullDataset from '../data/fullDataset';
+import {homepageDataset, profilePage} from '../data/fullDataset';
+import type { IRun } from '../@types/run';
+
 
 // simulation d'un getAll();
-export function getAllGames(): IGame[]{
-    return fullDataset.games;
-  };
+export const getAllGames = async (): Promise<IGame[]> => {
+    return homepageDataset.games;
+};
   
-  // simulation par slug
-  export const getGameBySlug = async (slug: string): Promise<IGameCard> => {
+// simulation par slug
+export const getGameBySlug = async (slug: string): Promise<IGame> => {
 
-    const game = fullDataset.games.find((game:IGame):boolean => {
-      return game.slug === slug;
-    });
+    const game = homepageDataset.games.find((game:IGame) => game.slug === slug) as IGame;
 
-    
     if (!game) {
       throw new Error('Jeu introuvable');
     }
@@ -48,21 +46,21 @@ export function getAllGames(): IGame[]{
   };
 
   export const getProfileById = async (id: number): Promise<IProfile> => {
-    const profile = fullDataset.profiles.find(profile => profile.id === id);
+    const profile = profilePage.profiles.find(profile => profile.id === id);
     if (!profile) {
       throw new Error('Profil introuvable');
     }
     return profile;
   };
 
-  export const getAllChallenges = async (): Promise<IChallenge[]> => {
-    return fullDataset.challenges;
+  export const getAllRuns = async (): Promise<IRun[]> => {
+    return homepageDataset.runs;
   };
 
-  export const getChallengeById = async (id: number): Promise<IChallenge> => {
-    const challenge = fullDataset.challenges.find(challenge => challenge.id === id);
-    if (!challenge) {
-      throw new Error('Défi introuvable');
+  export const getRunById = async (id: number): Promise<IRun> => {
+    const run = homepageDataset.runs.find(run => run.id === id);
+    if (!run) {
+      throw new Error('Run introuvable');
     }
-    return challenge;
+    return run;
   };

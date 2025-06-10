@@ -1,48 +1,62 @@
 import RunList from "../components/RunList";
-import fullDataset from "../data/fullDataset";
-import { type IChallengeCard } from "../@types/challenge";
+import {profilePage} from "../data/fullDataset";
 import { type IProfile } from "../@types/user";
-import { type IGame } from "../@types/game";
-import { type IRun } from "../@types/participation";
-import { type IChallenge } from "../@types/challenge";
+import { type IRun } from "../@types/run";
 import { useState, useEffect } from "react";
 
 export default function Profile() {
-    const [profile, setProfile] = useState<IProfile>({} as IProfile);
-    const [challengesDone, setChallengesDone] = useState<IChallengeCard[]>([]);
-    const [challengesCurrent, setChallengesCurrent] = useState<IChallengeCard[]>([]);
-    const profiles = fullDataset.profiles;
+    const [profile, setProfile] = useState<IProfile>({
+        id: 1,
+        firstname: "Biche",
+        lastname: "VNR",
+        username: "BicheVNR",
+        email: "biche.vnr@example.com",
+        avatar: "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp",
+        age: 20,
+        createdAt: new Date()
+    });
+    const [challengesDone, setChallengesDone] = useState<IRun[]>([]);
+    const [challengesCurrent, setChallengesCurrent] = useState<IRun[]>([]);
+    const profiles = profilePage.profiles;
 
     useEffect(() => {
         // ?id check if propertuy id exists on returned object if not return undefined
-        setProfile(profiles.find((profile: IProfile) => profile.id === 1) || {} as IProfile);
-        console.log(profile.id);
-        setChallengesDone(challengeDoneCards(profile.id));
-        setChallengesCurrent(challengeCurrentCards(profile.id));
+        setProfile(profiles.find((profile: IProfile) => profile.id === 1) || {
+            id: 1,
+            firstname: "Biche",
+            lastname: "VNR",
+            username: "BicheVNR",
+            email: "biche.vnr@example.com",
+            avatar: "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp",
+            age: 20,
+            createdAt: new Date()
+        });
+        setChallengesDone(challengeDoneCards());
+        setChallengesCurrent(challengeCurrentCards());
     }, [profile]);
     
     return (
         <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
-            <div className="flex sm:flex flex-col gap-5 sm:flex-row">
+            <div className="flex w-full sm:flex flex-col gap-5 sm:flex-row justify-center items-center">
                 <div className="flex justify-center flex-col">
                     <img src={profile.avatar} alt="photo de profile" className="w-52 h-52 rounded-full" />
                     <button type="submit" id="profileFormSubmit" className="btn hidden sm:block bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
                 </div>
                 <form id="profileForm" action="" className="flex flex-col gap-2">
                     <label htmlFor="name" className="hidden sm:block text-center">Nom</label>
-                    <input type="text" placeholder="Nom" name="name" className="input input-border bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2"/>
+                    <input type="text" value={profile.lastname} onChange={(e) => setProfile({...profile, lastname: e.target.value})} name="name" className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"/>
                     <label htmlFor="firstname" className="hidden sm:block text-center">Prenom</label>
-                    <input type="text" placeholder="Prenom" name="firstname" className="input input-border bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2" />
+                    <input type="text" value={profile.firstname} onChange={(e) => setProfile({...profile, firstname: e.target.value})} name="firstname" className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2" />
                     <label htmlFor="username" className="hidden sm:block text-center">Username</label>
-                    <input type="text" placeholder="Username" name="username" className="input input-border bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2" />
+                    <input type="text" value={profile.username} onChange={(e) => setProfile({...profile, username: e.target.value})} name="username" className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2" />
                     <label htmlFor="age" className="hidden sm:block text-center">Age</label>
-                    <input type="number" placeholder="Age" name="age" className="input input-border no-spinner bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2" />
+                    <input type="number" value={profile.age} onChange={(e) => setProfile({...profile, age: parseInt(e.target.value)})} name="age" className="input input-border no-spinner bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2" />
                     <label htmlFor="email" className="hidden sm:block text-center">Email</label>
-                    <input type="email" placeholder="Email" name="email" className="input input-border bg-white placeholder:text-gray-500 text-black sm:placeholder:text-white border-2 border-transparent hover:border-accent hover:border-2" />
+                    <input type="email" value={profile.email} onChange={(e) => setProfile({...profile, email: e.target.value})} name="email" className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2" />
                     <button type="submit" className="btn sm:hidden bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
                 </form>
             </div>
-            <div className="flex flex-col sm:flex-row gap-5">
+            <div className="flex w-full flex-col sm:flex-row justify-center items-center gap-5">
                 <div>
                     <RunList title="Runs réalisés" gradient="var(--tb-gradient)" challengeList={challengesDone}/>
                 </div>
@@ -54,48 +68,37 @@ export default function Profile() {
     );
 }
 
-function challengeDoneCards(user_id: number): IChallengeCard[]
+function challengeDoneCards(): IRun[]
 {
-      const challenges = fullDataset.challenges;
-      const games = fullDataset.games;
-      const runs = fullDataset.runs;
+      const doneRuns = profilePage.doneRuns;
 
-      return challenges.filter((challenge:IChallenge) => challenge.user_id === user_id).map((challenge:IChallenge):IChallengeCard => {
-      const game = games.find((game:IGame) => game.id === challenge.game_id);
-      const run = runs.find((run:IRun) => run.challenge_id === challenge.id);
-      
-
-      return {
-        id: challenge.id,
+      return doneRuns.map((run:IRun) => {  
+        return {
+        id: run.id,
         username:  null,
-        title: game?.name || "",
-        challenge_name: challenge.title,
-        game_avatar: game?.avatar || "",
-        rank: 1,
-        rating: 2,
+        title: run.title,
+        challenge_name: run.challenge_name,
+        game_avatar: run.game_avatar,
+        rank: run.rank,
+        rating: run.rating,
         video_url: run?.video_url || ""
       }
     });
 }
 
-function challengeCurrentCards(user_id: number): IChallengeCard[]
+function challengeCurrentCards(): IRun[]
 {
-      const challenges = fullDataset.challenges;
-      const games = fullDataset.games;
-      const runs = fullDataset.runs;
+      const currentRuns = profilePage.currentRuns;
 
-      return challenges.filter((challenge:IChallenge) => challenge.user_id === user_id).map((challenge:IChallenge):IChallengeCard => {
-      const game = games.find((game:IGame) => game.id === challenge.game_id);
-      const run = runs.find((run:IRun) => run.challenge_id === challenge.id);
-
+      return currentRuns.map((run:IRun) => {
       return {
-        id: challenge.id,
-        title: game?.name || "",
+        id: run.id,
+        title: run.title,
         username: null,
-        challenge_name: challenge.title,
-        game_avatar: game?.avatar || "",
+        challenge_name: run.challenge_name,
+        game_avatar: run.game_avatar,
         rank: null,
-        rating: 3,
+        rating: run.rating,
         video_url: run?.video_url || ""
       }
     });

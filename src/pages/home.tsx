@@ -1,26 +1,22 @@
 import GameList from '../components/GameList';
 import RunList from '../components/RunList';
-import fullDataset from '../data/fullDataset';
+import {homepageDataset} from '../data/fullDataset';
 import { useEffect, useState } from 'react';
-import { type IChallenge, type IChallengeCard } from '../@types/challenge';
-import { type IGame } from '../@types/game';
-import { type IRun } from '../@types/participation';
-import { type IUser } from '../@types/user';
-import { type IVote_Run } from '../@types/participation';
+import { type IRun } from '../@types/run';
 
 export function Home() {
-  const [challenges, setChallenges] = useState<IChallengeCard[]>([]);
+  const [runs, setRuns] = useState<IRun[]>([]);
 
 
   useEffect(() => {
-    setChallenges(challengeCards());
+    setRuns(runCards());
   }, []);
 
   return (
     <div className="flex justify-center">
       <div className="flex gap-5 lg:max-w-3/4 xs:max-w-100% lg:flex-row flex-col">
         <div className="grow">
-          <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" challengeList={challenges}/>
+          <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" challengeList={runs}/>
         </div>
         <div>
           <GameList />
@@ -30,29 +26,20 @@ export function Home() {
   );
 }
 
-function challengeCards(): IChallengeCard[]
+function runCards(): IRun[]
 {
-      const challenges = fullDataset.challenges;
-      const users = fullDataset.users;  
-      const games = fullDataset.games;
-      const runs = fullDataset.runs;
-      const vote_runs = fullDataset.vote_run;
-
-      return challenges.map((challenge:IChallenge):IChallengeCard => {
-      const creator = users.find((user:IUser) => user.id === challenge.user_id);
-      const game = games.find((game:IGame) => game.id === challenge.game_id);
-      const run = runs.find((run:IRun) => run.challenge_id === challenge.id);
-      const rating = vote_runs.filter((vote_run:IVote_Run) => vote_run.run_id === run?.id).length;
-
-      return {
-        id: challenge.id,
-        title: game?.name || "",
-        challenge_name: challenge.title,
-        game_avatar: game?.avatar || "",
-        username: creator?.username || "",
-        rating: rating,
-        rank: null,
-        video_url: run?.video_url || ""
+      const runs = homepageDataset.runs;
+      
+      return runs.map((run:IRun) => {
+        return {
+        id: run.id,
+        title: run.title,
+        challenge_name: run.challenge_name,
+        game_avatar: run.game_avatar,
+        username: run.username,
+        rating: run.rating,
+        rank: run.rank,
+        video_url: run.video_url
       }
     });
 }
