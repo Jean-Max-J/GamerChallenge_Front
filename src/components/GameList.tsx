@@ -8,6 +8,7 @@ export default function GameList() {
       <div className="flex flex-col p-4 gap-4 bg-[image:var(--bt-gradient)] text-gray-50">
         {homepageDataset.games.map((game) => (
           <CardGame key={game.id} title={game.name} image={game.game_avatar} slug={game.slug} />
+
         ))}
       </div>
     </div>

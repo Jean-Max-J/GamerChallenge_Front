@@ -2,8 +2,9 @@
 import { type IGame } from '../@types/game';
 import { type IProfile } from '../@types/user';
 
-import {homepageDataset, profilePage} from '../data/fullDataset';
+import {challengePage, homepageDataset, profilePage} from '../data/fullDataset';
 import type { IRun } from '../@types/run';
+import type { IChallenge } from '../@types/challenge';
 
 
 // simulation d'un getAll();
@@ -63,4 +64,12 @@ export const getGameBySlug = async (slug: string): Promise<IGame> => {
       throw new Error('Run introuvable');
     }
     return run;
+  };
+
+  export const getChallengeById = async (id: number): Promise<IChallenge> => {
+    const challenge = challengePage.challenges.find(challenge => challenge.id === id);
+    if (!challenge) {
+      throw new Error('Challenge introuvable');
+    }
+    return challenge;
   };

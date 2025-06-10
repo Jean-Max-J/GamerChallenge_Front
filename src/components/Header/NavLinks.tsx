@@ -1,9 +1,10 @@
 import { NavLink, useLocation } from 'react-router';
 import { useIsMobile } from '../../hooks/useIsMobile';
+import logo from '../../assets/Gamer_Challenge.png';
 
 const style = {
   inlineSpace:
-    'sm:px-4 hover:scale-110 hover:text-[#3bf60d] rounded active:scale-95 text-[#1e0947] text-shadow-[0_0_3px_#3bf60d] text-center',
+    'sm:px-4 hover:scale-110 hover:text-[#3bf60d] rounded active:scale-95 text-[white] text-shadow-[0_0_15px_#3bf60d] drop-shadow-[0_0_15px_#3bf60d] text-center animate-glow',
 };
 
 export default function NavLinks() {
@@ -20,6 +21,11 @@ export default function NavLinks() {
     >
       <header className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'}`}>
         <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
+          <li className={style.inlineSpace}>
+            <NavLink to="/">
+              <img src={logo} className="h-10 rounded place-self-center " />
+            </NavLink>
+          </li>
           <li className={style.inlineSpace}>
             <NavLink
               /* pour souligner le lien actuel dans la navbar */
@@ -66,7 +72,7 @@ export default function NavLinks() {
         <li className={style.inlineSpace}>
           <NavLink
             className={`w-full ${
-              location.pathname === '/inscription' ? 'border-b border-[#3bf60d]' : ''
+              location.pathname === '/inscription' ? 'border-b border-[#3bf60d] ' : ''
             }`}
             to="/inscription"
           >

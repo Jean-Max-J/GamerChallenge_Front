@@ -6,8 +6,8 @@
     --font-heading: "Racing Sans One", cursive;
     --font-roboto: "Roboto", sans-serif;
     
-    --lr-gradient: linear-gradient(to right, #350591 0%, #e2007a 100%);
-    --lr-gradient: linear-gradient(to left,  transparent 0%, #e2007a 100%);
+    --lr-gradient: linear-gradient(to right, transparent 0%, #e2007a 100%);
+    --rl-gradient: linear-gradient(to left,  transparent 0%, #e2007a 100%);
     --bt-gradient-lr: linear-gradient(50deg, #e2007a 100%, transparent);
     --tb-gradient: linear-gradient(to bottom, #e2007a 0%, transparent 100%);
     --bt-gradient: linear-gradient(to top, #e2007a 0%, transparent 100%);
@@ -60,3 +60,53 @@ div{
     background-color: #32d30c;
   }
   
+ /* animation bar de chargement loading screen */
+  @layer utilities{
+    @keyframes loading{
+      0%{
+        transform: translateX(-100%);
+      }
+      100%{
+        transform: translateX(250%);
+      }
+    }
+
+    .animate-loading-bar{
+      animation: loading 1.5s infinite alternate;
+    }
+    .animate-loading-bar-reverse{
+      animation: loading 1.5s infinite alternate-reverse;
+    }
+  }
+
+ /* animation clignotement loading screen */
+  @layer utilities{
+    @keyframes blink{
+      0%,100%{
+        opacity:1;
+      }
+      50%{
+        opacity:0;
+      }
+    }
+
+    .animate-blink{
+      animation: blink 1.2s step-end infinite;
+    }
+  }
+
+   /* animation text effet "neon" loading screen */
+  @layer utilities{
+    @keyframes glow {
+      from {
+          text-shadow: 0 0 5px #e2007a;
+    
+      }
+      to {
+        text-shadow: 0 0 20px #3bf60d;
+      }
+    }
+            .animate-glow {
+              animation: glow 0.5s infinite alternate;
+            }
+  }

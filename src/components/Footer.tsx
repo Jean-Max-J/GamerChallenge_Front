@@ -1,13 +1,13 @@
 import { NavLink } from 'react-router';
-
+import logo from '../assets/Gamer_Challenge.png';
 export default function Footer() {
   const style = {
     footer:
-      'mt-10 h-[120px] w-full flex items-center justify-center font-roboto bg-[image:var(--lr-gradient)] lg:justify-center lg:items-center',
+      'mt-10 h-[120px] w-full flex items-center justify-center font-roboto bg-[image:var(--rl-gradient)] lg:justify-center lg:items-center',
     grid: 'grid grid-cols-5 sm:grid-cols-7 grid-rows-5 gap-0 sm:w-1/2 text-nowrap text-center text-sm',
     textCommon: 'text-center text-sm font-roboto',
     gamerChallenges:
-      'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-lg -m-[2px]',
+      'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-lg -m-[4px]',
     hover:
       'hover:text-green-500 hover:scale-110 hover:text-shadow-[0_0_2px_rgba(0,0,0)] hover:drop-shadow-[0_0_2px_rgba(0,0,0)]',
   };
@@ -57,7 +57,7 @@ export default function Footer() {
         <span
           className={`max-sm:col-span-5 lg:col-start-4 row-start-3 sm:col-start-4 ${style.gamerChallenges} pointer-events-none`}
         >
-          GamerChallenges
+          <img src={logo} className="h-8 rounded place-self-center " />
         </span>
       </div>
     </footer>

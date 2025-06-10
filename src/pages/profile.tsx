@@ -58,10 +58,10 @@ export default function Profile() {
             </div>
             <div className="flex w-full flex-col sm:flex-row justify-center items-center gap-5">
                 <div>
-                    <RunList title="Runs réalisés" gradient="var(--tb-gradient)" challengeList={challengesDone}/>
+                    <RunList title="Runs réalisés" gradient="var(--tb-gradient)" runs={challengesDone}/>
                 </div>
                 <div>
-                    <RunList title="Runs en cours..." gradient="var(--bt-gradient)" challengeList={challengesCurrent}/>
+                    <RunList title="Runs en cours..." gradient="var(--bt-gradient)" runs={challengesCurrent}/>
                 </div>
             </div>
         </div>

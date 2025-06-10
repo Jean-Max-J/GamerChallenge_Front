@@ -1,3 +1,5 @@
+import type ICommentary from "../@types/commentary";
+
 export const homepageDataset = {
     "runs": 
     [
@@ -138,3 +140,47 @@ export const gameDetailsPage = {
         }
     ]
 }
+
+export const challengePage = {
+    "challenges": [
+        {
+            id: 1,
+            user_id: 1,
+            game_id: 1,
+            title: "Speedrun any%",
+            slug: "speedrun-any",
+            rules: "Speedrun any%",
+            createdAt: new Date(),
+            description: "Speedrun any%",
+            
+        },
+        {
+            id: 2,
+            user_id: 2,
+            game_id: 2,
+            title: "Speedrun low%",
+            slug: "speedrun-low",
+            rules: "Speedrun low%",
+            createdAt: new Date(),
+            description: "Speedrun low%",
+        }
+    ]
+};
+
+export const commentaries = [
+    {
+        content: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus soluta vel eaque impedit exercitationem consequatur qui vero praesentium officiis",
+        postedAt: new Date(),
+        postedBy: "BadHass"
+    },
+    {
+        content: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus soluta vel eaque impedit exercitationem consequatur qui vero praesentium officiis",
+        postedAt: new Date(),
+        postedBy: "Kakaroto"
+    },
+    {
+        content: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus soluta vel eaque impedit exercitationem consequatur qui vero praesentium officiis",
+        postedAt: new Date(),
+        postedBy: "BicheVNR"
+    }
+] as ICommentary[];
