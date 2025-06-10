@@ -1,4 +1,4 @@
-import GameList from '../components/Home/GameList';
+import GameList from '../components/Home/PopularGameList';
 import RunList from '../components/Home/RunList';
 
 export function Home() {
