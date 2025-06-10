@@ -23,19 +23,19 @@ export default function CardDefi({
   const ratingName = useMemo(() => genererChaineAleatoire(8), []);
 
   return (
-    <div className="card lg:card-side rounded-none shadow-none max-h-64 border-b-2 border-b-gray-50 pb-1">
-      <figure>
-        <img
-          src={image}
-          alt="Image du jeux"
-        />
-      </figure>
-      <div className="card-body">
-        <div className="flex flex-grow ">
-          <div className='flex flex-grow flex-col'>
+    <div className="card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
+      <img
+        src={image}
+        alt="Image du jeux"
+        className="max-h-32 max-w-32 sm:max-h-64 sm:max-w-64 place-self-center"
+      />
+
+      <div className="card-body ">
+        <div className="flex flex-grow max-lg:flex max-lg:flex-col items-center">
+          <div className="flex flex-grow flex-col items-center gap-2">
             <h2 className="card-title">{title}</h2>
             <p>{defi}</p>
-            <div className="rating">
+            <div className="rating mb-2">
               <input
                 type="radio"
                 name={ratingName}
@@ -47,7 +47,6 @@ export default function CardDefi({
                 name={ratingName}
                 className="mask mask-star-2 bg-accent"
                 aria-label="2 star"
-                
               />
               <input
                 type="radio"
