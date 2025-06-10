@@ -31,8 +31,8 @@ export default function CardDefi({
       />
 
       <div className="card-body ">
-        <div className="flex flex-grow max-lg:flex max-lg:flex-col items-center">
-          <div className="flex flex-grow flex-col items-center gap-2">
+        <div className="flex flex-grow max-lg:flex max-lg:flex-col">
+          <div className="flex flex-grow flex-col gap-2">
             <h2 className="card-title">{title}</h2>
             <p>{defi}</p>
             <div className="rating mb-2">
