@@ -29,7 +29,6 @@ export default function CardDefi({
         alt="Image du jeux"
         className="max-h-32 max-w-32 sm:max-h-64 sm:max-w-64 place-self-center"
       />
-
       <div className="card-body ">
         <div className="flex flex-grow max-lg:flex max-lg:flex-col items-center">
           <div className="flex flex-grow flex-col items-center gap-2">
