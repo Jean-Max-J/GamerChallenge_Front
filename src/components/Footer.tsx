@@ -15,20 +15,23 @@ export default function Footer() {
   return (
     <footer className={style.footer}>
       <div className={style.grid}>
-        <NavLink to="/" className={`max-sm:col-span-2  lg:col-start-4 row-start-1 ${style.hover}`}>
+        <NavLink
+          to="/jeux"
+          className={`max-sm:col-span-2  lg:col-start-4 row-start-1 ${style.hover}`}
+        >
           Jeux
         </NavLink>
         <NavLink to="/" className={`max-sm:col-span-2  lg:col-start-3 row-start-2 ${style.hover}`}>
           Jeux populaires
         </NavLink>
         <NavLink
-          to="/"
+          to="/defis"
           className={`max-sm:col-span-2 lg:col-start-2 row-start-4 lg:row-start-3 ${style.hover}`}
         >
           Challenges
         </NavLink>
         <NavLink
-          to="/"
+          to="/contact"
           className={`max-sm:col-span-2  lg:col-start-3 row-start-5 lg:row-start-4 ${style.hover}`}
         >
           Contact
@@ -37,19 +40,19 @@ export default function Footer() {
           Crée par...
         </span>
         <NavLink
-          to="/"
+          to="/a-propos"
           className={`col-start-4 lg:col-start-5 sm:col-start-6 row-start-4 ${style.hover}`}
         >
           A propos
         </NavLink>
         <NavLink
-          to="/"
+          to="/politique-de-confidentialites"
           className={`col-start-4 sm:col-start-6 row-start-2 lg:row-start-3 ${style.hover}`}
         >
           Confidentialités
         </NavLink>
         <NavLink
-          to="/"
+          to="/mentions-legales"
           className={`col-start-4 lg:col-start-5 sm:col-start-6 row-start-1 lg:row-start-2 ${style.hover}`}
         >
           Mentions <span className="hidden lg:inline">Légales</span>
