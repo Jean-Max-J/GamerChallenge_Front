@@ -3,9 +3,11 @@ import {gameDetailsPage} from '../data/fullDataset';
 import { useState, useEffect } from 'react';
 import type { IGame } from '../@types/game';
 import type { IRun } from '../@types/run';
+import { useNavigate } from 'react-router';
 
 
 export default function DetailsGame() {
+  const navigate = useNavigate();
   const { slugGame } = useParams();
   const [game, setGame] = useState<IGame | null>(null);
   const [challenges, setChallenges] = useState<IRun[] | null>(null);
@@ -66,7 +68,7 @@ export default function DetailsGame() {
     <div className="flex justify-center flex-col max-sm:items-center">
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
-          <button className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg">
+          <button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg">
             Proposer un défi
           </button>
 
@@ -95,7 +97,7 @@ export default function DetailsGame() {
               <div className="sm:w-1/3 max-md:my-2">
 
                 <h2>{challenge.title}</h2>
-                <span><a href="#">Voir les défis</a></span>
+                <span><a href={`/challenges/${challenge.id}`}>Voir le défi</a></span>
               </div>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>

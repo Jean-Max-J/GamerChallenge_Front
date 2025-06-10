@@ -1,10 +1,14 @@
 import { useRef, useState } from "react";
+import { useLocation } from "react-router";
 
 export default function ChallengeCreation() {
     const [formData, setFormData] = useState({
         name: '',
         rules: '',
     });
+
+    const location = useLocation();
+    const {gameName} = location.state;
 
     const [message, setMessage] = useState('');
 
@@ -23,7 +27,7 @@ export default function ChallengeCreation() {
     }
 
     const handleAction = () => {
-        setMessage('Défi créé : ' + formData.name);
+        setMessage('Défi créé : ' + formData.name + ' pour le jeu ' + gameName);
     }
     return (
         <div className="font-roboto h-full flex flex-col items-center bg-primary justify-center bg-transparent">
