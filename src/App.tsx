@@ -6,19 +6,29 @@ import ChallengeCreation from './pages/challengeCreation';
 import { Home } from './pages/home';
 import Header from './components/Header/Header';
 import Footer from './components/Footer';
-import DetailsJeu from './pages/[slugJeu]';
+import DetailsGame from './pages/[slugGame]';
+import Profile from './pages/profile';
+import LoadingScreen from './components/LoadingSscreen';
+import { useState } from 'react';
+import ChallengePage from './pages/[challengeId]';
 
 function App() {
+  const [isLoading, setIsLoading] = useState(false);
+
   return (
     <div className="w-full">
       <Header />
+
       <main className="min-h-screen flex justify-around flex-col">
+        {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/se-connecter" element={<Login />} />
           <Route path="/inscription" element={<Signup />} />
           <Route path="/creer-un-defi" element={<ChallengeCreation />} />
-          <Route path="/jeux/:slugJeu" element={<DetailsJeu />} />
+          <Route path="/jeux/:slugGame" element={<DetailsGame />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/challenges/:challengeId" element={<ChallengePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
