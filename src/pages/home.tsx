@@ -1,7 +1,17 @@
 import GameList from '../components/GameList';
 import RunList from '../components/RunList';
+import {homepageDataset} from '../data/fullDataset';
+import { useEffect, useState } from 'react';
+import { type IRun } from '../@types/run';
 
 export function Home() {
+  const [runs, setRuns] = useState<IRun[]>([]);
+
+
+  useEffect(() => {
+    setRuns(runCards());
+  }, []);
+
   return (
     <>
       <div>
@@ -47,7 +57,7 @@ export function Home() {
               ></iframe>
 
               <div className="grow">
-                <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" />
+                <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" runs={runs}/>
               </div>
             </div>
 
@@ -59,4 +69,22 @@ export function Home() {
       </div>
     </>
   );
+}
+
+function runCards(): IRun[]
+{
+      const runs = homepageDataset.runs;
+      
+      return runs.map((run:IRun) => {
+        return {
+        id: run.id,
+        title: run.title,
+        challenge_name: run.challenge_name,
+        game_avatar: run.game_avatar,
+        username: run.username,
+        rating: run.rating,
+        rank: run.rank,
+        video_url: run.video_url
+      }
+    });
 }

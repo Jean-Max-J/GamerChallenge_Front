@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import type { IChallenge } from '../data/challenge';
+import type { IChallenge } from '../@types/challenge';
 import { getChallengeById } from '../services/data-placeholder';
-import players from '../data/profile';
-import type { IProfile } from '../data/profile';
-import commentaries from '../data/commentary';
+import {profilePage} from '../data/fullDataset';
+import type { IProfile } from '../@types/user';
+import {commentaries} from '../data/fullDataset';
 import type ICommentary from '../@types/commentary';
 import { formatDate } from '../utils/formatDate';
 
@@ -15,6 +15,7 @@ export default function ChallengePage() {
   const [error, setError] = useState<string | null>(null);
   const [comment, setComment] = useState('');
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
+  const players = profilePage.profiles;
 
   useEffect(() => {
     async function fetchGame() {
@@ -54,7 +55,7 @@ export default function ChallengePage() {
       <div className="mx-20 flex flex-col items-center ">
         <section className="flex-4/3">
           <div className="flex flex-col text-center mb-5">
-            <h1 className="text-4xl">{challenge.name}</h1>
+            <h1 className="text-4xl">{challenge.title}</h1>
             <span>Crée le {formatDate(challenge.createdAt)}</span>
             <div className="flex flex-row items-center justify-center gap-2">
               <img className="w-12 h-12 rounded-full" src={players[1].avatar} />
