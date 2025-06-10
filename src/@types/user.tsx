@@ -11,3 +11,4 @@ export interface IProfile extends IUser{
     age: number;
     avatar: string;
 }
+
