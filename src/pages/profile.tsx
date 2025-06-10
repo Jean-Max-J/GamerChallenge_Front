@@ -1,5 +1,5 @@
 import profiles from "../data/profile";
-import RunList from "../components/RunList";
+import RunList from "../components/Home/RunList";
 
 export default function Profile() {
     return (

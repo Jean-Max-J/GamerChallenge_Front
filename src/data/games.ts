@@ -38,5 +38,16 @@ export default [
         videolink : "https://www.youtube.com/watch?v=example3",
         image : "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp",
         avatar : "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp"
+    },
+    
+    {
+        title : "Dark Souls III",
+        slug: "dark-souls-iii",
+        defi : "Complete the game without leveling up",
+        rating : 5,
+        pseudo : "SoulsPlayer",
+        videolink : "https://www.youtube.com/watch?v=example3",
+        image : "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp",
+        avatar : "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp"
     }
 ]as IGame[];

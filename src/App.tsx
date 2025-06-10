@@ -11,6 +11,7 @@ import Profile from './pages/profile';
 import LoadingScreen from './components/LoadingSscreen';
 import { useState } from 'react';
 import ChallengePage from './pages/[challengeId]';
+import { GameList } from './pages/gameList';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -30,6 +31,8 @@ function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/challenges/:challengeId" element={<ChallengePage />} />
           <Route path="*" element={<NotFound />} />
+          <Route path= "/jeux" element={<GameList/>}/>
+          
         </Routes>
       </main>
       <Footer />
