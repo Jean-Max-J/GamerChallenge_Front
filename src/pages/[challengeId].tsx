@@ -13,7 +13,7 @@ export default function ChallengePage() {
   const [challenge, setChallenge] = useState<IChallenge | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [comment, setComment] = useState('');
+  const [comment, setComment] = useState<ICommentary | null>(null);
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
   const players = profilePage.profiles;
 
@@ -124,8 +124,8 @@ export default function ChallengePage() {
             placeholder="Votre commentaire..."
             className="w-full bg-[image:var(--lr-gradient)] rounded-l-2xl h-10 px-4 max-md:rounded-r-2xl"
             name="content"
-            onChange={(e) => setComment(e.target.value)}
-            value={comment}
+            onChange={(e) => setComment({content: e.target.value, postedAt: new Date(), postedBy: profilePage.profiles[0].username})}
+            value={comment?.content}
           ></input>
           <button className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg mt-5 place-self-center -mx-1">
             Commenter
@@ -138,18 +138,18 @@ export default function ChallengePage() {
   function submitComment(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!comment.trim()) {
+    if (!comment?.content.trim()) {
       alert('Veuillez entrer un commentaire.');
       return;
     }
 
     const newComment: ICommentary = {
-      content: comment,
-      postedAt: new Date(),
-      postedBy: 'Anonymous',
+      content: comment.content,
+      postedAt: comment.postedAt,
+      postedBy: comment.postedBy,
     };
 
     setLocalCommentaries((prev) => [...prev, newComment]);
-    setComment('');
+    setComment(null);
   }
 }
