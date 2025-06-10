@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 export default function Footer() {
   const style = {
     footer:
-      'mt-10 h-[120px] w-full flex items-center justify-center font-roboto bg-[image:var(--lr-gradient)] lg:justify-center lg:items-center',
+      'mt-10 h-[120px] w-full flex items-center justify-center font-roboto bg-[image:var(--rl-gradient)] lg:justify-center lg:items-center',
     grid: 'grid grid-cols-5 sm:grid-cols-7 grid-rows-5 gap-0 sm:w-1/2 text-nowrap text-center text-sm',
     textCommon: 'text-center text-sm font-roboto',
     gamerChallenges:
