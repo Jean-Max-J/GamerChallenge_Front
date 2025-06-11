@@ -82,9 +82,12 @@ export default function ChallengePage() {
                   <div className="sm:w-1/3 max-md:my-2 text-center">
                     <h2>{player.username}</h2>
                   </div>
-                  <div className="flex flex-row max-md:flex-col justify-around sm:flex-1 text-center max-md:my-2">
-                    <span>Replay</span>
+                  <div className="flex flex-row max-md:flex-col justify-around sm:flex-1 text-center max-md:my-2 items-center">
+                    <span>▶ Replay</span>
+                    <div className="flex flex-col items-center">
+                    👍
                     <span>99 Votes</span>
+                    </div>
                   </div>
                 </article>
               </li>

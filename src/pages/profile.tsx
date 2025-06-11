@@ -39,7 +39,28 @@ export default function Profile() {
         <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
             <div className="flex w-full sm:flex flex-col gap-5 sm:flex-row justify-center items-center">
                 <div className="flex justify-center flex-col">
-                    <img src={profile.avatar} alt="photo de profile" className="w-52 h-52 rounded-full" />
+                    <label htmlFor="avatar">
+                    <img
+                        src={profile.avatar}
+                        alt="photo de profile"
+                        className="w-52 h-52 rounded-full border-2 border-transparent cursor-pointer hover:scale-110 hover:border-accent hover:border-2"
+                    />
+                    </label>
+                    <input
+                    type="file"
+                    id="avatar"
+                    name="avatar"
+                    className="hidden"
+                    onChange={(e) =>
+                    {
+                        const file = e.target.files?.[0];
+                        if (file)
+                        {
+                            const imageURL = URL.createObjectURL(file);
+                            setProfile({...profile, avatar: imageURL});
+                        }
+                    }}
+                    />
                     <button type="submit" id="profileFormSubmit" className="btn hidden sm:block bg-secondary border-2 border-transparent rounded-md hover:scale-110 p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
                 </div>
                 <form id="profileForm" action="" className="flex flex-col gap-2">

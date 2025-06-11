@@ -36,6 +36,8 @@ export default function DetailsGame() {
                 rank: null,
                 rating: challenge.rating,
                 username: challenge.username,
+                challengers_count: challenge.challengers_count,
+                votes: challenge.votes,
             }
         })
         setChallenges(challenges);
@@ -76,8 +78,8 @@ export default function DetailsGame() {
 
         </aside>
         <section className="flex-4/3 sm:mx-5">
-          <div className="flex flex-col text-center mb-5">
-            <h1 className="text-4xl">{game.name}</h1>
+          <div className="flex flex-col text-center mb-7">
+            <h1 className="text-4xl mb-7">{game.name}</h1>
             <span>Sortie le: {game.releaseDate?.toDateString()}</span>
             <span>Développé par: {game.developer}</span>
             <span>Édité par: {game.editor}</span>
@@ -96,12 +98,12 @@ export default function DetailsGame() {
             <article className="flex max-md:flex-col flex-row justify-between items-center">
               <div className="sm:w-1/3 max-md:my-2">
 
-                <h2>{challenge.title}</h2>
+                <h2 className="text-xl font-bold">{challenge.title}</h2>
                 <span><a href={`/challenges/${challenge.id}`}>Voir le défi</a></span>
               </div>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>
-                  <div className="flex flex-grow ">
+                  <div className="flex flex-grow">
                     <div className="flex flex-grow flex-col">
 
                       <div className="rating">
@@ -114,11 +116,17 @@ export default function DetailsGame() {
                     </div>
                   </div>
                 </span>
-                <span>{challenge.username}</span>
+                <span>🥇 {challenge.username}</span>
               </div>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <div className="flex flex-col items-center"> 
+                  👥
                 <span>{challenge.challengers_count} Participants</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  👍
                 <span>{challenge.votes} Votes</span>
+                </div>
 
               </div>
             </article>
