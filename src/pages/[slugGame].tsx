@@ -99,7 +99,7 @@ export default function DetailsGame() {
               <div className="sm:w-1/3 max-md:my-2">
 
                 <h2 className="text-xl font-bold">{challenge.title}</h2>
-                <span><a href={`/challenges/${challenge.id}`}>Voir le défi</a></span>
+                <span><a href={`/challenges/${challenge.id}`} className='w-fit hover:underline hover:text-accent hover:cursor-pointer italic'>Voir le défi</a></span>
               </div>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>

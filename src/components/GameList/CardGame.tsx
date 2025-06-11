@@ -14,7 +14,7 @@ export default function CardGame({ image, title, slug }: CardGameProps) {
       <div className="card-body">
         <div className="flex flex-col max-lg:flex max-lg:flex-col">
           <h1 className="card-title">{title}</h1>
-          <a className="hover:border-b-4 border-accent" href={`/jeux/${slug}`}>
+          <a className="w-fit hover:underline hover:text-accent hover:cursor-pointer italic" href={`/jeux/${slug}`}>
             Voir détail du jeu
           </a>
           <div className="flex flex-col gap-4 mt-4 justify-center">

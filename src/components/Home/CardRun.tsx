@@ -1,4 +1,4 @@
-import type { IRun } from '../@types/run';
+import type { IRun } from '../../@types/run';
 
 export default function CardRun({
   title,
