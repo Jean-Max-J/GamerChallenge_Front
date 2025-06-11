@@ -21,7 +21,7 @@ export default function Login() {
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="input input-border bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
+          className="input input-border bg-black placeholder:text-white text-white border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
         />
 
         <label htmlFor="password" className="text-white text-center font-medium">
