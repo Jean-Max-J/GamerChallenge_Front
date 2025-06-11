@@ -55,8 +55,8 @@ export default function ChallengePage() {
       <div className="mx-20 flex flex-col items-center ">
         <section className="flex-4/3">
           <div className="flex flex-col text-center mb-5">
-            <h1 className="text-4xl">{challenge.title}</h1>
-            <span>Crée le {formatDate(challenge.createdAt)}</span>
+            <h1 className="text-4xl mb-5">{challenge.title}</h1>
+            <span className="mb-5">Crée le {formatDate(challenge.createdAt)}</span>
             <div className="flex flex-row items-center justify-center gap-2">
               <img className="w-12 h-12 rounded-full" src={players[1].avatar} />
               <p>
@@ -67,7 +67,7 @@ export default function ChallengePage() {
               </p>
             </div>
           </div>
-          <p>{challenge.description}</p>
+          <p className="mb-5 text-center">{challenge.description}</p>
         </section>
         <button className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg mt-5">
           Je participe
@@ -122,12 +122,12 @@ export default function ChallengePage() {
           <input
             type="text"
             placeholder="Votre commentaire..."
-            className="w-full bg-[image:var(--lr-gradient)] rounded-l-2xl h-10 px-4 max-md:rounded-r-2xl"
+            className="w-full bg-[image:var(--lr-gradient)] border-2 border-transparent rounded-l-2xl h-10 px-4 max-md:rounded-r-2xl hover:border-accent hover:border-2"
             name="content"
             onChange={(e) => setComment({content: e.target.value, postedAt: new Date(), postedBy: profilePage.profiles[0].username})}
             value={comment?.content}
           ></input>
-          <button className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg mt-5 place-self-center -mx-1">
+          <button className="btn bg-secondary border-2 border-transparent rounded-r-2xl hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg mt-5 place-self-center -mx-1">
             Commenter
           </button>
         </form>
