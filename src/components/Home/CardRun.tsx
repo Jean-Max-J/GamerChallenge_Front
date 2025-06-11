@@ -1,4 +1,4 @@
-import type { IRun } from '../@types/run';
+import type { IRun } from '../../@types/run';
 
 export default function CardRun({
   title,
@@ -12,10 +12,9 @@ export default function CardRun({
 
 
   return (
-    <div className="card lg:card-side rounded-none shadow-none max-h-64 border-b-2 border-b-gray-50 pb-1">
-      <figure>
-        <img src={game_avatar} alt="Image du jeux" />
-      </figure>
+    <div className="card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
+
+      <img src={game_avatar} alt="Image du jeux" className="max-h-32 max-w-32 sm:max-h-64 max-sm:place-self-center sm:max-w-64" />
 
       <div className="card-body">
         <div className="flex flex-grow">

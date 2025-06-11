@@ -127,8 +127,8 @@ export const gameDetailsPage = {
             challenge_name: "Speedrun any%",
             rating: 2,
             username: "BicheVNR",
-            challengers_count: 2,
-            votes: 3,
+            challengers_count: 1,
+            votes: 10,
         },
         {
             id: 2,

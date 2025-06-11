@@ -36,6 +36,8 @@ export default function DetailsGame() {
                 rank: null,
                 rating: challenge.rating,
                 username: challenge.username,
+                challengers_count: challenge.challengers_count,
+                votes: challenge.votes,
             }
         })
         setChallenges(challenges);
@@ -68,7 +70,7 @@ export default function DetailsGame() {
     <div className="flex justify-center flex-col max-sm:items-center">
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
-          <button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg">
+          <button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg">
             Proposer un défi
           </button>
 
@@ -76,8 +78,8 @@ export default function DetailsGame() {
 
         </aside>
         <section className="flex-4/3 sm:mx-5">
-          <div className="flex flex-col text-center mb-5">
-            <h1 className="text-4xl">{game.name}</h1>
+          <div className="flex flex-col text-center mb-7">
+            <h1 className="text-4xl mb-7">{game.name}</h1>
             <span>Sortie le: {game.releaseDate?.toDateString()}</span>
             <span>Développé par: {game.developer}</span>
             <span>Édité par: {game.editor}</span>
@@ -96,12 +98,12 @@ export default function DetailsGame() {
             <article className="flex max-md:flex-col flex-row justify-between items-center">
               <div className="sm:w-1/3 max-md:my-2">
 
-                <h2>{challenge.title}</h2>
-                <span><a href={`/challenges/${challenge.id}`}>Voir le défi</a></span>
+                <h2 className="text-xl font-bold">{challenge.title}</h2>
+                <span><a href={`/challenges/${challenge.id}`} className='w-fit hover:underline hover:text-accent hover:cursor-pointer italic'>Voir le défi</a></span>
               </div>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>
-                  <div className="flex flex-grow ">
+                  <div className="flex flex-grow">
                     <div className="flex flex-grow flex-col">
 
                       <div className="rating">
@@ -114,11 +116,17 @@ export default function DetailsGame() {
                     </div>
                   </div>
                 </span>
-                <span>{challenge.username}</span>
+                <span>🥇 {challenge.username}</span>
               </div>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
+                <div className="flex flex-col items-center"> 
+                  👥
                 <span>{challenge.challengers_count} Participants</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  👍
                 <span>{challenge.votes} Votes</span>
+                </div>
 
               </div>
             </article>

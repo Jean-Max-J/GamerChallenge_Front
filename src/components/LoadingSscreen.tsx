@@ -17,7 +17,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         clearInterval(interval);
         setTimeout(() => {
           onComplete();
-        }, 2500);
+        }, 500);
       }
     }, 50);
 

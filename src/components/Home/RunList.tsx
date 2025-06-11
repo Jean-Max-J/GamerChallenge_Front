@@ -1,4 +1,4 @@
-import CardRun from '../CardRun';
+import CardRun from './CardRun';
 import { type IRun } from '../../@types/run';
 
 export default function RunList({title, gradient, runs}: {title: string, gradient: string, runs: IRun[]}) {
