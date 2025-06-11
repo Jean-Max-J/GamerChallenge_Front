@@ -69,7 +69,7 @@ export default function ChallengePage() {
           </div>
           <p>{challenge.description}</p>
         </section>
-        <button className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg mt-5">
+        <button className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg mt-5">
           Je participe
         </button>
       </div>

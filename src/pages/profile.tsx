@@ -40,7 +40,7 @@ export default function Profile() {
             <div className="flex w-full sm:flex flex-col gap-5 sm:flex-row justify-center items-center">
                 <div className="flex justify-center flex-col">
                     <img src={profile.avatar} alt="photo de profile" className="w-52 h-52 rounded-full" />
-                    <button type="submit" id="profileFormSubmit" className="btn hidden sm:block bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
+                    <button type="submit" id="profileFormSubmit" className="btn hidden sm:block bg-secondary border-2 border-transparent rounded-md hover:scale-110 p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
                 </div>
                 <form id="profileForm" action="" className="flex flex-col gap-2">
                     <label htmlFor="name" className="hidden sm:block text-center">Nom</label>
@@ -53,7 +53,7 @@ export default function Profile() {
                     <input type="number" value={profile.age} onChange={(e) => setProfile({...profile, age: parseInt(e.target.value)})} name="age" className="input input-border no-spinner bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2" />
                     <label htmlFor="email" className="hidden sm:block text-center">Email</label>
                     <input type="email" value={profile.email} onChange={(e) => setProfile({...profile, email: e.target.value})} name="email" className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2" />
-                    <button type="submit" className="btn sm:hidden bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
+                    <button type="submit" className="btn sm:hidden bg-secondary border-2 border-transparent rounded-md hover:scale-110 p-2 w-30 self-center mt-7 mb-7 hover:border-accent hover:border-2 hover:cursor-pointer">Enregistrer</button>
                 </form>
             </div>
             <div className="flex w-full flex-col sm:flex-row justify-center items-center gap-5">

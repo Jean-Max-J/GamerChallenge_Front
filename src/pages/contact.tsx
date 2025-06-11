@@ -42,7 +42,7 @@ export default function Contact() {
                 <label htmlFor="message" className="font-heading text-gray-50 text-xl">Message</label>
                 <textarea id="message" name="message" ref={textAreaRef} value={formData.message} onChange={updateFormData} className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left overflow-y-auto"></textarea>
 
-                <button type="submit" className="bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer">Envoyer</button>
+                <button type="submit" className="bg-secondary border-2 border-transparent rounded-md hover:scale-110 p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer">Envoyer</button>
             </form>
         </div>
     );

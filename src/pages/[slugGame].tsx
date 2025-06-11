@@ -68,7 +68,7 @@ export default function DetailsGame() {
     <div className="flex justify-center flex-col max-sm:items-center">
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
-          <button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="btn btn-soft bg-[#e2007a] border hover:inset-shadow-[0_0_20px] hover:inset-shadow-[#3bf60d] w-52 text-lg">
+          <button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg">
             Proposer un défi
           </button>
 
