@@ -7,6 +7,7 @@ import type { IProfile } from '../@types/user';
 import {commentaries} from '../data/fullDataset';
 import type ICommentary from '../@types/commentary';
 import { formatDate } from '../utils/formatDate';
+import Button from '../components/button';
 
 export default function ChallengePage() {
   const { challengeId } = useParams();
@@ -69,9 +70,9 @@ export default function ChallengePage() {
           </div>
           <p className="mb-5 text-center">{challenge.description}</p>
         </section>
-        <button className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg mt-5">
+        <Button className="self-center w-52 text-lg mt-5">
           Je participe
-        </button>
+        </Button>
       </div>
       <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)] overflow-y-auto max-md:text-center">
         <ul className="w-full lg:px-30 py-2 px-4 ">

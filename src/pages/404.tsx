@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import Button from '../components/button';
 
 export default function NotFound() {
   const navigate = useNavigate();
@@ -10,12 +11,12 @@ export default function NotFound() {
       <p className="text-2xl text-center mb-6 relative">
         Oops! La page que vous cherchez n'existe pas.
       </p>
-      <button
-        className="btn bg-[image:var(--bt-gradient-lr)] border-2 border-transparent hover:border-accent hover:border-2 hover:scale-110 hover:cursor-pointer relative"
+      <Button
+        className="relative"
         onClick={() => navigate('/')}
       >
         Accueil
-      </button>
+      </Button>
 
       <style>{`
         @keyframes intensity {

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import type { IGame } from '../@types/game';
 import type { IRun } from '../@types/run';
 import { useNavigate } from 'react-router';
+import Button from '../components/button';
 
 
 export default function DetailsGame() {
@@ -70,9 +71,9 @@ export default function DetailsGame() {
     <div className="flex justify-center flex-col max-sm:items-center">
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
-          <button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg">
+          <Button onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })} className="self-center w-52 text-lg">
             Proposer un défi
-          </button>
+          </Button>
 
           <img className="my-5" src={game.avatar} alt={game.name} />
 
@@ -121,11 +122,11 @@ export default function DetailsGame() {
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <div className="flex flex-col items-center"> 
                   👥
-                <span>{challenge.challengers_count} Participants</span>
+                <span>{challenge.challengers_count ? challenge.challengers_count > 1 ? challenge.challengers_count + " Participants" : challenge.challengers_count + " Participant" : "0 Participants"}</span>
                 </div>
                 <div className="flex flex-col items-center">
                   👍
-                <span>{challenge.votes} Votes</span>
+                <span>{challenge.votes ? challenge.votes > 1 ? challenge.votes + " Votes" : challenge.votes + " Vote" : "0 Votes"}</span>
                 </div>
 
               </div>
