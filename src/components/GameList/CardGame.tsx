@@ -1,4 +1,4 @@
-import profile from '../../data/profile';
+import { profilePage } from "../../data/fullDataset";
 
 export default function CardGame({ image, title, slug }: CardGameProps) {
   return (
@@ -18,7 +18,7 @@ export default function CardGame({ image, title, slug }: CardGameProps) {
             Voir détail du jeu
           </a>
           <div className="flex flex-col gap-4 mt-4 justify-center">
-            {profile.slice(0, 3).map((p) => (
+            {profilePage.profiles.slice(0, 3).map((p) => (
               <div key={p.username} className="flex items-center ">
                 <div className="flex items-center gap-2">
                   <div className="avatar ">

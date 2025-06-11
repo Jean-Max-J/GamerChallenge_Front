@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-
+import logo from '../assets/Gamer_Challenge.png';
 export default function Footer() {
   const style = {
     footer:
@@ -7,7 +7,7 @@ export default function Footer() {
     grid: 'grid grid-cols-5 sm:grid-cols-7 grid-rows-5 gap-0 sm:w-1/2 text-nowrap text-center text-sm',
     textCommon: 'text-center text-sm font-roboto',
     gamerChallenges:
-      'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-lg -m-[2px]',
+      'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-lg -m-[4px]',
     hover:
       'hover:text-green-500 hover:scale-110 hover:text-shadow-[0_0_2px_rgba(0,0,0)] hover:drop-shadow-[0_0_2px_rgba(0,0,0)]',
   };
@@ -15,20 +15,23 @@ export default function Footer() {
   return (
     <footer className={style.footer}>
       <div className={style.grid}>
-        <NavLink to="/" className={`max-sm:col-span-2  lg:col-start-4 row-start-1 ${style.hover}`}>
+        <NavLink
+          to="/jeux"
+          className={`max-sm:col-span-2  lg:col-start-4 row-start-1 ${style.hover}`}
+        >
           Jeux
         </NavLink>
         <NavLink to="/" className={`max-sm:col-span-2  lg:col-start-3 row-start-2 ${style.hover}`}>
           Jeux populaires
         </NavLink>
         <NavLink
-          to="/"
+          to="/defis"
           className={`max-sm:col-span-2 lg:col-start-2 row-start-4 lg:row-start-3 ${style.hover}`}
         >
           Challenges
         </NavLink>
         <NavLink
-          to="/"
+          to="/contact"
           className={`max-sm:col-span-2  lg:col-start-3 row-start-5 lg:row-start-4 ${style.hover}`}
         >
           Contact
@@ -37,19 +40,19 @@ export default function Footer() {
           Crée par...
         </span>
         <NavLink
-          to="/"
+          to="/a-propos"
           className={`col-start-4 lg:col-start-5 sm:col-start-6 row-start-4 ${style.hover}`}
         >
           A propos
         </NavLink>
         <NavLink
-          to="/"
+          to="/politique-de-confidentialites"
           className={`col-start-4 sm:col-start-6 row-start-2 lg:row-start-3 ${style.hover}`}
         >
           Confidentialités
         </NavLink>
         <NavLink
-          to="/"
+          to="/mentions-legales"
           className={`col-start-4 lg:col-start-5 sm:col-start-6 row-start-1 lg:row-start-2 ${style.hover}`}
         >
           Mentions <span className="hidden lg:inline">Légales</span>
@@ -57,7 +60,7 @@ export default function Footer() {
         <span
           className={`max-sm:col-span-5 lg:col-start-4 row-start-3 sm:col-start-4 ${style.gamerChallenges} pointer-events-none`}
         >
-          GamerChallenges
+          <img src={logo} className="h-8 rounded place-self-center " />
         </span>
       </div>
     </footer>

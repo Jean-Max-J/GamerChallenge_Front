@@ -6,7 +6,7 @@
     --font-heading: "Racing Sans One", cursive;
     --font-roboto: "Roboto", sans-serif;
     
-    --lr-gradient: linear-gradient(to right, #350591 0%, #e2007a 100%);
+    --lr-gradient: linear-gradient(to right, transparent 0%, #e2007a 100%);
     --rl-gradient: linear-gradient(to left,  transparent 0%, #e2007a 100%);
     --bt-gradient-lr: linear-gradient(50deg, #e2007a 100%, transparent);
     --tb-gradient: linear-gradient(to bottom, #e2007a 0%, transparent 100%);
