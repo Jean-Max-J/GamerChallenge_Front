@@ -1,4 +1,4 @@
-import RunList from "../components/RunList";
+import RunList from "../components/Home/RunList";
 import {profilePage} from "../data/fullDataset";
 import { type IProfile } from "../@types/user";
 import { type IRun } from "../@types/run";
