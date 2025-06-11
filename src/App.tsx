@@ -1,16 +1,45 @@
 import { Route, Routes } from 'react-router';
-import { Login } from './pages/login';
-import { Signup } from './pages/signup';
+import Login from './pages/login';
+import Signup from './pages/signup';
+import NotFound from './pages/404';
+import ChallengeCreation from './pages/challengeCreation';
+import { Home } from './pages/home';
+import Header from './components/Header/Header';
 import Footer from './components/Footer';
+import DetailsGame from './pages/[slugGame]';
+import Profile from './pages/profile';
+import LoadingScreen from './components/LoadingSscreen';
+import { useState } from 'react';
+import ChallengePage from './pages/[challengeId]';
+import AboutPage from './pages/aboutPage';
+import LegalNotice from './pages/legalNotices';
+import PrivacyPolicy from './pages/privacyPolicy';
+import Contact from './pages/contact';
 
 function App() {
+  const [isLoading, setIsLoading] = useState(false);
+
   return (
-    <div className="w-screen h-screen">
-      <Routes>
-        <Route path="/" />
-        <Route path="/se-connecter" element={<Login />} />
-        <Route path="/inscription" element={<Signup />} />
-      </Routes>
+    <div className="w-full">
+      <Header />
+
+      <main className="min-h-screen flex justify-around flex-col">
+        {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/se-connecter" element={<Login />} />
+          <Route path="/inscription" element={<Signup />} />
+          <Route path="/creer-un-defi" element={<ChallengeCreation />} />
+          <Route path="/jeux/:slugGame" element={<DetailsGame />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/challenges/:challengeId" element={<ChallengePage />} />
+          <Route path="/a-propos" element={<AboutPage />} />
+          <Route path="/mentions-legales" element={<LegalNotice />} />
+          <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

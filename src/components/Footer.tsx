@@ -1,76 +1,68 @@
 import { NavLink } from 'react-router';
-
+import logo from '../assets/Gamer_Challenge.png';
 export default function Footer() {
   const style = {
     footer:
-      'fixed bottom-0 h-[120px] w-screen flex items-center justify-center font-roboto bg-[image:var(--lr-gradient)]',
-    grid: 'grid grid-cols-3 grid-rows-3 lg:grid-cols-7 lg:grid-rows-5 gap-0 lg:w-1/2 w-full text-nowrap text-center text-sm',
+      'mt-10 h-[120px] w-full flex items-center justify-center font-roboto bg-[image:var(--rl-gradient)] lg:justify-center lg:items-center',
+    grid: 'grid grid-cols-5 sm:grid-cols-7 grid-rows-5 gap-0 sm:w-1/2 text-nowrap text-center text-sm',
+    textCommon: 'text-center text-sm font-roboto',
     gamerChallenges:
-      'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-sm lg:text-lg -m-[2px]',
+      'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-lg -m-[4px]',
     hover:
-      'hover:text-green-500 hover:scale-110 hover:text-shadow-[0_0_2px_rgba(0,0,0)] hover:drop-shadow-[0_0_2px_rgba(0,0,0)]',
+      'hover:text-green-500 hover:scale-110 hover:text-shadow-[0_0_2px_rgba(0,0,0)] hover:drop-shadow-[0_0_2px_rgba(0,255,0,1)]',
   };
 
   return (
     <footer className={style.footer}>
       <div className={style.grid}>
-        {/* Ligne 1 */}
         <NavLink
-          to="/"
-          className={`col-start-1 row-start-1 lg:col-start-4 lg:row-start-1 ${style.hover}`}
+          to="/jeux"
+          className={`max-sm:col-span-2  lg:col-start-4 row-start-1 ${style.hover}`}
         >
           Jeux
         </NavLink>
-        <NavLink
-          to="/"
-          className={`col-start-2 row-start-1 lg:col-start-3 lg:row-start-4 ${style.hover}`}
-        >
-          Contact
-        </NavLink>
-        <NavLink
-          to="/"
-          className={`col-start-3 row-start-1 lg:col-start-5 lg:row-start-2 ${style.hover}`}
-        >
-          Mentions <span className="hidden lg:inline">Légales</span>
-        </NavLink>
-
-        {/* Ligne 2 */}
-        <span
-          className={`col-start-1 row-start-2 lg:col-start-4 lg:row-start-3 ${style.gamerChallenges} pointer-events-none`}
-        >
-          GamerChallenges
-        </span>
-        <NavLink
-          to="/"
-          className={`col-start-2 row-start-2 lg:col-start-3 lg:row-start-2 ${style.hover}`}
-        >
+        <NavLink to="/" className={`max-sm:col-span-2  lg:col-start-3 row-start-2 ${style.hover}`}>
           Jeux populaires
         </NavLink>
         <NavLink
-          to="/"
-          className={`col-start-3 row-start-2 lg:col-start-5 lg:row-start-4 ${style.hover}`}
+          to="/defis"
+          className={`max-sm:col-span-2 lg:col-start-2 row-start-4 lg:row-start-3 ${style.hover}`}
+        >
+          Défis
+        </NavLink>
+        <NavLink
+          to="/contact"
+          className={`max-sm:col-span-2  lg:col-start-3 row-start-5 lg:row-start-4 ${style.hover}`}
+        >
+          Contact
+        </NavLink>
+        <span className="col-start-4 lg:col-start-4 sm:col-start-6 row-start-5 pointer-events-none">
+          Crée par Quintessium
+        </span>
+        <NavLink
+          to="/a-propos"
+          className={`col-start-4 lg:col-start-5 sm:col-start-6 row-start-4 ${style.hover}`}
         >
           A propos
         </NavLink>
-
-        {/* Ligne 3 */}
         <NavLink
-          to="/"
-          className={`col-start-1 row-start-3 lg:col-start-2 lg:row-start-3 ${style.hover}`}
-        >
-          Challenges
-        </NavLink>
-        <NavLink
-          to="/"
-          className={`col-start-2 row-start-3 lg:col-start-6 lg:row-start-3 ${style.hover}`}
+          to="/politique-de-confidentialites"
+          className={`col-start-4 sm:col-start-6 row-start-2 lg:row-start-3 ${style.hover}`}
         >
           Confidentialités
         </NavLink>
-        <span
-          className={`col-start-3 row-start-3 lg:col-start-4 lg:row-start-5 pointer-events-none`}
+        <NavLink
+          to="/mentions-legales"
+          className={`col-start-4 lg:col-start-5 sm:col-start-6 row-start-1 lg:row-start-2 ${style.hover}`}
         >
-          Crée par la team
-        </span>
+          Mentions <span className="hidden lg:inline">Légales</span>
+        </NavLink>
+        <NavLink
+          to="/"
+          className={`max-sm:col-span-5 lg:col-start-4 row-start-3 sm:col-start-4 ${style.gamerChallenges} ${style.hover}`}
+        >
+          <img src={logo} className="h-8 rounded place-self-center " />
+        </NavLink>
       </div>
     </footer>
   );
