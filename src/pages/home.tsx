@@ -1,5 +1,5 @@
-import GameList from '../components/GameList';
-import RunList from '../components/RunList';
+import GameList from '../components/Home/PopularGameList';
+import RunList from '../components/Home/RunList';
 import {homepageDataset} from '../data/fullDataset';
 import { useEffect, useState } from 'react';
 import { type IRun } from '../@types/run';

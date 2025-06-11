@@ -8,12 +8,14 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         <em className="my-2 text">🎮 Notre Mission</em>
+        <br />
         GamerChallenges est né d'une passion commune : créer la plateforme ultime de défis gaming !
         Notre objectif ? Transformer chaque session de jeu en opportunité d'exploits épiques et de
         moments de gloire partagés avec une communauté de passionnés.
       </p>
       <p className="my-5">
         <em className="my-2 text">🚀 Le Concept</em>
+        <br />
         <strong>Défie • Joue • Prouve • Gagne</strong> <br />
         Une application web interactive où les gamers peuvent créer des défis sur leurs jeux
         préférés, relever ceux des autres, partager leurs vidéos d'exploits et gravir les
@@ -21,6 +23,7 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         <em className="my-2 text">⚡ Comment ça marche</em>
+        <br />
         <strong>1. Inscription :</strong> Créez votre profil de gamer légendaire <br />
         <strong>2. Connexion :</strong> Liez vos comptes de jeux (APIs intégrées) <br />
         <strong>3. Défis :</strong> Créez ou acceptez des challenges épiques <br />
@@ -29,6 +32,7 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         <em className="my-2 text">🎯 Public Cible</em>
+        <br />
         <strong>Gamers occasionnels :</strong> Qui veulent pimenter leurs sessions <br />
         <strong>Joueurs confirmés :</strong> Cherchant de nouveaux challenges <br />
         <strong>Streamers/Créateurs :</strong> Pour du contenu original <br />
@@ -36,6 +40,7 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         <em className="my-2 text">🌟 Fonctionnalités Principales</em>
+        <br />
         <strong>Défis Variés :</strong> Speedrun, high score, tricks, créativité <br />
         <strong>Validation Communautaire :</strong> Système de votes et modération <br />
         <strong>Classements Multi-niveaux :</strong> Global, par jeu, par catégorie <br />
@@ -45,6 +50,7 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         <em className="my-2 text">💪 Nos Valeurs</em>
+        <br />
         <strong>Fair-Play :</strong> Compétition saine et respectueuse <br />
         <strong>Innovation :</strong> Toujours à la pointe de la tech gaming <br />
         <strong>Communauté :</strong> Plateforme créée par et pour les gamers <br />
@@ -53,12 +59,14 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         <em className="my-2 text">🎊 Rejoignez l'Aventure</em>
+        <br />
         Que vous soyez un casual gamer cherchant du fun ou un pro en quête de nouveaux défis,
         GamerChallenges est votre terrain de jeu ! Créez des moments épiques, partagez vos exploits,
         et devenez une légende de la communauté gaming.
       </p>
       <p className="my-5">
-        <em className="my-2 text">📞 Contact Équipe</em>
+        <em className="my-2 text">📞 Contact</em>
+        <br />
         📧 team@gamerchallenges.fr <br />
         📧 feedback@gamerchallenges.fr <br />
         🎮 Discord : GamerChallenges Official <br />
@@ -67,6 +75,7 @@ export default function AboutPage() {
       </p>
       <p className="my-5">
         GamerChallenges - "Where Legends Are Born" <br />
+        <br />
         <em>
           Une plateforme développée avec passion par une équipe de gamers, pour des gamers.
           Rejoignez-nous et écrivez votre légende !

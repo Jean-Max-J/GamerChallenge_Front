@@ -15,7 +15,7 @@ export default function NavLinks() {
 
   return (
     <div
-      className={`h-full flex ${
+      className={`bg-[image:var(--lr-gradient)] h-full flex ${
         isMobile ? 'flex-col' : 'flex-row items-center px-4'
       } justify-between m-5 sm:m-0`}
     >
@@ -23,7 +23,11 @@ export default function NavLinks() {
         <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
           <li className={style.inlineSpace}>
             <NavLink to="/">
-              <img src={logo} className="h-10 rounded place-self-center " />
+              <img
+                src={logo}
+                className="h-10 rounded place-self-center"
+                alt="GamerChallenges Logo"
+              />
             </NavLink>
           </li>
           <li className={style.inlineSpace}>

@@ -9,7 +9,7 @@ export default function Footer() {
     gamerChallenges:
       'text-[#350591] font-bold drop-shadow-[0_0_2px_rgba(0,255,0,1)] text-shadow-[0_0_2px_rgba(0,255,0,1)] font-heading place-self-center text-lg -m-[4px]',
     hover:
-      'hover:text-green-500 hover:scale-110 hover:text-shadow-[0_0_2px_rgba(0,0,0)] hover:drop-shadow-[0_0_2px_rgba(0,0,0)]',
+      'hover:text-green-500 hover:scale-110 hover:text-shadow-[0_0_2px_rgba(0,0,0)] hover:drop-shadow-[0_0_2px_rgba(0,255,0,1)]',
   };
 
   return (
@@ -28,7 +28,7 @@ export default function Footer() {
           to="/defis"
           className={`max-sm:col-span-2 lg:col-start-2 row-start-4 lg:row-start-3 ${style.hover}`}
         >
-          Challenges
+          Défis
         </NavLink>
         <NavLink
           to="/contact"
@@ -37,7 +37,7 @@ export default function Footer() {
           Contact
         </NavLink>
         <span className="col-start-4 lg:col-start-4 sm:col-start-6 row-start-5 pointer-events-none">
-          Crée par...
+          Crée par Quintessium
         </span>
         <NavLink
           to="/a-propos"
@@ -57,11 +57,12 @@ export default function Footer() {
         >
           Mentions <span className="hidden lg:inline">Légales</span>
         </NavLink>
-        <span
-          className={`max-sm:col-span-5 lg:col-start-4 row-start-3 sm:col-start-4 ${style.gamerChallenges} pointer-events-none`}
+        <NavLink
+          to="/"
+          className={`max-sm:col-span-5 lg:col-start-4 row-start-3 sm:col-start-4 ${style.gamerChallenges} ${style.hover}`}
         >
-          <img src={logo} className="h-8 rounded place-self-center " />
-        </span>
+          <img src={logo} className="h-8 rounded place-self-center" alt="GamerChallenges Logo" />
+        </NavLink>
       </div>
     </footer>
   );
