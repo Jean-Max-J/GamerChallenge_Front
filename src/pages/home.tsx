@@ -21,10 +21,11 @@ export function Home() {
             fontSize: '2rem',
             fontFamily: 'Racing Sans One, cursive',
             textAlign: 'center',
+            marginBottom: '2rem',
           }}
         >
           {' '}
-          Le Gaming, pour les gamers
+          Ici, on se défie!
         </h1>
         <h3
           style={{
@@ -47,7 +48,7 @@ export function Home() {
           <div className="flex gap-5 lg:max-w-3/4 xs:max-w-100% lg:flex-row flex-col">
             <div>
               <iframe
-                className="w-full"
+                className="w-full mb-5"
                 height="315"
                 src="https://www.youtube.com/embed/W-MrhVPEqRo?si=ZOYDdp1nlHjUc6VJ"
                 title="YouTube video player"
