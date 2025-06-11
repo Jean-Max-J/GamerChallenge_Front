@@ -61,7 +61,7 @@ export default function Footer() {
           to="/"
           className={`max-sm:col-span-5 lg:col-start-4 row-start-3 sm:col-start-4 ${style.gamerChallenges} ${style.hover}`}
         >
-          <img src={logo} className="h-8 rounded place-self-center " />
+          <img src={logo} className="h-8 rounded place-self-center" alt="GamerChallenges Logo" />
         </NavLink>
       </div>
     </footer>
