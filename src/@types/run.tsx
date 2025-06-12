@@ -17,4 +17,5 @@ export interface IRun{
     video_url?: string;
     challengers_count?: number;
     votes?: number;
+    createdAt?: Date;
 }

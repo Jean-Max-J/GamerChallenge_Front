@@ -130,6 +130,7 @@ export const gameDetailsPage = {
             username: "BicheVNR",
             challengers_count: 1,
             votes: 10,
+            createdAt: new Date(),
         },
         {
             id: 2,
@@ -139,6 +140,7 @@ export const gameDetailsPage = {
             username: "BadHass",
             challengers_count: 2,
             votes: 3,
+            createdAt: new Date(),
         }
     ]
 }

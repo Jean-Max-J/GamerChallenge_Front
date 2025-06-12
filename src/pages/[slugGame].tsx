@@ -41,6 +41,7 @@ export default function DetailsGame() {
                 username: challenge.username,
                 challengers_count: challenge.challengers_count,
                 votes: challenge.votes,
+                createdAt: challenge.createdAt,
             }
         })
         setChallenges(challenges);
@@ -104,6 +105,7 @@ export default function DetailsGame() {
                 <h2 className="text-xl font-bold hover:underline hover:text-accent hover:cursor-pointer"> <a href={`/challenges/${challenge.id}`}>{challenge.title}</a></h2>
                 <span className='w-fit italic'>{`${challenge.challenge_description?.slice(0, 25)}...`}</span>
               </div>
+              <span>{challenge.createdAt ? formatDate(challenge.createdAt) : 'Date de création non disponible'}</span>
               <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                 <span>
                   <div className="flex flex-grow">
