@@ -9,7 +9,7 @@ export function Home() {
 
 
   useEffect(() => {
-    setRuns(runCards());
+    setRuns(homepageDataset.runs);
   }, []);
 
   return (
@@ -37,9 +37,9 @@ export function Home() {
           }}
         >
           Relevez le défi ! <br />
-          Bienveue sur GamerChallenges, la plateforme où les joueurs de tous niveaux s'affrontent à
+          Bienvenue sur GamerChallenges, la plateforme où les joueurs de tous niveaux s'affrontent à
           travers des challenges fun et créatifs. <br />
-          Propose,participe,vote...et grimpe dans le classement !
+          Propose, participe, vote... et grimpe dans le classement !
         </h3>
       </div>
 
@@ -70,22 +70,4 @@ export function Home() {
       </div>
     </>
   );
-}
-
-function runCards(): IRun[]
-{
-      const runs = homepageDataset.runs;
-      
-      return runs.map((run:IRun) => {
-        return {
-        id: run.id,
-        title: run.title,
-        challenge_name: run.challenge_name,
-        game_avatar: run.game_avatar,
-        username: run.username,
-        rating: run.rating,
-        rank: run.rank,
-        video_url: run.video_url
-      }
-    });
 }

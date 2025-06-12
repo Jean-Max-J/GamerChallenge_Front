@@ -8,18 +8,24 @@ export const homepageDataset = {
             game_avatar: "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp",
             title: "The Legend of Zelda: Breath of the Wild",
             challenge_name: "Speedrun any%",
+            game_id: 1,
+            challenge_id: 1,
             rating: 2,
             username: "BicheVNR",
             video_url: "https://www.youtube.com/watch?v=example1",
+            createdAt: new Date()
         },
         {
             id: 2,
             game_avatar: "https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp",
             title: "Super Mario Odyssey",
             challenge_name: "Speedrun any%",
+            game_id: 2,
+            challenge_id: 1,
             rating: 3,
             username: "BadHass",
             video_url: "https://www.youtube.com/watch?v=example2",
+            createdAt: new Date()
         }
     ],
     "games": [
@@ -125,18 +131,22 @@ export const gameDetailsPage = {
         {
             id: 1,
             challenge_name: "Speedrun any%",
+            challenge_description: "Everything is allowed",
             rating: 2,
             username: "BicheVNR",
             challengers_count: 1,
             votes: 10,
+            createdAt: new Date(),
         },
         {
             id: 2,
             challenge_name: "Speedrun low%",
+            challenge_description: "End the game with the lowest possible percentage",
             rating: 3,
             username: "BadHass",
             challengers_count: 2,
             votes: 3,
+            createdAt: new Date(),
         }
     ]
 }
@@ -152,7 +162,7 @@ export const challengePage = {
             rules: "Speedrun any%",
             createdAt: new Date(),
             description: "Speedrun any%",
-            
+            votes: 10,
         },
         {
             id: 2,
@@ -163,6 +173,7 @@ export const challengePage = {
             rules: "Speedrun low%",
             createdAt: new Date(),
             description: "Speedrun low%",
+            votes: 3,
         }
     ]
 };

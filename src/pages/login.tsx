@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Button from '../components/button';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -35,12 +36,12 @@ export default function Login() {
           className="input input-border bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
         />
 
-        <button
+        <Button
           type="submit"
-          className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer"
+          className="p-2 w-30 self-center mt-7"
         >
           Se connecter
-        </button>
+        </Button>
       </form>
       <a href="/forgot-password" className="text-accent hover:underline hover:scale-110 hover:text-white italic ">
         Mot de passe oublié?

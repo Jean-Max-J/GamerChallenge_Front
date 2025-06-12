@@ -1,13 +1,17 @@
 import type { IRun } from '../../@types/run';
+import { formatDate } from '../../utils/formatDate';
 
 export default function CardRun({
   title,
   challenge_name,
+  game_id,
+  challenge_id,
   rating,
   username,
   rank,
   video_url,
   game_avatar,
+  createdAt,
 }: IRun) {
 
 
@@ -19,8 +23,8 @@ export default function CardRun({
       <div className="card-body">
         <div className="flex flex-grow">
           <div className="flex flex-grow flex-col pr-2">
-            <h2 className="card-title">{title}</h2>
-            <p>{challenge_name}</p>
+            <h2 className="card-title hover:underline hover:text-accent hover:cursor-pointer"><a href={`/jeux/${game_id}`}>{title}</a></h2>
+            <p className='italic hover:underline hover:text-accent hover:cursor-pointer'><a href={`/challenges/${challenge_id}`}>{challenge_name}</a></p>
             <div className="rating">
               {Array.from({ length: 5 }, (_, index) => (
                 <span className="text-3xl bg-transparent" key={index} style={{ color: index < (rating || 0) ? 'gold' : 'white' }}>
@@ -31,7 +35,7 @@ export default function CardRun({
           </div>
 
           {username ? (
-          <div className="flex flex-col gap-2 justify-center">
+          <div className="flex flex-col gap-4 justify-center">
             <div className="flex items-center gap-2">
               <div className="avatar">
                 <div className="ring-primary ring-offset-base-100 w-8 rounded-full ring-2">
@@ -49,6 +53,9 @@ export default function CardRun({
               </svg>
               <a href={video_url}>Lien vers la vidéo</a>
             </div>
+            <div className="flex items-center gap-2">
+              <span>{createdAt ? `Date de publication: ${formatDate(createdAt)}` : 'Date de publication non disponible'}</span>
+            </div>
           </div>
           ) : rank ? (
           <div className="flex flex-col gap-2 justify-center">
@@ -65,7 +72,7 @@ export default function CardRun({
               <a href={video_url}>Lien vers la vidéo</a>
             </div>
             <div className="flex items-center gap-2">
-              <a href="#">Abandonner</a>
+              <a href="#" className="hover:underline hover:text-accent hover:cursor-pointer">Abandonner</a>
             </div>
           </div>
           }

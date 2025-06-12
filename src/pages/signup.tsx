@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Button from '../components/button';
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -102,12 +103,12 @@ export default function Signup() {
           </div>
         </div>
 
-        <button
+        <Button
           type="submit"
-          className="btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer"
+          className="p-2 w-30 self-center mt-7"
         >
           S'inscrire
-        </button>
+        </Button>
       </form>
       <a href="/login" className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black">
         Déjà inscrit?
