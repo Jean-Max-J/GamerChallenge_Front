@@ -1,12 +1,11 @@
 import GameList from '../components/Home/PopularGameList';
 import RunList from '../components/Home/RunList';
-import {homepageDataset} from '../data/fullDataset';
+import { homepageDataset } from '../data/fullDataset';
 import { useEffect, useState } from 'react';
 import { type IRun } from '../@types/run';
 
 export function Home() {
   const [runs, setRuns] = useState<IRun[]>([]);
-
 
   useEffect(() => {
     setRuns(homepageDataset.runs);
@@ -14,33 +13,14 @@ export function Home() {
 
   return (
     <>
-      <div>
-        <h1
-          style={{
-            color: 'white',
-            fontSize: '2rem',
-            fontFamily: 'Racing Sans One, cursive',
-            textAlign: 'center',
-            marginBottom: '2rem',
-          }}
-        >
-          {' '}
-          Ici, on se défie!
-        </h1>
-        <h3
-          style={{
-            color: 'white',
-            fontSize: '20px',
-            fontFamily: 'Roboto, sans-serif',
-            textAlign: 'center',
-            marginBottom: '2rem',
-          }}
-        >
-          Relevez le défi ! <br />
+      <div className="flex flex-col items-center mb-12">
+        <h1 className="text-4xl text-center mb-6"> Ici, on se défie!</h1>
+        <h3 className="text-xl text-center">Relevez le défi !</h3>
+        <p className="m-auto">
           Bienvenue sur GamerChallenges, la plateforme où les joueurs de tous niveaux s'affrontent à
           travers des challenges fun et créatifs. <br />
           Propose, participe, vote... et grimpe dans le classement !
-        </h3>
+        </p>
       </div>
 
       <div className="flex justify-center">
@@ -58,7 +38,7 @@ export function Home() {
               ></iframe>
 
               <div className="grow">
-                <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" runs={runs}/>
+                <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" runs={runs} />
               </div>
             </div>
 

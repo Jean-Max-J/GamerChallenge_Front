@@ -61,7 +61,8 @@ div{
   }
   
  /* animation bar de chargement loading screen */
-  @layer utilities{
+  @layer utilities{    
+
     @keyframes loading{
       0%{
         transform: translateX(-100%);
