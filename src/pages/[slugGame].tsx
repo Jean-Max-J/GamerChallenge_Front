@@ -5,6 +5,7 @@ import type { IGame } from '../@types/game';
 import type { IRun } from '../@types/run';
 import { useNavigate } from 'react-router';
 import Button from '../components/button';
+import { formatDate } from '../utils/formatDate';
 
 
 export default function DetailsGame() {
@@ -81,7 +82,7 @@ export default function DetailsGame() {
         <section className="flex-4/3 sm:mx-5">
           <div className="flex flex-col text-center mb-7">
             <h1 className="text-4xl mb-7">{game.name}</h1>
-            <span>Sortie le: {game.releaseDate?.toDateString()}</span>
+            <span>Sortie le: {game.releaseDate ? formatDate(game.releaseDate) : 'Date de sortie non disponible'}</span>
             <span>Développé par: {game.developer}</span>
             <span>Édité par: {game.editor}</span>
 
