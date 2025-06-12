@@ -72,7 +72,7 @@ export default function CardRun({
               <a href={video_url}>Lien vers la vidéo</a>
             </div>
             <div className="flex items-center gap-2">
-              <a href="#">Abandonner</a>
+              <a href="#" className="hover:underline hover:text-accent hover:cursor-pointer">Abandonner</a>
             </div>
           </div>
           }

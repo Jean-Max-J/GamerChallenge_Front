@@ -7,6 +7,7 @@ export interface IChallenge{
     createdAt: Date;
     user_id: number;
     game_id: number;
+    votes: number;
 }
 
 export interface IVote_Challenge{

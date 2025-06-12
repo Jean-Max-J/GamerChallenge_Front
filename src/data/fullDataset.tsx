@@ -162,7 +162,7 @@ export const challengePage = {
             rules: "Speedrun any%",
             createdAt: new Date(),
             description: "Speedrun any%",
-            
+            votes: 10,
         },
         {
             id: 2,
@@ -173,6 +173,7 @@ export const challengePage = {
             rules: "Speedrun low%",
             createdAt: new Date(),
             description: "Speedrun low%",
+            votes: 3,
         }
     ]
 };

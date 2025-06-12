@@ -16,6 +16,8 @@ export default function ChallengePage() {
   const [error, setError] = useState<string | null>(null);
   const [comment, setComment] = useState<ICommentary | null>(null);
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
+  const [vote, setVote] = useState<number>(0);
+  const [hasVoted, setHasVoted] = useState<boolean>(false);
   const players = profilePage.profiles;
 
   useEffect(() => {
@@ -29,6 +31,7 @@ export default function ChallengePage() {
       try {
         const challengeData = await getChallengeById(Number(challengeId));
         setChallenge(challengeData);
+        setVote(challengeData.votes);
       } catch (err) {
         setError(err + 'Erreur de fetch des donnée du challenge');
       } finally {
@@ -70,9 +73,17 @@ export default function ChallengePage() {
           </div>
           <p className="mb-5 text-center">{challenge.description}</p>
         </section>
-        <Button className="self-center w-52 text-lg mt-5">
-          Je participe
-        </Button>
+        <div className="flex flex-row gap-5 mb-6">
+          <Button className="self-center w-52 text-lg mt-5">
+            Je participe
+          </Button>
+          <Button className="self-center w-52 text-lg mt-5" onClick={() => submitVote(vote, setVote, hasVoted, setHasVoted)}>
+              Voter
+          </Button>
+        </div>
+        <div className="flex flex-row">
+          <span>{`🔥 ${vote}`}</span>
+        </div>
       </div>
       <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)] overflow-y-auto max-md:text-center">
         <ul className="w-full lg:px-30 py-2 px-4 ">
@@ -156,4 +167,12 @@ export default function ChallengePage() {
     setLocalCommentaries((prev) => [...prev, newComment]);
     setComment(null);
   }
+}
+
+function submitVote(vote: number, setVote: React.Dispatch<React.SetStateAction<number>>, hasVoted: boolean, setHasVoted: React.Dispatch<React.SetStateAction<boolean>>) {
+  if (hasVoted) {
+    return;
+  }
+  setVote(vote + 1);
+  setHasVoted(true);
 }

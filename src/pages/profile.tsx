@@ -34,7 +34,7 @@ export default function Profile() {
         });
         setChallengesDone(challengeDoneCards());
         setChallengesCurrent(challengeCurrentCards());
-    }, [profile]);
+    }, []);
     
     return (
         <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
