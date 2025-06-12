@@ -1,4 +1,5 @@
 import type { IRun } from '../../@types/run';
+import { formatDate } from '../../utils/formatDate';
 
 export default function CardRun({
   title,
@@ -8,6 +9,7 @@ export default function CardRun({
   rank,
   video_url,
   game_avatar,
+  createdAt,
 }: IRun) {
 
 
@@ -31,7 +33,7 @@ export default function CardRun({
           </div>
 
           {username ? (
-          <div className="flex flex-col gap-2 justify-center">
+          <div className="flex flex-col gap-4 justify-center">
             <div className="flex items-center gap-2">
               <div className="avatar">
                 <div className="ring-primary ring-offset-base-100 w-8 rounded-full ring-2">
@@ -48,6 +50,9 @@ export default function CardRun({
                 />
               </svg>
               <a href={video_url}>Lien vers la vidéo</a>
+            </div>
+            <div className="flex items-center gap-2">
+              <span>{createdAt ? `Date de publication: ${formatDate(createdAt)}` : 'Date de publication non disponible'}</span>
             </div>
           </div>
           ) : rank ? (

@@ -11,6 +11,7 @@ export const homepageDataset = {
             rating: 2,
             username: "BicheVNR",
             video_url: "https://www.youtube.com/watch?v=example1",
+            createdAt: new Date()
         },
         {
             id: 2,
@@ -20,6 +21,7 @@ export const homepageDataset = {
             rating: 3,
             username: "BadHass",
             video_url: "https://www.youtube.com/watch?v=example2",
+            createdAt: new Date()
         }
     ],
     "games": [

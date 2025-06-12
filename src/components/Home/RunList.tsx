@@ -17,6 +17,7 @@ export default function RunList({title, gradient, runs}: {title: string, gradien
             username={run.username}
             video_url={run.video_url}
             game_avatar={run.game_avatar}
+            createdAt={run.createdAt}
           />
         ))}
       </div>

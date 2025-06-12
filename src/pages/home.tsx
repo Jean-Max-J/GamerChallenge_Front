@@ -9,7 +9,7 @@ export function Home() {
 
 
   useEffect(() => {
-    setRuns(runCards());
+    setRuns(homepageDataset.runs);
   }, []);
 
   return (
@@ -70,22 +70,4 @@ export function Home() {
       </div>
     </>
   );
-}
-
-function runCards(): IRun[]
-{
-      const runs = homepageDataset.runs;
-      
-      return runs.map((run:IRun) => {
-        return {
-        id: run.id,
-        title: run.title,
-        challenge_name: run.challenge_name,
-        game_avatar: run.game_avatar,
-        username: run.username,
-        rating: run.rating,
-        rank: run.rank,
-        video_url: run.video_url
-      }
-    });
 }
