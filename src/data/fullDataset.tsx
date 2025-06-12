@@ -125,6 +125,7 @@ export const gameDetailsPage = {
         {
             id: 1,
             challenge_name: "Speedrun any%",
+            challenge_description: "Everything is allowed",
             rating: 2,
             username: "BicheVNR",
             challengers_count: 1,
@@ -133,6 +134,7 @@ export const gameDetailsPage = {
         {
             id: 2,
             challenge_name: "Speedrun low%",
+            challenge_description: "End the game with the lowest possible percentage",
             rating: 3,
             username: "BadHass",
             challengers_count: 2,
