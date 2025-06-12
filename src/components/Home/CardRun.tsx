@@ -4,6 +4,8 @@ import { formatDate } from '../../utils/formatDate';
 export default function CardRun({
   title,
   challenge_name,
+  game_id,
+  challenge_id,
   rating,
   username,
   rank,
@@ -21,8 +23,8 @@ export default function CardRun({
       <div className="card-body">
         <div className="flex flex-grow">
           <div className="flex flex-grow flex-col pr-2">
-            <h2 className="card-title">{title}</h2>
-            <p>{challenge_name}</p>
+            <h2 className="card-title hover:underline hover:text-accent hover:cursor-pointer"><a href={`/jeux/${game_id}`}>{title}</a></h2>
+            <p className='italic hover:underline hover:text-accent hover:cursor-pointer'><a href={`/challenges/${challenge_id}`}>{challenge_name}</a></p>
             <div className="rating">
               {Array.from({ length: 5 }, (_, index) => (
                 <span className="text-3xl bg-transparent" key={index} style={{ color: index < (rating || 0) ? 'gold' : 'white' }}>

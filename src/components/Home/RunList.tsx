@@ -12,6 +12,8 @@ export default function RunList({title, gradient, runs}: {title: string, gradien
             id={run.id}
             title={run.title}
             challenge_name={run.challenge_name}
+            game_id={run.game_id}
+            challenge_id={run.challenge_id}
             rating={run.rating}
             rank={run.rank}
             username={run.username}
