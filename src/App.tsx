@@ -16,6 +16,7 @@ import AboutPage from './pages/aboutPage';
 import LegalNotice from './pages/legalNotices';
 import PrivacyPolicy from './pages/privacyPolicy';
 import Contact from './pages/contact';
+import ChallengesList from './pages/challengesList';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -38,9 +39,9 @@ function App() {
           <Route path="/mentions-legales" element={<LegalNotice />} />
           <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/challenges" element={<ChallengesList />} />
           <Route path="*" element={<NotFound />} />
-          <Route path= "/jeux" element={<GameList/>}/>
-          
+          <Route path="/jeux" element={<GameList />} />
         </Routes>
       </main>
       <Footer />

@@ -1,22 +1,21 @@
-import { profilePage } from "../../data/fullDataset";
+import { NavLink } from 'react-router';
+import { profilePage } from '../../data/fullDataset';
 
 export default function CardGame({ image, title, slug }: CardGameProps) {
   return (
-    <div className="card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
-
-        <img
-          src={image}
-          alt="image d'un jeu"
-          className="max-h-28 max-w-28 sm:max-h-50 sm:max-w-50 place-self-center"
-        />
-      
+    <NavLink
+      to={`/jeux/${slug}`}
+      className="bg-[#360591bd] xl:w-1/3 xl:flex-1/4 max-xl:w-1/2 max-xl:flex-1/4 max-sm:flex-auto max-sm:min-w-full w-full flex hover:scale-110 transition-transform duration-300 cursor-pointer hover:bg-[#1e0947bd] card lg:card-side rounded-none hover:shadow-[#3bf60d] hover:shadow-[1px_1px_1px] hover:rounded-br-md hover:rounded-tl-md p-5"
+    >
+      <img
+        src={image}
+        alt="image d'un jeu"
+        className="max-h-28 max-w-28 sm:max-h-50 sm:max-w-50 self-center"
+      />
 
       <div className="card-body">
         <div className="flex flex-col max-lg:flex max-lg:flex-col">
-          <h1 className="card-title">{title}</h1>
-          <a className="w-fit hover:underline hover:text-accent hover:cursor-pointer italic" href={`/jeux/${slug}`}>
-            Voir détail du jeu
-          </a>
+          <h1 className="card-title max-lg:text-center">{title}</h1>
           <div className="flex flex-col gap-4 mt-4 justify-center">
             {profilePage.profiles.slice(0, 3).map((p) => (
               <div key={p.username} className="flex items-center ">
@@ -33,7 +32,7 @@ export default function CardGame({ image, title, slug }: CardGameProps) {
           </div>
         </div>
       </div>
-    </div>
+    </NavLink>
   );
 }
 

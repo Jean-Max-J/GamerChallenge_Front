@@ -11,7 +11,7 @@ export default function Login() {
   };
   return (
     <div className="font-roboto h-full flex flex-col items-center bg-primary justify-center bg-transparent">
-      <h1 className="mb-7 font-heading text-2xl font-bold">Se connecter</h1>
+      <h1 className="mb-7 font-heading text-4xl font-bold">Se connecter</h1>
 
       <form className="flex flex-col mb-7" action={handleAction}>
         <label htmlFor="email" className="text-white text-center font-medium">
@@ -36,17 +36,20 @@ export default function Login() {
           className="input input-border bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
         />
 
-        <Button
-          type="submit"
-          className="p-2 w-30 self-center mt-7"
-        >
+        <Button type="submit" className="p-2 w-30 self-center mt-7">
           Se connecter
         </Button>
       </form>
-      <a href="/forgot-password" className="text-accent hover:underline hover:scale-110 hover:text-white italic ">
+      <a
+        href="/forgot-password"
+        className="text-accent hover:underline hover:scale-110 hover:text-white italic "
+      >
         Mot de passe oublié?
       </a>
-      <a href="/register" className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black">
+      <a
+        href="/register"
+        className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
+      >
         Pas encore inscrit?
       </a>
       {message && <p className="text-center text-white mt-7">{message}</p>}

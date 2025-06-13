@@ -26,7 +26,7 @@ export default function Signup() {
 
   return (
     <div className="font-roboto flex flex-col h-full items-center bg-primary justify-center bg-transparent">
-      <h1 className="mb-7 font-heading text-2xl font-bold">Inscription</h1>
+      <h1 className="mb-7 font-heading text-4xl font-bold">Inscription</h1>
       <form className="flex flex-col mb-7" action={handleAction}>
         <div className="flex flex-col sm:flex-row sm:gap-7">
           <div className="LeftPart flex flex-col">
@@ -103,14 +103,14 @@ export default function Signup() {
           </div>
         </div>
 
-        <Button
-          type="submit"
-          className="p-2 w-30 self-center mt-7"
-        >
+        <Button type="submit" className="p-2 w-30 self-center mt-7">
           S'inscrire
         </Button>
       </form>
-      <a href="/login" className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black">
+      <a
+        href="/login"
+        className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
+      >
         Déjà inscrit?
       </a>
       {message && <p className="text-center text-white mt-7">{message}</p>}
