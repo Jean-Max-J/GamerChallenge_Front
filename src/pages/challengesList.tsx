@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { type IChallenge } from '../@types/challenge';
 import { getAllChallenges } from '../services/challenges.service';
-import LoadingBar from '../components/loadingBar';
+import QueryStatusDisplay from '../components/QueryStatusDisplay';
 
 //const challenges = challengePage.challenges;
 
@@ -23,17 +23,7 @@ export default function ChallengesList() {
     queryFn: getAllChallenges,
   });
 
-  if (isLoading) {
-    return (
-      <div className="m-auto">
-        <LoadingBar />
-      </div>
-    );
-  }
-
-  if (error) {
-    return <div className="text-center animate-glow text-4xl">Error: {error.message}</div>;
-  }
+  <QueryStatusDisplay isLoading={isLoading} error={error} />;
 
   return (
     <div className="w-[80%] m-auto">
