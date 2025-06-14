@@ -17,35 +17,38 @@ import LegalNotice from './pages/legalNotices';
 import PrivacyPolicy from './pages/privacyPolicy';
 import Contact from './pages/contact';
 import ChallengesList from './pages/challengesList';
+import { AuthProvider } from './contexts/authContext';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
 
   return (
-    <div className="w-full">
-      <Header />
+    <AuthProvider>
+      <div className="w-full">
+        <Header />
 
-      <main className="min-h-screen flex justify-around flex-col">
-        {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/se-connecter" element={<Login />} />
-          <Route path="/inscription" element={<Signup />} />
-          <Route path="/creer-un-defi" element={<ChallengeCreation />} />
-          <Route path="/jeux/:slugGame" element={<DetailsGame />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/challenges/:challengeId" element={<ChallengePage />} />
-          <Route path="/a-propos" element={<AboutPage />} />
-          <Route path="/mentions-legales" element={<LegalNotice />} />
-          <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/challenges" element={<ChallengesList />} />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/jeux" element={<GameList />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+        <main className="min-h-screen flex justify-around flex-col">
+          {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/se-connecter" element={<Login />} />
+            <Route path="/inscription" element={<Signup />} />
+            <Route path="/creer-un-defi" element={<ChallengeCreation />} />
+            <Route path="/jeux/:slugGame" element={<DetailsGame />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/challenges/:challengeId" element={<ChallengePage />} />
+            <Route path="/a-propos" element={<AboutPage />} />
+            <Route path="/mentions-legales" element={<LegalNotice />} />
+            <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/challenges" element={<ChallengesList />} />
+            <Route path="*" element={<NotFound />} />
+            <Route path="/jeux" element={<GameList />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </AuthProvider>
   );
 }
 

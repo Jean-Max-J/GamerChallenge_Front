@@ -1,20 +1,21 @@
 import { useState } from 'react';
 import Button from '../components/button';
+import { authSignUp } from '../services/auth.service';
 
 export default function Signup() {
   const [formData, setFormData] = useState({
-    name: '',
+    lastname: '',
     firstname: '',
     username: '',
     email: '',
     password: '',
-    passwordConfirm: '',
   });
 
   const [message, setMessage] = useState('');
 
   const handleAction = () => {
     setMessage('Inscription reussie : ' + formData.email);
+    authSignUp(formData);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,19 +26,19 @@ export default function Signup() {
   };
 
   return (
-    <div className="font-roboto flex flex-col h-full items-center bg-primary justify-center bg-transparent">
+    <div className="font-roboto flex flex-col h-full items-center justify-center bg-transparent">
       <h1 className="mb-7 font-heading text-4xl font-bold">Inscription</h1>
       <form className="flex flex-col mb-7" action={handleAction}>
         <div className="flex flex-col sm:flex-row sm:gap-7">
           <div className="LeftPart flex flex-col">
-            <label htmlFor="name" className="text-center font-medium hidden sm:inline-block">
+            <label htmlFor="lastname" className="text-center font-medium hidden sm:inline-block">
               Nom
             </label>
             <input
               type="text"
               placeholder="Nom"
               onChange={handleChange}
-              name="name"
+              name="lastname"
               className="input input-border bg-white placeholder:text-gray-500 sm:placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
             />
 
