@@ -1,7 +1,10 @@
+import { type IGame } from "./game";
+
 export interface IChallenge{
     id: number;
     title: string;
     slug: string;
+    Game: IGame,
     description: string;
     rules: string;
     createdAt: Date;
