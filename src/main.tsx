@@ -11,8 +11,8 @@ const queryClient = new QueryClient();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      <Background />
       <QueryClientProvider client={queryClient}>
-        <Background />
         <App />
       </QueryClientProvider>
     </BrowserRouter>
