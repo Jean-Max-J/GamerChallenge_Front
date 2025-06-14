@@ -40,9 +40,6 @@ axiosConfig.interceptors.request.use(
             //si on garde une state faudrait pensé a là vidé
             // avec userState(null) par exemple
 
-
-        // Redirection vers la page de connexion
-        window.location.href = '/se-connecter';
       }
   
       return Promise.reject(error);

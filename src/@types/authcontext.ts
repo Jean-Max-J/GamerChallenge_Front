@@ -1,0 +1,7 @@
+import type { IUser } from "./user";
+
+export type AuthContextType = {
+    user: IUser | null;
+    login: (userData: IUser) => void;
+    logout: () => void;
+  };

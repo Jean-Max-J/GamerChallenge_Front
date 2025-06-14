@@ -1,6 +1,7 @@
 import { NavLink, useLocation } from 'react-router';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import logo from '../../assets/Gamer_Challenge.png';
+import { useAuth } from '../../contexts/authContext';
 
 const style = {
   inlineSpace:
@@ -12,6 +13,8 @@ export default function NavLinks() {
   const location = useLocation();
   // Pour verifié si on est en mobile ou non via le custom hook
   const isMobile = useIsMobile();
+
+  const { user, logout } = useAuth();
 
   return (
     <div
@@ -63,29 +66,49 @@ export default function NavLinks() {
       </header>
 
       <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
-        <li className={style.inlineSpace}>
-          <NavLink
-            className={`w-full ${
-              location.pathname === '/se-connecter' ? 'border-b border-[#3bf60d]' : ''
-            }`}
-            to="/se-connecter"
-          >
-            Se connecter
-          </NavLink>
-        </li>
-        <li className={style.inlineSpace}>
-          <NavLink
-            className={`w-full ${
-              location.pathname === '/inscription' ? 'border-b border-[#3bf60d] ' : ''
-            }`}
-            to="/inscription"
-          >
-            Créer un compte
-          </NavLink>
-        </li>
-        <li className="self-center">
-          <button className={style.inlineSpace}>Déconnexion</button>
-        </li>
+        {!user && (
+          <>
+            <li className={style.inlineSpace}>
+              <NavLink
+                className={`w-full ${
+                  location.pathname === '/se-connecter' ? 'border-b border-[#3bf60d]' : ''
+                }`}
+                to="/se-connecter"
+              >
+                Se connecter
+              </NavLink>
+            </li>
+            <li className={style.inlineSpace}>
+              <NavLink
+                className={`w-full ${
+                  location.pathname === '/inscription' ? 'border-b border-[#3bf60d]' : ''
+                }`}
+                to="/inscription"
+              >
+                Créer un compte
+              </NavLink>
+            </li>
+          </>
+        )}
+        {user && (
+          <>
+            <li className="self-center">
+              <NavLink
+                className={`w-full ${
+                  location.pathname === '/inscription' ? 'border-b border-[#3bf60d]' : ''
+                }`}
+                to="/profile"
+              >
+                Mon compte
+              </NavLink>
+            </li>
+            <li className="self-center">
+              <button className={style.inlineSpace} onClick={logout}>
+                Déconnexion
+              </button>
+            </li>
+          </>
+        )}
       </ul>
     </div>
   );

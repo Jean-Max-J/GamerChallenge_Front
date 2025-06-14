@@ -1,19 +1,37 @@
 import { useState } from 'react';
 import Button from '../components/button';
+import { authLogin } from '../services/auth.service';
+import { useNavigate } from 'react-router';
+import { useAuth } from '../contexts/authContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
-  const handleAction = () => {
-    setMessage('Connexion reussie : ' + email);
+  const handleAction = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      //on se co vers la backend
+      const { user } = await authLogin({ email, password });
+
+      //ensuite on utilise celle du contexte pour mettre le login dans le local
+      login(user);
+
+      //et on est redirect vers la page profile
+      navigate('/profile');
+    } catch (e) {
+      console.log(e);
+      setMessage('Échec de la connexion.');
+    }
   };
   return (
-    <div className="font-roboto h-full flex flex-col items-center bg-primary justify-center bg-transparent">
+    <div className="font-roboto h-full flex flex-col items-center justify-center bg-transparent">
       <h1 className="mb-7 font-heading text-4xl font-bold">Se connecter</h1>
 
-      <form className="flex flex-col mb-7" action={handleAction}>
+      <form className="flex flex-col mb-7" onSubmit={handleAction}>
         <label htmlFor="email" className="text-white text-center font-medium">
           Identifiant
         </label>
