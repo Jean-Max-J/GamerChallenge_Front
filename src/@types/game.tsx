@@ -1,17 +1,20 @@
 import { type IUser } from './user';
+import { type IChallenge } from './challenge';
 
 export interface IGame {
   id: number;
   name: string;
   slug: string;
   synopsis?: string;
-  releaseDate?: Date;
+  release_date?: Date;
   editor?: string;
-  developer?: string;
-  avatar?: string;
+  developper?: string;
   rating?: number;
-  leaderboard?: ILeaderboard[];
+  //leaderboard?: ILeaderboard[];
   game_cover: string;
+  Challenges?: IChallenge[];
+  Genres?: { id: number; name: string }[];
+  Platforms?: { id: number; name: string }[];
 }
 
 export interface ILeaderboard {

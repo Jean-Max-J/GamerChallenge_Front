@@ -23,7 +23,9 @@ export default function ChallengesList() {
     queryFn: getAllChallenges,
   });
 
-  <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  if (isLoading || error) {
+    return <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  }
 
   return (
     <div className="w-[80%] m-auto">
@@ -36,12 +38,12 @@ export default function ChallengesList() {
               className="block bg-[#360591bd] hover:scale-110 transition-transform duration-300 cursor-pointer hover:bg-[#1e0947bd] card lg:card-side rounded-none hover:shadow-[#3bf60d] hover:shadow-[1px_1px_1px] hover:rounded-br-md hover:rounded-tl-md p-5 h-full"
             >
               <div className="flex flex-col gap-2 h-full">
-                <div className="flex flex-col justify-baseline border-b-1 border-[#3bf60d]">
+                <div className="flex flex-col justify-baseline border-b-1 border-[#3bf60d] py-5">
                   <h2 className="text-center !font-heading">{challenge.title}</h2>
                   <em className="text-center">{challenge.Game?.name}</em>
                 </div>
-                <span className="border-b-1 border-[#3bf60d]">{challenge.rules}</span>
-                <p>{challenge.description}</p>
+                <span className="border-b-1 border-[#3bf60d] py-5">{challenge.rules}</span>
+                <p className="py-5">{challenge.description}</p>
               </div>
             </NavLink>
           </li>

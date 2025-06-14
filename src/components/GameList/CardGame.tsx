@@ -5,7 +5,8 @@ export default function CardGame({ image, title, slug }: CardGameProps) {
   return (
     <NavLink
       to={`/jeux/${slug}`}
-      className="bg-[#360591bd] xl:w-1/3 xl:flex-1/4 max-xl:w-1/2 max-xl:flex-1/4 max-sm:flex-auto max-sm:min-w-full w-full flex hover:scale-110 transition-transform duration-300 cursor-pointer hover:bg-[#1e0947bd] card lg:card-side rounded-none hover:shadow-[#3bf60d] hover:shadow-[1px_1px_1px] hover:rounded-br-md hover:rounded-tl-md p-5"
+      // merci GPT pour le calcul de la width
+      className="bg-[#360591bd] xl:max-w-[calc(33.333%-21.333px)] xl:flex-1/3  max-xl:flex-1/3 max-sm:flex-auto flex hover:scale-110 transition-transform duration-300 cursor-pointer hover:bg-[#1e0947bd] card lg:card-side rounded-none hover:shadow-[#3bf60d] hover:shadow-[1px_1px_1px] hover:rounded-br-md hover:rounded-tl-md p-5"
     >
       <div
         className="h-50 sm:max-h-50 sm:max-w-50 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d91] border"

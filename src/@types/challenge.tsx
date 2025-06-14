@@ -1,21 +1,33 @@
-import { type IGame } from "./game";
+import { type IGame } from './game';
+import type { IUser } from './user';
 
-export interface IChallenge{
-    id: number;
-    title: string;
-    slug: string;
-    Game: IGame,
-    description: string;
-    rules: string;
-    createdAt: Date;
-    user_id: number;
-    game_id: number;
-    votes: number;
+export interface IChallenge {
+  id: number;
+  title: string;
+  slug: string;
+  Game: IGame;
+  description: string;
+  rules: string;
+  created_at: Date;
+  user_id: number;
+  game_id: number;
+  VoteChallenges: IVote_Challenge[];
+  User: IUser;
+  Participations: IParticipation[];
 }
 
-export interface IVote_Challenge{
-    id: number;
-    user_id: number;
-    challenge_id: number;
-    createdAt: Date;
+export interface IVote_Challenge {
+  id: number;
+  user_id: number;
+  challenge_id: number;
+  dateVote: Date;
+}
+
+export interface IParticipation {
+  id: number;
+  video_url: string;
+  description: string;
+  dateSubmit: Date;
+  user_id: number;
+  challenge_id: number;
 }

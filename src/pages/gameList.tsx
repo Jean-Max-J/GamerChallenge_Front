@@ -13,17 +13,17 @@ export function GameList() {
     queryFn: getAllGames,
   });
 
-  <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  if (isLoading || error) {
+    return <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  }
 
   return (
     <div>
       <h1 className="title text-center w-full mt-8 text-4xl">Liste des jeux</h1>
-      <div className="px-2 sm:px-8 md:px-16">
-        <div className="flex max-sm:flex-col flex-row flex-wrap py-5 px-8 gap-8 bg-[image:var(--tb-gradient)] w-full">
-          {games.map((game) => (
-            <CardGame key={game.id} title={game.name} image={game.game_cover} slug={game.slug} />
-          ))}
-        </div>
+      <div className="flex max-sm:flex-col justify-start flex-row flex-wrap py-5 px-8 gap-8 bg-[image:var(--tb-gradient)] m-8">
+        {games.map((game) => (
+          <CardGame key={game.id} title={game.name} image={game.game_cover} slug={game.slug} />
+        ))}
       </div>
     </div>
   );
