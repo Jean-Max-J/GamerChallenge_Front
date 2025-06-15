@@ -5,6 +5,7 @@
 @theme {
     --font-heading: "Racing Sans One", cursive;
     --font-roboto: "Roboto", sans-serif;
+    --text-color: #ffffff;
     
     --lr-gradient: linear-gradient(to right, transparent 0%, #e2007a 100%);
     --rl-gradient: linear-gradient(to left,  transparent 0%, #e2007a 100%);
@@ -32,6 +33,9 @@
 @tailwind utilities;
 @plugin "daisyui";
 
+[data-theme="main"]{
+  color: var(--text-color);
+}
 *{
     font-family: var(--font-roboto);
 
