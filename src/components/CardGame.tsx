@@ -9,16 +9,6 @@ export default function CardGame({ game }: {game: IGame}) {
         <div className="card-body">
           <h2 className="card-title">{game.name}</h2>
         </div>
-        <div key={game.id} className="flex items-center ">
-                <div className="flex items-center gap-2">
-                  <div className="avatar ">
-                    <div className="w-8 rounded-full ring-2 ring-primary ring-offset-base-100">
-                        <img src={game.Challenges?.[0].User.avatar} alt={`${game.Challenges?.[0].User.username}'s avatar`} />
-                    </div>
-                  </div>
-                  <div>{game.Challenges?.[0].User.username}</div>
-                </div>
-              </div>
       </div>
     </NavLink>
   );
