@@ -13,7 +13,7 @@ export interface IGame {
   developper?: string;
   rating?: number;
   //leaderboard?: ILeaderboard[];
-  image: string;
+  game_cover: string;
   Challenges?: IChallenge[];
   Genres?: { id: number; name: string }[];
   Platforms?: { id: number; name: string }[];

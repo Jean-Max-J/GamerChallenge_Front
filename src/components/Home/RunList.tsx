@@ -21,7 +21,7 @@ export default function RunList({title, gradient, runs}: {title: string, gradien
             username={run.User.username}
             user_avatar={run.User.avatar}
             video_url={run.video_url}
-            game_avatar={run.Challenge.Game.image}
+            game_avatar={run.Challenge.Game.game_cover}
             created_at={run.created_at}
           />
         ))}

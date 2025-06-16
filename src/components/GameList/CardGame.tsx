@@ -9,7 +9,7 @@ export default function CardGame({ game, isBestContributor }: {game: IGame, isBe
     >
       <div
         className="h-50 sm:max-h-50 sm:max-w-50 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d91] border"
-        style={{ backgroundImage: `url(${game.image})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }}
+        style={{ backgroundImage: `url(${game.game_cover})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }}
       ></div>
 
       <div className="card-body">
