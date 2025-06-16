@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router';
 import { type IGame } from '../../@types/game';
 
-export default function CardGame({ game }: {game: IGame}) {
+export default function CardGame({ game }: { game: IGame }) {
   return (
     <NavLink
       to={`/jeux/${game.slug}`}
@@ -9,7 +9,11 @@ export default function CardGame({ game }: {game: IGame}) {
     >
       <div
         className="h-50 sm:max-h-50 sm:max-w-50 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d91] border"
-        style={{ backgroundImage: `url(${game.game_cover})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }}
+        style={{
+          backgroundImage: `url(${game.game_cover})`,
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+        }}
       ></div>
 
       <div className="card-body">
@@ -17,21 +21,20 @@ export default function CardGame({ game }: {game: IGame}) {
           <h1 className="card-title max-lg:text-center text-shadow-black text-shadow-lg">
             {game.name}
           </h1>
-          
+
           <div className="flex flex-col gap-4 mt-4 justify-center">
             <div className="flex items-center gap-2">
               <div className="avatar ">
                 <div className="w-8 rounded-full ring-2 ring-primary ring-offset-base-100">
-                  <img 
-                    src={game.Challenges?.[0]?.User?.avatar} 
-                    alt={`${game.Challenges?.[0]?.User?.username}'s avatar`} 
+                  <img
+                    src={game.Challenges?.[0]?.User?.avatar}
+                    alt={`${game.Challenges?.[0]?.User?.username}'s avatar`}
                   />
                 </div>
               </div>
               <div>{game.Challenges?.[0]?.User?.username}</div>
             </div>
           </div>
-          
         </div>
       </div>
     </NavLink>
