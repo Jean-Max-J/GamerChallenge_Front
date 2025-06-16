@@ -7,13 +7,13 @@ import { formatDate } from '../utils/formatDate';
 import Button from '../components/button';
 import { useQuery } from '@tanstack/react-query';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [comment, setComment] = useState<ICommentary | null>(null);
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
-
+  const [vote, setVote] = useState<number>(0);
   const [hasVoted, setHasVoted] = useState<boolean>(false);
   const players = profilePage.profiles;
 
@@ -29,7 +29,10 @@ export default function ChallengePage() {
     enabled: !!challengeId,
   });
 
-  const [vote, setVote] = useState<number>(challenge!.VoteChallenges.length);
+  useEffect(() => {
+    if (!challenge) return;
+    setVote(challenge.VoteChallenges.length);
+  }, [challenge]);
 
   if (isLoading || error) {
     return <QueryStatusDisplay isLoading={isLoading} error={error} />;
