@@ -4,7 +4,6 @@ import axiosConfig from './axiosConfig';
 
 export async function getAllGames(): Promise<IGame[]> {
     const response = await axiosConfig.get('/games');
-    console.log(response.data);
     return response.data;
 };
 
