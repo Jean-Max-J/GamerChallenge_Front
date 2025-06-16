@@ -10,7 +10,6 @@ export async function getAllRuns(limit: number, offset: number, sortField: strin
            sortOrder: sortOrder  
         }
     });
-    console.log(response.data);
     return response.data;
 }
 
