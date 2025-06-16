@@ -30,4 +30,6 @@ export interface IParticipation {
   dateSubmit: Date;
   user_id: number;
   challenge_id: number;
+  VoteParticipations: [];
+  User: IUser;
 }

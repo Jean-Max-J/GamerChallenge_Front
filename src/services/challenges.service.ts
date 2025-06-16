@@ -8,3 +8,7 @@ export async function getAllChallenges(): Promise<IChallenge[]> {
     return response.data;
 };
 
+export async function getChallengeById(id: string): Promise<IChallenge>{
+    const response = await axiosConfig.get(`/challenges/${id}`);
+    return response.data
+}
