@@ -4,6 +4,7 @@ export interface IUser {
   lastname: string;
   username: string;
   email: string;
+  avatar?: string;
   createdAt?: Date;
 }
 

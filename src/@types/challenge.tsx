@@ -13,6 +13,7 @@ export interface IChallenge {
   game_id: number;
   VoteChallenges: IVote_Challenge[];
   User: IUser;
+  Users: IUser[];
   Participations: IParticipation[];
 }
 

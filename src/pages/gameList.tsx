@@ -22,7 +22,7 @@ export function GameList() {
       <h1 className="title text-center w-full mt-8 text-4xl">Liste des jeux</h1>
       <div className="flex max-sm:flex-col justify-start flex-row flex-wrap py-5 px-8 gap-8 bg-[image:var(--tb-gradient)] m-8">
         {games.map((game) => (
-          <CardGame key={game.id} title={game.name} image={game.game_cover} slug={game.slug} />
+          <CardGame key={game.id} game={game} isBestContributor={true} />
         ))}
       </div>
     </div>

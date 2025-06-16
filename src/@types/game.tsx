@@ -3,6 +3,8 @@ import { type IChallenge } from './challenge';
 
 export interface IGame {
   id: number;
+  User: IUser;
+  Challenge: IChallenge;
   name: string;
   slug: string;
   synopsis?: string;
@@ -11,7 +13,7 @@ export interface IGame {
   developper?: string;
   rating?: number;
   //leaderboard?: ILeaderboard[];
-  game_cover: string;
+  image: string;
   Challenges?: IChallenge[];
   Genres?: { id: number; name: string }[];
   Platforms?: { id: number; name: string }[];
