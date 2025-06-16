@@ -1,17 +1,25 @@
 import GameList from '../components/Home/PopularGameList';
 import RunList from '../components/Home/RunList';
-import { homepageDataset } from '../data/fullDataset';
-import { useEffect, useState } from 'react';
-import { type IRun } from '../@types/run';
+import { getAllRuns } from '../services/run.service';
+import { useQuery } from '@tanstack/react-query';
+import QueryStatusDisplay from '../components/QueryStatusDisplay';
 
 export function Home() {
-  const [runs, setRuns] = useState<IRun[]>([]);
 
-  useEffect(() => {
-    setRuns(homepageDataset.runs);
-  }, []);
+const {data: runs = [], isLoading, error} = useQuery({
+    queryKey: ['runs'],
+    queryFn: () => getAllRuns(10,0, 'created_at', 'desc'),
+    
+});
 
-  return (
+
+if (isLoading || error) {
+    return (
+        <QueryStatusDisplay isLoading={isLoading} error={error} />
+    );
+}
+
+return (
     <>
       <div className="flex flex-col items-center mb-12">
         <h1 className="text-4xl text-center mb-6"> Ici, on se défie!</h1>

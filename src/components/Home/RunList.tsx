@@ -10,16 +10,19 @@ export default function RunList({title, gradient, runs}: {title: string, gradien
           <CardRun
             key={run.id}
             id={run.id}
-            title={run.title}
-            challenge_name={run.challenge_name}
-            game_id={run.game_id}
-            challenge_id={run.challenge_id}
+            User={run.User}
+            Challenge={run.Challenge}
+            title={run.Challenge.Game.name}
+            slug={run.Challenge.Game.slug}
+            challenge_name={run.Challenge.title}
+            challenge_id={run.Challenge.id}
             rating={run.rating}
             rank={run.rank}
-            username={run.username}
+            username={run.User.username}
+            user_avatar={run.User.avatar}
             video_url={run.video_url}
-            game_avatar={run.game_avatar}
-            createdAt={run.createdAt}
+            game_avatar={run.Challenge.Game.game_cover}
+            created_at={run.created_at}
           />
         ))}
       </div>

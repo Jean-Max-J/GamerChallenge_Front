@@ -3,6 +3,8 @@ import { type IChallenge } from './challenge';
 
 export interface IGame {
   id: number;
+  User: IUser;
+  Challenge: IChallenge;
   name: string;
   slug: string;
   synopsis?: string;
