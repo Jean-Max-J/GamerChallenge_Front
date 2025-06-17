@@ -33,15 +33,36 @@ axiosConfig.interceptors.request.use(
     }
   );
 
-  // intercepteur de réponse, si le token est expiré
+  // intercepteur de réponse, si le token est expiré 
+  //on essaie de rafraichir le token
+  
+  //si le rafraichissement echoue
   //on est logout & rediirigé sur la page de connexion
   axiosConfig.interceptors.response.use(
     (response) => response,
-    (error) => {
-      if (error.response && error.response.status === 401) {
+    async (error) => {
+      // On récupère la requête originale
+      const originalRequest = error.config;
+
+      // On vérifie si le statut est 401 et si la requête n'a pas déjà été retry
+      if (error.response && error.response.status === 401 && !originalRequest._retry) {
+        // On marque la requête comme retry
+        originalRequest._retry = true;
         console.warn('Token expiré');
-        
-        window.location.href = '/login'; 
+
+        try {
+          // On essaie de rafraichir le token
+          await axiosConfig.post('/refreshToken',
+            {},
+            {withCredentials: true}
+          );
+          // On relance la requête originale
+          return axiosConfig(originalRequest);
+        } catch (error) {
+          console.error('Erreur lors de la rafraîchissement du token:', error);
+          // On est logout & redirigé sur la page de connexion
+          window.location.href = '/login';
+        }
       }
   
       return Promise.reject(error);
