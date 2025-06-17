@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router';
 import type { IRun } from '../../@types/run';
 import { formatDate } from '../../utils/formatDate';
 
@@ -11,28 +12,29 @@ export default function CardRun({
   user_avatar,
   rank,
   video_url,
-  game_avatar,
+  //game_avatar,
   created_at,
 }: IRun) {
   return (
     <div className="card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
-      <div
+      {/* <NavLink
+        to={`/jeux/${slug}`}
         className="h-50 sm:max-h-50 sm:max-w-50 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d91] border"
         style={{
           backgroundImage: `url(${game_avatar})`,
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
         }}
-      ></div>
+      ></NavLink> */}
 
       <div className="card-body">
         <div className="flex flex-grow">
           <div className="flex flex-grow flex-col pr-2">
             <h2 className="card-title hover:underline hover:text-accent hover:cursor-pointer">
-              <a href={`/jeux/${slug}`}>{title}</a>
+              <NavLink to={`/jeux/${slug}`}>{title}</NavLink>
             </h2>
             <p className="italic hover:underline hover:text-accent hover:cursor-pointer">
-              <a href={`/challenges/${challenge_id}`}>{challenge_name}</a>
+              <NavLink to={`/challenges/${challenge_id}`}>{challenge_name}</NavLink>
             </p>
             <div className="rating">
               {Array.from({ length: 5 }, (_, index) => (
@@ -55,7 +57,7 @@ export default function CardRun({
                     <img src={user_avatar} />
                   </div>
                 </div>
-                <span>{username}</span>
+                <NavLink to={`/profile/${username}`}>{username}</NavLink>
               </div>
               <div className="flex items-center gap-2">
                 <svg className="w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -64,7 +66,7 @@ export default function CardRun({
                     d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9l0-176c0-8.7 4.7-16.7 12.3-20.9z"
                   />
                 </svg>
-                <a href={video_url}>Lien vers la vidéo</a>
+                <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>
               </div>
               <div className="flex items-center gap-2">
                 <span>
@@ -80,13 +82,13 @@ export default function CardRun({
                 <span>rank: {rank}</span>
               </div>
               <div className="flex items-center gap-2">
-                <a href={video_url}>Lien vers la vidéo</a>
+                <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>
               </div>
             </div>
           ) : (
             <div className="flex flex-col gap-2 justify-center">
               <div className="flex items-center gap-2">
-                <a href={video_url}>Lien vers la vidéo</a>
+                <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>
               </div>
               <div className="flex items-center gap-2">
                 <a href="#" className="hover:underline hover:text-accent hover:cursor-pointer">

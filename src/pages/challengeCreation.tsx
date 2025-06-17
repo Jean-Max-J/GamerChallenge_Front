@@ -31,7 +31,7 @@ export default function ChallengeCreation() {
   };
   return (
     <div className="font-roboto h-full flex flex-col items-center justify-center bg-none">
-      <h1 className="font-heading text-4xl font-bold mb-7">Créer un défi</h1>
+      <h1 className="text-4xl font-bold mb-7">Créer un défi</h1>
       <form action={handleAction} className="flex flex-col items-center">
         <label htmlFor="name" className="text-center font-medium">
           Nom du défi

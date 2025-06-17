@@ -33,4 +33,5 @@ export interface IParticipation {
   challenge_id: number;
   VoteParticipations: [];
   User: IUser;
+  Challenge: IChallenge;
 }

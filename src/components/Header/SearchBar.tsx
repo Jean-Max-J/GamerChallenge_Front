@@ -28,7 +28,7 @@ export default function SearchBar() {
   }, [query, debounceSearch]);
 
   const { data: suggestions } = useSearch('query', debouncedQuery);
-  console.log(suggestions);
+
   return (
     <div className="relative w-1/3 mx-auto">
       <input

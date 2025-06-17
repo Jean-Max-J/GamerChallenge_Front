@@ -16,9 +16,9 @@ export async function getSearchByQuery(query: string): Promise<SearchResult> {
     return response.data;
   }
 
-  export async function getSearchByUsername(query: string): Promise<SearchResult> {
+  export async function getSearchByUsername(username: string): Promise<SearchResult> {
     const response = await axiosConfig.get('/users/search', {
-      params: { query }
+      params: { username }
     });
     return response.data;
   }
