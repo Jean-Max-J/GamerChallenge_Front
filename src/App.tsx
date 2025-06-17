@@ -18,6 +18,7 @@ import PrivacyPolicy from './pages/privacyPolicy';
 import Contact from './pages/contact';
 import ChallengesList from './pages/challengesList';
 import { AuthProvider } from './contexts/authContext';
+import UserProfile from './pages/[username]';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -36,6 +37,7 @@ function App() {
             <Route path="/creer-un-defi" element={<ChallengeCreation />} />
             <Route path="/jeux/:slugGame" element={<DetailsGame />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/profile/:username" element={<UserProfile />} />
             <Route path="/challenges/:challengeId" element={<ChallengePage />} />
             <Route path="/a-propos" element={<AboutPage />} />
             <Route path="/mentions-legales" element={<LegalNotice />} />

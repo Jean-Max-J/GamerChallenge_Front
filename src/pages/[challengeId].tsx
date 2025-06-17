@@ -49,9 +49,12 @@ export default function ChallengePage() {
               <img className="w-12 h-12 rounded-full" src={players[1].avatar} />
               <p>
                 Par{' '}
-                <span className="text-[#e2007a] text-shadow-[0_0_2px_#3bf60d] text-xl">
+                <NavLink
+                  to={`/profile/${challenge.User.username}`}
+                  className="text-[#e2007a] text-shadow-[0_0_2px_#3bf60d] text-xl hover:text-[#3bf60d] hover:text-shadow-[0_0_2px_#e2007a]"
+                >
                   {challenge.User.username}
-                </span>
+                </NavLink>
               </p>
             </div>
           </div>
@@ -77,7 +80,9 @@ export default function ChallengePage() {
               <li key={player.id} className="border-b border-white py-2">
                 <article className="flex max-md:flex-col flex-row justify-between items-center">
                   <div className="sm:w-1/3 max-md:my-2 text-center">
-                    <h2>{player.User.username}</h2>
+                    <NavLink to={`/profile/${player.User.username}`}>
+                      {player.User.username}
+                    </NavLink>
                   </div>
                   <div className="flex flex-row max-md:flex-col justify-around sm:flex-1 text-center max-md:my-2 items-center">
                     <NavLink to={player.video_url}>

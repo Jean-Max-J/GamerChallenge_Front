@@ -2,6 +2,7 @@ import { NavLink, useLocation } from 'react-router';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import logo from '../../assets/Gamer_Challenge.png';
 import { useAuth } from '../../contexts/authContext';
+import SearchBar from './SearchBar';
 
 const style = {
   inlineSpace:
@@ -64,6 +65,8 @@ export default function NavLinks() {
           </li>
         </ul>
       </header>
+
+      <SearchBar />
 
       <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
         {!user && (

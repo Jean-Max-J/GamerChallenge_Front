@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router';
+import { NavLink, useNavigate, useParams } from 'react-router';
 import Button from '../components/button';
 import { formatDate } from '../utils/formatDate';
 import { useQuery } from '@tanstack/react-query';
@@ -22,7 +22,9 @@ export default function DetailsGame() {
     enabled: !!slugGame,
   });
 
-  <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  if (isLoading || error) {
+    return <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  }
 
   return game ? (
     <div className="flex justify-center flex-col max-sm:items-center">
@@ -72,7 +74,7 @@ export default function DetailsGame() {
                   <div className="sm:w-1/3 max-md:my-2">
                     <h2 className="text-xl font-bold hover:underline hover:text-accent hover:cursor-pointer">
                       {' '}
-                      <a href={`/challenges/${challenge.id}`}>{challenge.title}</a>
+                      <NavLink to={`/challenges/${challenge.id}`}>{challenge.title}</NavLink>
                     </h2>
                     <span className="w-fit italic">{`${challenge.description?.slice(
                       0,
@@ -107,7 +109,9 @@ export default function DetailsGame() {
                         </div>
                       </div>
                     </span>
-                    <span>🥇 {challenge.User.username}</span>
+                    <NavLink to={`/profile/${challenge.User.username}`}>
+                      🥇 {challenge.User.username}
+                    </NavLink>
                   </div>
                   <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                     <div className="flex flex-col items-center">
