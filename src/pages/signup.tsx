@@ -10,6 +10,7 @@ export default function Signup() {
     username: '',
     email: '',
     password: '',
+    passwordConfirm: '',
   });
 
   //Pour rename les nom de champs en français pour la gestion du toast
@@ -39,16 +40,17 @@ export default function Signup() {
       }
     }
 
-    setMessage('Inscription réussie : ' + formData.email);
     authSignUp(formData)
       .then(() => {
+        setMessage('Inscription réussie : ' + formData.email);
         toast.success('Inscription réussie : ' + formData.email, { theme: 'colored' });
       })
       .catch((error) => {
-        const message =
-          error.response.data.message ||
-          error.message ||
-          "Erreur lors de l'inscription, veuillez réessayer.";
+        const message = error.response?.data?.message
+          ? `Inscription échouée : ${error.response.data.message}`
+          : error.message
+          ? `Inscription échouée : ${error.message}`
+          : "Erreur lors de l'inscription, veuillez réessayer.";
         toast.error(message, { theme: 'colored' });
       });
   };
