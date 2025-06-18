@@ -9,15 +9,21 @@ export default function Signup() {
     username: '',
     email: '',
     password: '',
+    passwordConfirm: '',
   });
 
   const [message, setMessage] = useState('');
 
   const handleAction = () => {
-    setMessage('Inscription reussie : ' + formData.email);
-    authSignUp(formData);
+    authSignUp(formData)
+      .then(() => {
+        setMessage('Inscription reussie : ' + formData.email);
+        console.log('authSignUp called with:', formData);
+      })
+      .catch((error) => {
+        setMessage('Inscription échoué :' + error.response.data.message);
+      });
   };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
