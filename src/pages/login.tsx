@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import Button from '../components/button';
 import { authLogin } from '../services/auth.service';
-import { useNavigate } from 'react-router';
-import { useAuth } from '../contexts/authContext';
+import { NavLink, useNavigate } from 'react-router';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -58,18 +58,18 @@ export default function Login() {
           Se connecter
         </Button>
       </form>
-      <a
-        href="/forgot-password"
+      <NavLink
+        to="/forgot-password"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic "
       >
         Mot de passe oublié?
-      </a>
-      <a
-        href="/register"
+      </NavLink>
+      <NavLink
+        to="/register"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Pas encore inscrit?
-      </a>
+      </NavLink>
       {message && <p className="text-center text-white mt-7">{message}</p>}
     </div>
   );

@@ -1,3 +1,6 @@
+import type { IParticipation } from './challenge';
+import type { FollowProps } from './follow';
+
 export interface IUser {
   id?: number;
   firstname: string;
@@ -6,6 +9,8 @@ export interface IUser {
   email: string;
   avatar?: string;
   createdAt?: Date;
+  followings: FollowProps[];
+  Participations: IParticipation[];
 }
 
 export interface IProfile extends IUser {
