@@ -1,7 +1,6 @@
 import axiosConfig from './axiosConfig';
 
 export async function addFollow(id: number) {
-    console.log(id);
     const response = await axiosConfig.post('/follow',  { following_id: id });
 
     return response.data;
