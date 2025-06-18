@@ -15,6 +15,9 @@ export default function ChallengePage() {
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
   const [vote, setVote] = useState<number>(0);
   const [hasVoted, setHasVoted] = useState<boolean>(false);
+  const [modalOpen, setModalOpen] = useState(false); // État modal ouvert ou fermé
+  const [participationDescription, setParticipationDescription] = useState('');
+  const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const players = profilePage.profiles;
 
   const {
@@ -38,8 +41,83 @@ export default function ChallengePage() {
     return <QueryStatusDisplay isLoading={isLoading} error={error} />;
   }
 
+
+
+  function submitParticipation() {
+    if (!participationDescription.trim() || !participationVideoUrl.trim()) {
+      alert('Veuillez remplir la description et le lien vidéo.');
+      return;
+    }
+    // Ici tu peux appeler ton API ou state pour enregistrer la participation
+    console.log('Participation soumise:', {
+      description: participationDescription,
+      videoUrl: participationVideoUrl,
+    });
+
+    // Reset et fermeture modal
+    setParticipationDescription('');
+    setParticipationVideoUrl('');
+    setModalOpen(false);
+  }
+
   return challenge ? (
     <div className="flex justify-center flex-col gap-12">
+            {modalOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
+          onClick={() => setModalOpen(false)} // Fermer modal si clic en dehors
+        >
+          <div
+            className="bg-white text-black p-6 rounded-lg max-w-md w-full shadow-xl"
+            onClick={(e) => e.stopPropagation()} // Stop propagation pour éviter la fermeture quand on clique dedans
+          >
+           <h2 className="text-2xl font-semibold mb-4">Participer au challenge</h2>
+
+            <label className="block mb-3">
+              Description :
+              <textarea
+          className="w-full border border-gray-300 rounded p-2 mt-1 text-black"
+          placeholder="Décrivez votre participation ici..."
+          value={participationDescription}
+          onChange={(e) => {
+            setParticipationDescription(e.target.value);
+          }}
+          rows={3}
+              />
+            </label>
+            <label className="block mb-4">
+              Lien URL de la vidéo :
+              <input
+                type="url"
+                className="w-full border border-gray-300 rounded p-2 mt-1 text-black"
+                placeholder="https://votre-lien-de-video.com"
+                value={participationVideoUrl}
+                onChange={(e) => setParticipationVideoUrl(e.target.value)}
+                
+              />
+            </label>
+            {error && <p className="text-red-500 mb-4">{error}</p>}
+
+
+            <div className="flex justify-end gap-4">
+              <button
+                className="btn bg-gray-400 hover:bg-gray-500 text-white rounded px-4 py-2"
+                onClick={() => setModalOpen(false)}
+              >
+                Annuler
+              </button>
+              <button
+                className="btn bg-primary hover:bg-primary-dark text-white rounded px-4 py-2"
+                onClick={submitParticipation}
+              >
+                Soumettre
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      
       <div className="mx-20 flex flex-col items-center ">
         <section className="flex-4/3">
           <div className="flex flex-col text-center mb-5">
@@ -61,7 +139,7 @@ export default function ChallengePage() {
           <p className="mb-5 text-center">{challenge.description}</p>
         </section>
         <div className="flex flex-row gap-5 mb-6">
-          <Button className="self-center w-52 text-lg mt-5">Je participe</Button>
+          <Button className="self-center w-52 text-lg mt-5" onClick={() => setModalOpen(true)} >Je participe</Button>
           <Button
             className="self-center w-52 text-lg mt-5"
             onClick={() => submitVote(vote, setVote, hasVoted, setHasVoted)}

@@ -17,7 +17,7 @@ import LegalNotice from './pages/legalNotices';
 import PrivacyPolicy from './pages/privacyPolicy';
 import Contact from './pages/contact';
 import ChallengesList from './pages/challengesList';
-import { AuthProvider } from './contexts/authContext';
+import { AuthProvider } from './contexts/AuthContext';
 import UserProfile from './pages/[username]';
 
 function App() {

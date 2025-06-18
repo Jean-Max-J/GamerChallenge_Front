@@ -5,7 +5,7 @@ import { type IRun } from '../@types/run';
 import { useState, useEffect } from 'react';
 import Button from '../components/button';
 import { useNavigate } from 'react-router';
-import { useAuth } from '../contexts/authContext';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function Profile() {
   const { user } = useAuth();
