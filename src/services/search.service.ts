@@ -1,13 +1,8 @@
-import type { IChallenge } from '../@types/challenge';
-import type { IGame } from '../@types/game';
+import type { SearchResult } from '../@types/searchResult';
 import type { IUser } from '../@types/user';
 import axiosConfig from './axiosConfig'; 
 
-type SearchResult = {
-    users: IUser[];
-    challenges: IChallenge[];
-    games: IGame[];
-  };
+
 
 export async function getSearchByQuery(query: string): Promise<SearchResult> {
     const response = await axiosConfig.get('/search', {
@@ -16,9 +11,9 @@ export async function getSearchByQuery(query: string): Promise<SearchResult> {
     return response.data;
   }
 
-  export async function getSearchByUsername(username: string): Promise<SearchResult> {
+  export async function getSearchByUsername(username: string): Promise<IUser> {
     const response = await axiosConfig.get('/users/search', {
       params: { username }
     });
-    return response.data;
+    return response.data[0];
   }

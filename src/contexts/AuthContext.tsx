@@ -1,39 +1,47 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AuthContextType } from '../@types/authcontext';
 import type { IUser } from '../@types/user';
+import { getUserData } from '../services/user.service';
+import { useNavigate } from 'react-router';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<IUser | null>(null);
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  // check le localStorage
-  useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-  }, []);
+  // React Query : fetch user connecté via /user/me (cookie + token)
+  const { data, isLoading, refetch } = useQuery({
+    queryKey: ['user'],
+    queryFn: getUserData,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+
+  const user = data?.user ?? null;
 
   const login = (userData: IUser) => {
-    setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
+    // Met à jour le cache React Query pour ['user']
+    queryClient.setQueryData(['user'], { user: userData });
   };
 
-  //pour l'instant comme le logout est pas geré dans le backend on le fais ici
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
+    // Clear le user dans cache React Query
+    queryClient.setQueryData(['user'], null);
+    navigate('/');
+    // Eventuellement appeler backend logout ici
   };
 
-  return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, login, logout, isLoading, refetch }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
-//eslint veux mettre ça dans un fichier separé dans le dossier hook d'ou le warning
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 };

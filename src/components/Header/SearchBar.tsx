@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-
 import debounce from 'lodash.debounce';
-import { useSearch } from '../../hooks/useSearch';
+import { useSearchByQuery } from '../../hooks/useSearch';
 import type { IUser } from '../../@types/user';
 import { NavLink } from 'react-router';
 import type { IChallenge } from '../../@types/challenge';
@@ -27,7 +26,7 @@ export default function SearchBar() {
     };
   }, [query, debounceSearch]);
 
-  const { data: suggestions } = useSearch('query', debouncedQuery);
+  const { data: suggestions } = useSearchByQuery(debouncedQuery);
 
   return (
     <div className="relative w-1/3 mx-auto">

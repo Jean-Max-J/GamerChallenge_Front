@@ -24,7 +24,9 @@ export async function authSignUp({
     username,
     passwordConfirm,
   });
+
   return response.data;
+  
 }
 
 export async function authLogin({
@@ -38,7 +40,8 @@ export async function authLogin({
     email,
     password,
   });
-  localStorage.setItem('user', JSON.stringify(response.data.user));
 
   return response.data;
 }
+
+

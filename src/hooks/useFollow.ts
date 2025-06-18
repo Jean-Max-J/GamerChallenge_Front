@@ -12,7 +12,6 @@ export function useFollow(following_id: number) {
   const { data: isFollowing = false } = useQuery({
     queryKey,
     queryFn: () => {    
-        console.log('checkFollow call for', following_id);
         return checkFollow(following_id);},
     enabled: !!user?.id && !!following_id,
   });

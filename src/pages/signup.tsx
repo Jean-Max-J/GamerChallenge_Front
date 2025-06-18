@@ -41,16 +41,18 @@ export default function Signup() {
       }
     }
 
-    setMessage('Inscription réussie : ' + formData.email);
     authSignUp(formData)
       .then(() => {
+        setMessage('Inscription réussie : ' + formData.email);
         toast.success('Inscription réussie : ' + formData.email, { theme: 'colored' });
       })
       .catch((error) => {
-        const message =
-          'Inscription échoué :' + error.response.data.message ||
-          'Inscription échoué :' + error.message ||
-          "Erreur lors de l'inscription, veuillez réessayer.";
+        const message = error.response?.data?.message
+          ? `Inscription échouée : ${error.response.data.message}`
+          : error.message
+          ? `Inscription échouée : ${error.message}`
+          : "Erreur lors de l'inscription, veuillez réessayer.";
+
         toast.error(message, { theme: 'colored' });
 
       });

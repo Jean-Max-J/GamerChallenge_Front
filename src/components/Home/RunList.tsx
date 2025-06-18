@@ -1,7 +1,16 @@
 import CardRun from './CardRun';
-import { type IRun } from '../../@types/run';
 
-export default function RunList({title, gradient, runs}: {title: string, gradient: string, runs: IRun[]}) {
+import type { IParticipation } from '../../@types/challenge';
+
+export default function RunList({
+  title,
+  gradient,
+  runs,
+}: {
+  title: string;
+  gradient: string;
+  runs: IParticipation[];
+}) {
   return (
     <div>
       <div className="font-heading text-gray-50 text-xl pl-4 bg-[#1E0947] mt-4">{title}</div>
@@ -16,8 +25,8 @@ export default function RunList({title, gradient, runs}: {title: string, gradien
             slug={run.Challenge.Game.slug}
             challenge_name={run.Challenge.title}
             challenge_id={run.Challenge.id}
-            rating={run.rating}
-            rank={run.rank}
+            rating={run.VoteParticipations.length}
+            rank={Math.random()}
             username={run.User.username}
             user_avatar={run.User.avatar}
             video_url={run.video_url}
