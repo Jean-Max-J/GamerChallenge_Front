@@ -8,6 +8,8 @@ import Button from '../components/button';
 import { useQuery } from '@tanstack/react-query';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import { useEffect, useState } from 'react';
+import axiosConfig from '../services/axiosConfig';
+import { toast } from 'react-toastify';
 
 export default function ChallengePage() {
   const { challengeId } = useParams();
@@ -15,7 +17,7 @@ export default function ChallengePage() {
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
   const [vote, setVote] = useState<number>(0);
   const [hasVoted, setHasVoted] = useState<boolean>(false);
-  const [modalOpen, setModalOpen] = useState(false); // État modal ouvert ou fermé
+  const [modalOpen, setModalOpen] = useState(false);
   const [participationDescription, setParticipationDescription] = useState('');
   const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const players = profilePage.profiles;
@@ -27,10 +29,11 @@ export default function ChallengePage() {
   } = useQuery({
     queryKey: ['challenge'],
     queryFn: () => getChallengeById(challengeId!),
-    //sert a tout de même verifié si slugGame existe avant de lancer la requete
-    //malgrés le non null asertion juste au dessus
     enabled: !!challengeId,
   });
+    //sert a tout de même verifié si slugGame existe avant de lancer la requete
+    //malgrés le non null asertion juste au dessus
+
 
   useEffect(() => {
     if (!challenge) return;
@@ -41,48 +44,55 @@ export default function ChallengePage() {
     return <QueryStatusDisplay isLoading={isLoading} error={error} />;
   }
 
-
-
-  function submitParticipation() {
+  async function submitParticipation() {
     if (!participationDescription.trim() || !participationVideoUrl.trim()) {
       alert('Veuillez remplir la description et le lien vidéo.');
       return;
     }
-    // Ici tu peux appeler ton API ou state pour enregistrer la participation
-    console.log('Participation soumise:', {
-      description: participationDescription,
-      videoUrl: participationVideoUrl,
-    });
-
-    // Reset et fermeture modal
-    setParticipationDescription('');
-    setParticipationVideoUrl('');
-    setModalOpen(false);
+  
+    try {
+      const response = await axiosConfig.post('/participations', {
+        description: participationDescription,
+        videoUrl: participationVideoUrl,
+        challengeId,
+      });
+  
+      if (response.status === 201) {
+        alert('Participation enregistrée avec succès.');
+        // Réinitialiser les champs et fermer la modal
+        setParticipationDescription('');
+        setParticipationVideoUrl('');
+        setModalOpen(false);
+      } else {
+        alert('Erreur lors de l\'enregistrement de la participation.');
+      }
+    } catch (error) {
+      console.error('Erreur lors de la soumission de la participation:', error);
+      alert('Une erreur est survenue. Veuillez réessayer plus tard.');
+    }
   }
 
   return challenge ? (
     <div className="flex justify-center flex-col gap-12">
-            {modalOpen && (
+      {modalOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
-          onClick={() => setModalOpen(false)} // Fermer modal si clic en dehors
+          onClick={() => setModalOpen(false)}
         >
           <div
             className="bg-white text-black p-6 rounded-lg max-w-md w-full shadow-xl"
-            onClick={(e) => e.stopPropagation()} // Stop propagation pour éviter la fermeture quand on clique dedans
+            onClick={(e) => e.stopPropagation()}
           >
-           <h2 className="text-2xl font-semibold mb-4">Participer au challenge</h2>
+            <h2 className="text-2xl font-semibold mb-4">Participer au challenge</h2>
 
             <label className="block mb-3">
               Description :
               <textarea
-          className="w-full border border-gray-300 rounded p-2 mt-1 text-black"
-          placeholder="Décrivez votre participation ici..."
-          value={participationDescription}
-          onChange={(e) => {
-            setParticipationDescription(e.target.value);
-          }}
-          rows={3}
+                className="w-full border border-gray-300 rounded p-2 mt-1 text-black"
+                placeholder="Décrivez votre participation ici..."
+                value={participationDescription}
+                onChange={(e) => setParticipationDescription(e.target.value)}
+                rows={3}
               />
             </label>
             <label className="block mb-4">
@@ -93,11 +103,8 @@ export default function ChallengePage() {
                 placeholder="https://votre-lien-de-video.com"
                 value={participationVideoUrl}
                 onChange={(e) => setParticipationVideoUrl(e.target.value)}
-                
               />
             </label>
-            {error && <p className="text-red-500 mb-4">{error}</p>}
-
 
             <div className="flex justify-end gap-4">
               <button
@@ -117,8 +124,7 @@ export default function ChallengePage() {
         </div>
       )}
 
-      
-      <div className="mx-20 flex flex-col items-center ">
+      <div className="mx-20 flex flex-col items-center">
         <section className="flex-4/3">
           <div className="flex flex-col text-center mb-5">
             <h1 className="text-4xl mb-5">{challenge.title}</h1>
@@ -139,7 +145,9 @@ export default function ChallengePage() {
           <p className="mb-5 text-center">{challenge.description}</p>
         </section>
         <div className="flex flex-row gap-5 mb-6">
-          <Button className="self-center w-52 text-lg mt-5" onClick={() => setModalOpen(true)} >Je participe</Button>
+          <Button className="self-center w-52 text-lg mt-5" onClick={() => setModalOpen(true)}>
+            Je participe
+          </Button>
           <Button
             className="self-center w-52 text-lg mt-5"
             onClick={() => submitVote(vote, setVote, hasVoted, setHasVoted)}
@@ -251,7 +259,7 @@ function submitVote(
   vote: number,
   setVote: React.Dispatch<React.SetStateAction<number>>,
   hasVoted: boolean,
-  setHasVoted: React.Dispatch<React.SetStateAction<boolean>>,
+  setHasVoted: React.Dispatch<React.SetStateAction<boolean>>
 ) {
   if (hasVoted) {
     return;
@@ -259,3 +267,4 @@ function submitVote(
   setVote(vote + 1);
   setHasVoted(true);
 }
+ 
