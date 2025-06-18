@@ -1,5 +1,5 @@
-import type { IUser } from "../@types/user";
-import axiosConfig from "./axiosConfig";
+import type { IUser } from '../@types/user';
+import axiosConfig from './axiosConfig';
 
 export async function authSignUp({
   lastname,
@@ -24,7 +24,7 @@ export async function authSignUp({
     username,
     passwordConfirm,
   });
-  console.log(response);
+
   return response.data;
   
 }

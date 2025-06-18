@@ -24,6 +24,7 @@ export default function Signup() {
 
   const [message, setMessage] = useState('');
 
+
   useEffect(() => {
     if (message) {
       toast.success(message, { theme: 'colored' });
@@ -51,10 +52,11 @@ export default function Signup() {
           : error.message
           ? `Inscription échouée : ${error.message}`
           : "Erreur lors de l'inscription, veuillez réessayer.";
+
         toast.error(message, { theme: 'colored' });
+
       });
   };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
