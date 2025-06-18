@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import logo from '../../assets/Gamer_Challenge.png';
-import { useAuth } from '../../contexts/authContext';
+import { useAuth } from '../../contexts/AuthContext';
 import SearchBar from './SearchBar';
 
 const style = {
