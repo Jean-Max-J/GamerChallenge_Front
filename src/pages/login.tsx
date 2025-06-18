@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Button from '../components/button';
 import { authLogin } from '../services/auth.service';
 import { useNavigate } from 'react-router';
-import { useAuth } from '../contexts/authContext';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
