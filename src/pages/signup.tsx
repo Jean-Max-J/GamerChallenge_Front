@@ -10,6 +10,7 @@ export default function Signup() {
     username: '',
     email: '',
     password: '',
+    passwordConfirm: '',
   });
 
   //Pour rename les nom de champs en français pour la gestion du toast
@@ -22,6 +23,7 @@ export default function Signup() {
   };
 
   const [message, setMessage] = useState('');
+
 
   useEffect(() => {
     if (message) {
@@ -46,13 +48,13 @@ export default function Signup() {
       })
       .catch((error) => {
         const message =
-          error.response.data.message ||
-          error.message ||
+          'Inscription échoué :' + error.response.data.message ||
+          'Inscription échoué :' + error.message ||
           "Erreur lors de l'inscription, veuillez réessayer.";
         toast.error(message, { theme: 'colored' });
+
       });
   };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
