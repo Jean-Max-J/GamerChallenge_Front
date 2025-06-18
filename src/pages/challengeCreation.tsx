@@ -10,9 +10,11 @@ export default function ChallengeCreation() {
   });
 
   const location = useLocation();
-  const { gameName } = location.state;
+  const { game_id: gameId } = location.state; // Ajout de GameId
+
 
   const [message, setMessage] = useState('');
+  
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -27,14 +29,37 @@ export default function ChallengeCreation() {
       textAreaRef.current.style.height = textAreaRef.current.scrollHeight + 'px';
     }
   };
+  
+  //**Handle pour créer un new challenge
+  async function handleCreate(e: React.FormEvent) {
+    // Pas de rechargement de la page lors de la soumission
+    e.preventDefault();
+    // On initialise le message de succès ou erreur adapté
+    setMessage('');
 
-  const handleAction = () => {
-    setMessage('Défi créé : ' + formData.name + ' pour le jeu ' + gameName);
-  };
+    try {
+      const challengeCreation = await createChallenge({
+        title: formData.name,
+        rules: formData.rules,
+        game_id : gameId,
+      });
+
+      setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
+      // On réinitialise le form pour que l'user puisse le remplir de nouveau
+      setFormData({ name: '', rules: '' });
+      
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      const MessageError = err.response?.data?.message || 'Erreur sur la création du challenge 🫢';
+      setMessage(`🫢 ${MessageError}`);
+    }
+  }
+
+  
   return (
     <div className="font-roboto h-full flex flex-col items-center justify-center bg-none">
       <h1 className="text-4xl font-bold mb-7">Créer un défi</h1>
-      <form action={handleAction} className="flex flex-col items-center">
+      <form onSubmit={handleCreate} className="flex flex-col items-center">
         <label htmlFor="name" className="text-center font-medium">
           Nom du défi
         </label>
@@ -67,46 +92,5 @@ export default function ChallengeCreation() {
       {message && <p className="text-center text-white mt-7">{message}</p>}
     </div>
   );
-  
-   // Handle pour créer un new challenge
-  async function handleCreate(e: React.FormEvent) {
-    e.preventDefault();
-    setMessage('');
 
-    try {
-      const challengeCreation = await createChallenge({
-        title: formData.name,
-        rules: formData.rules,
-        gameId,
-      });
-
-      setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
-
-      setFormData({ name: '', rules: '' });
-    } catch (err: any) {
-      const MessageError = err.response?.data?.message || 'Erreur sur la créatio du challenge 🫢';
-      setMessage(`🫢 ${MessageError}`);
-    }
-    return (
-     <div className="font-roboto h-full flex flex-col items-center justify-center bg-none">
-       <h1 className="text-4xl font-bold mb-7">
-         Créer un défi pour {gameName}
-       </h1>
-       <form onSubmit={handleCreate} className="flex flex-col items-center">
-         {/* … tes champs name & rules … */}
-         <button
-           type="submit"
-           className="bg-secondary rounded-md p-2 mt-7 hover:cursor-pointer"
-         >
-           Créer le défi
-         </button>
-       </form>
-       {message && <p className="text-center text-white mt-7">{message}</p>}
-     </div>
-   );
-  };
-
-
-};
-
- 
+}
