@@ -5,6 +5,7 @@ import Button from '../components/button';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import { useEffect, useState } from 'react';
+import { addVote, addVoteRun } from '../services/votes.service';
 import { postComment } from '../services/comments.service';
 import { toast } from 'react-toastify';
 import type ICommentary from '../@types/commentary';
@@ -15,6 +16,7 @@ export default function ChallengePage() {
   const [hasVoted, setHasVoted] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
+
   const {
     data: challenge,
     isLoading,
@@ -25,6 +27,27 @@ export default function ChallengePage() {
     //sert a tout de même verifié si slugGame existe avant de lancer la requete
     //malgrés le non null asertion juste au dessus
     enabled: !!challengeId,
+  });
+
+  const voteMutation = useMutation({
+    mutationFn: () => addVote(Number(challengeId)),
+    onSuccess: () => {
+      // Tu peux aussi mettre à jour manuellement le cache :
+      queryClient.invalidateQueries({ queryKey: ['challenge'] });
+    },
+    onError: (err) => {
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+    },
+  });
+
+  const voteRunMutation = useMutation({
+    mutationFn: (participationId: number) => addVoteRun(participationId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['challenge'] });
+    },
+    onError: (err) => {
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+    },
   });
 
   const { mutate: submitCommentMutation } = useMutation({
@@ -76,7 +99,9 @@ export default function ChallengePage() {
           <Button className="self-center w-52 text-lg mt-5">Je participe</Button>
           <Button
             className="self-center w-52 text-lg mt-5"
-            onClick={() => submitVote(vote, setVote, hasVoted, setHasVoted)}
+            onClick={() => {
+              voteMutation.mutate();
+            }}
           >
             Voter
           </Button>
@@ -101,7 +126,12 @@ export default function ChallengePage() {
                       <span>▶ Replay</span>
                     </NavLink>
                     <div className="flex flex-col items-center">
-                      👍
+                      <button
+                        className="active:scale-120"
+                        onClick={() => voteRunMutation.mutate(player.id)}
+                      >
+                        👍
+                      </button>
                       <span>{player.VoteParticipations.length} Votes</span>
                     </div>
                   </div>
@@ -171,17 +201,3 @@ export default function ChallengePage() {
     }
     submitCommentMutation({ challengeId: Number(challengeId), content: comment });
   }
-
-  function submitVote(
-    vote: number,
-    setVote: React.Dispatch<React.SetStateAction<number>>,
-    hasVoted: boolean,
-    setHasVoted: React.Dispatch<React.SetStateAction<boolean>>,
-  ) {
-    if (hasVoted) {
-      return;
-    }
-    setVote(vote + 1);
-    setHasVoted(true);
-  }
-}
