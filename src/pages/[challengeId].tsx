@@ -49,11 +49,7 @@ export default function ChallengePage() {
       queryClient.invalidateQueries({ queryKey: ['challenge'] });
     },
     onError: (err) => {
-      if (err.message.includes('400')) {
-        toast.warn('Vous avez déjà voté pour cette participation');
-      } else {
-        toast.error('Erreur lors du vote de participation');
-      }
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
     },
   });
 
