@@ -117,20 +117,21 @@ export default function ChallengePage() {
         </h2>
         <div className="border-1 border-[#3bf60d] bg-[image:var(--bt-gradient)] mx-20 my-5 w-full">
           <ul>
-            {challenge.Comments.map((comment: ICommentary, index) => {
-              return (
-                <li
-                  key={index}
-                  className="border-b-1 border-[#3bf60d] text-[#3bf60d] text-shadow-[0_0_3px_black] p-5 flex flex-row gap-5 md:mx-12 max-md:flex-col "
-                >
-                  <div className="flex flex-col md:border-r-1 pr-5">
-                    <span>{comment.User.username}</span>
-                    <span>le {formatDate(comment.created_at!)}</span>
-                  </div>
-                  <p>{comment.content}</p>
-                </li>
-              );
-            })}
+            {challenge.Comments &&
+              challenge.Comments.map((comment: ICommentary, index) => {
+                return (
+                  <li
+                    key={index}
+                    className="border-b-1 border-[#3bf60d] text-[#3bf60d] text-shadow-[0_0_3px_black] p-5 flex flex-row gap-5 md:mx-12 max-md:flex-col "
+                  >
+                    <div className="flex flex-col md:border-r-1 pr-5">
+                      <span>{comment.User.username}</span>
+                      <span>le {formatDate(comment.created_at!)}</span>
+                    </div>
+                    <p>{comment.content}</p>
+                  </li>
+                );
+              })}
           </ul>
         </div>
         <form

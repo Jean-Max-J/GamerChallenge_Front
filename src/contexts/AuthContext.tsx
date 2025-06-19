@@ -4,6 +4,7 @@ import type { AuthContextType } from '../@types/authcontext';
 import type { IUser } from '../@types/user';
 import { getUserData } from '../services/user.service';
 import { useNavigate } from 'react-router';
+import { authLogout } from '../services/auth.service';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -29,6 +30,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     // Clear le user dans cache React Query
     queryClient.setQueryData(['user'], null);
+    authLogout();
     navigate('/');
     // Eventuellement appeler backend logout ici
   };

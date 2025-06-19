@@ -45,3 +45,7 @@ export async function authLogin({
 }
 
 
+export async function authLogout(){
+  const response = await axiosConfig.post('/logout');
+  return response.data
+}

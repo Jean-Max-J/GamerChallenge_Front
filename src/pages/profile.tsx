@@ -25,7 +25,6 @@ export default function Profile() {
     // Sinon on met à jour le profil
     setProfile(user);
   }, [user, navigate]);
-  console.log(user);
 
   return profile ? (
     <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
@@ -129,15 +128,21 @@ export default function Profile() {
             </span>
           )}
         </div>
-        <div>
+
+        <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
           {user && user.followings && user.followings.length > 0 ? (
-            <FollowList list={user.followings} />
+            <>
+              <h4 className="mb-5 !font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+                List des suivis:
+              </h4>
+              <FollowList list={user.followings} />
+            </>
           ) : (
             <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
               Aucun follow pour le moment
             </span>
           )}
-        </div>
+        </section>
       </div>
     </div>
   ) : null;
