@@ -13,7 +13,6 @@ import type ICommentary from '../@types/commentary';
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [vote, setVote] = useState<number>(0);
-  const [hasVoted, setHasVoted] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
 
@@ -28,7 +27,6 @@ export default function ChallengePage() {
     //malgrés le non null asertion juste au dessus
     enabled: !!challengeId,
   });
-
 
   const voteMutation = useMutation({
     mutationFn: () => addVote(Number(challengeId)),
@@ -47,7 +45,7 @@ export default function ChallengePage() {
       queryClient.invalidateQueries({ queryKey: ['challenge'] });
     },
     onError: (err) => {
-      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour cette participation');
     },
   });
 
@@ -212,3 +210,4 @@ export default function ChallengePage() {
     }
     submitCommentMutation({ challengeId: Number(challengeId), content: comment });
   }
+}

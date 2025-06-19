@@ -1,4 +1,5 @@
 import type { IUser } from '../@types/user';
+import { setIsAuthenticated } from '../utils/isAuthenthicated';
 import axiosConfig from './axiosConfig';
 
 export async function authSignUp({
@@ -47,5 +48,6 @@ export async function authLogin({
 
 export async function authLogout(){
   const response = await axiosConfig.post('/logout');
+  setIsAuthenticated(false);
   return response.data
 }
