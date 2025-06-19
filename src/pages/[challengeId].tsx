@@ -13,7 +13,6 @@ import type ICommentary from '../@types/commentary';
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [vote, setVote] = useState<number>(0);
-  const [hasVoted, setHasVoted] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
 
@@ -212,3 +211,4 @@ export default function ChallengePage() {
     }
     submitCommentMutation({ challengeId: Number(challengeId), content: comment });
   }
+}

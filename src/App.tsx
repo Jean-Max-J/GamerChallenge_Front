@@ -21,6 +21,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import UserProfile from './pages/[username]';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import VerifyAccount from './pages/accountVerification';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -37,6 +38,7 @@ function App() {
             <Route path="/se-connecter" element={<Login />} />
             <Route path="/inscription" element={<Signup />} />
             <Route path="/creer-un-defi" element={<ChallengeCreation />} />
+            <Route path="/verification-compte/:token" element={<VerifyAccount />} />
             <Route path="/jeux/:slugGame" element={<DetailsGame />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:username" element={<UserProfile />} />
