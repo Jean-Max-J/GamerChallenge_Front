@@ -29,7 +29,7 @@ export default function SearchBar() {
   const { data: suggestions } = useSearchByQuery(debouncedQuery);
 
   return (
-    <div className="relative w-1/3 mx-auto">
+    <div className="relative md:w-1/3 mx-auto">
       <input
         onChange={(e) => setQuery(e.target.value)}
         className="bg-white text-black border border-gray-300 rounded-md p-2 w-full"

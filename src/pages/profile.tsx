@@ -10,11 +10,11 @@ export default function Profile() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [profile, setProfile] = useState<IUser | null>(null);
+  const [profile, setProfile] = useState<IUser | undefined>(undefined);
 
   useEffect(() => {
     // Si on est encore en train de charger le user (undefined), on attend
-    if (user === undefined || user === null) return;
+    if (user === undefined) return;
 
     // Si pas d'user connecté, on redirige vers login
     if (!user) {
@@ -25,7 +25,6 @@ export default function Profile() {
     // Sinon on met à jour le profil
     setProfile(user);
   }, [user, navigate]);
-  console.log(user);
 
   return profile ? (
     <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
@@ -117,15 +116,33 @@ export default function Profile() {
       </div>
       <div className="flex w-full flex-col sm:flex-row justify-center items-center gap-5">
         <div>
-          {user?.Participations && (
+          {user && user.Participations && user.Participations.length > 0 ? (
             <RunList
               title="Runs réalisés"
               gradient="var(--tb-gradient)"
-              runs={user?.Participations}
+              runs={user.Participations}
             />
+          ) : (
+            <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4 ">
+              Aucune participation pour le moment
+            </span>
           )}
         </div>
-        <div>{user && <FollowList list={user.followings} />}</div>
+
+        <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
+          {user && user.followings && user.followings.length > 0 ? (
+            <>
+              <h4 className="mb-5 !font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+                List des suivis:
+              </h4>
+              <FollowList list={user.followings} />
+            </>
+          ) : (
+            <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+              Aucun follow pour le moment
+            </span>
+          )}
+        </section>
       </div>
     </div>
   ) : null;

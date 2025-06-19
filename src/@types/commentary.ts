@@ -1,5 +1,9 @@
+import type { IUser } from "./user";
+
 export default interface ICommentary {
     content: string;
-    postedAt: Date;
-    postedBy: string;
+    created_at?: Date;
+    user_id: number;
+    challenge_id: number;
+    User: IUser
 }

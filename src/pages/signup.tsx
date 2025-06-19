@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Button from '../components/button';
 import { authSignUp } from '../services/auth.service';
 import { toast } from 'react-toastify';
@@ -22,15 +22,6 @@ export default function Signup() {
     password: 'Mot de passe',
   };
 
-  const [message, setMessage] = useState('');
-
-
-  useEffect(() => {
-    if (message) {
-      toast.success(message, { theme: 'colored' });
-    }
-  }, [message]);
-
   const handleAction = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -43,7 +34,6 @@ export default function Signup() {
 
     authSignUp(formData)
       .then(() => {
-        setMessage('Inscription réussie : ' + formData.email);
         toast.success('Inscription réussie : ' + formData.email, { theme: 'colored' });
       })
       .catch((error) => {
@@ -54,7 +44,6 @@ export default function Signup() {
           : "Erreur lors de l'inscription, veuillez réessayer.";
 
         toast.error(message, { theme: 'colored' });
-
       });
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
