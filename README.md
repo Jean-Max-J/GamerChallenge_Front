@@ -1,16 +1,36 @@
+# GamerChallenges
 
-# Frontend GamerChallenges
+## Mise en place et utilisation du backend
 
-Sans docker:
+### Utilisation sans docker
 
+```bash
 npm install
 npm run dev
+```
 
-Pour docker:
+### Utilisation avec docker
 
+```bash
 npm run docker:dev-build
 npm run docker:dev
+```
 
-Avant de push:
+### Utilisation de cypress
 
+Pour ouvrir cypress via le navigateur
+
+```bash
+npm run cypress:open
+```
+
+Pour lancer cypress via le terminal
+
+```bash
+npm run cypress:run
+```
+
+### Avant de push
+
+```bash
 npm run lint

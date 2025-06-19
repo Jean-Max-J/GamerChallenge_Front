@@ -19,6 +19,8 @@ import Contact from './pages/contact';
 import ChallengesList from './pages/challengesList';
 import { AuthProvider } from './contexts/AuthContext';
 import UserProfile from './pages/[username]';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -47,6 +49,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
             <Route path="/jeux" element={<GameList />} />
           </Routes>
+          <ToastContainer draggable position="top-right" autoClose={5000} />
         </main>
         <Footer />
       </div>

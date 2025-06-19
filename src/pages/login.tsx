@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import Button from '../components/button';
 import { authLogin } from '../services/auth.service';
+<<<<<<< HEAD
 import { useNavigate } from 'react-router';
+=======
+import { NavLink, useNavigate } from 'react-router';
+>>>>>>> 96cf9c43977dc6f8666e08bd6cf531618bd4ba63
 import { useAuth } from '../contexts/AuthContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [message, setMessage] = useState('');
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, refetch } = useAuth();
 
   const handleAction = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,12 +22,11 @@ export default function Login() {
 
       //ensuite on utilise celle du contexte pour mettre le login dans le local
       login(user);
-
+      await (refetch() as unknown as Promise<void>);
       //et on est redirect vers la page profile
       navigate('/profile');
     } catch (e) {
       console.log(e);
-      setMessage('Échec de la connexion.');
     }
   };
   return (
@@ -33,7 +35,7 @@ export default function Login() {
 
       <form className="flex flex-col mb-7" onSubmit={handleAction}>
         <label htmlFor="email" className="text-white text-center font-medium">
-          Identifiant
+          Votre email
         </label>
         <input
           type="text"
@@ -58,19 +60,18 @@ export default function Login() {
           Se connecter
         </Button>
       </form>
-      <a
-        href="/forgot-password"
+      <NavLink
+        to="/forgot-password"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic "
       >
         Mot de passe oublié?
-      </a>
-      <a
-        href="/register"
+      </NavLink>
+      <NavLink
+        to="/register"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Pas encore inscrit?
-      </a>
-      {message && <p className="text-center text-white mt-7">{message}</p>}
+      </NavLink>
     </div>
   );
 }

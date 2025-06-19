@@ -1,3 +1,4 @@
+import type ICommentary from './commentary';
 import { type IGame } from './game';
 import type { IUser } from './user';
 
@@ -15,6 +16,7 @@ export interface IChallenge {
   User: IUser;
   Users: IUser[];
   Participations: IParticipation[];
+  Comments: ICommentary[];
 }
 
 export interface IVote_Challenge {
@@ -34,4 +36,5 @@ export interface IParticipation {
   VoteParticipations: [];
   User: IUser;
   Challenge: IChallenge;
+  created_at?: Date;
 }
