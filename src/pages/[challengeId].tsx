@@ -5,17 +5,20 @@ import { commentaries } from '../data/fullDataset';
 import type ICommentary from '../@types/commentary';
 import { formatDate } from '../utils/formatDate';
 import Button from '../components/button';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import { useEffect, useState } from 'react';
+import { addVote } from '../services/votes.service';
+import { toast } from 'react-toastify';
 
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [comment, setComment] = useState<ICommentary | null>(null);
   const [localCommentaries, setLocalCommentaries] = useState<ICommentary[]>(commentaries);
   const [vote, setVote] = useState<number>(0);
-  const [hasVoted, setHasVoted] = useState<boolean>(false);
+
   const players = profilePage.profiles;
+  const queryClient = useQueryClient();
 
   const {
     data: challenge,
@@ -27,6 +30,17 @@ export default function ChallengePage() {
     //sert a tout de même verifié si slugGame existe avant de lancer la requete
     //malgrés le non null asertion juste au dessus
     enabled: !!challengeId,
+  });
+
+  const voteMutation = useMutation({
+    mutationFn: () => addVote(Number(challengeId)),
+    onSuccess: () => {
+      // Tu peux aussi mettre à jour manuellement le cache :
+      queryClient.invalidateQueries({ queryKey: ['challenge'] });
+    },
+    onError: (err) => {
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+    },
   });
 
   useEffect(() => {
@@ -64,7 +78,9 @@ export default function ChallengePage() {
           <Button className="self-center w-52 text-lg mt-5">Je participe</Button>
           <Button
             className="self-center w-52 text-lg mt-5"
-            onClick={() => submitVote(vote, setVote, hasVoted, setHasVoted)}
+            onClick={() => {
+              voteMutation.mutate();
+            }}
           >
             Voter
           </Button>
@@ -167,17 +183,4 @@ export default function ChallengePage() {
     setLocalCommentaries((prev) => [...prev, newComment]);
     setComment(null);
   }
-}
-
-function submitVote(
-  vote: number,
-  setVote: React.Dispatch<React.SetStateAction<number>>,
-  hasVoted: boolean,
-  setHasVoted: React.Dispatch<React.SetStateAction<boolean>>,
-) {
-  if (hasVoted) {
-    return;
-  }
-  setVote(vote + 1);
-  setHasVoted(true);
 }
