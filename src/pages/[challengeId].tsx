@@ -28,7 +28,6 @@ export default function ChallengePage() {
     enabled: !!challengeId,
   });
 
-
   const voteMutation = useMutation({
     mutationFn: () => addVote(Number(challengeId)),
     onSuccess: () => {
@@ -46,7 +45,7 @@ export default function ChallengePage() {
       queryClient.invalidateQueries({ queryKey: ['challenge'] });
     },
     onError: (err) => {
-      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour cette participation');
     },
   });
 
