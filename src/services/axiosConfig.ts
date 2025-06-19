@@ -1,5 +1,6 @@
 import { toast } from 'react-toastify';
 import axios from 'axios';
+import { getIsAuthenticated } from '../utils/isAuthenthicated';
 //on crée une instance pour lui definir l'url d'origine
 //l'idéal serait la stocké dans un .env ou autre avec:
 // API_URL=http://localhost:3000 par exemple 
@@ -46,11 +47,19 @@ axiosConfig.interceptors.request.use(
 
       // On vérifie si le statut est 401 et si la requête n'a pas déjà été retry !- On ignire aussi la requete du refresh token sinon cela crée des request a l'infini
       if (error.response && error.response.status === 401 && !originalRequest._retry && !originalRequest.url?.includes('/refreshToken')) {
+
+
         // On marque la requête comme retry
         originalRequest._retry = true;
-        console.warn('Token expiré');
-
+       
         try {
+
+          if (!getIsAuthenticated() && originalRequest.url.includes('/user/me')) {
+            // On verifie le flag d'authenthification, Si pas authenthifié on stop directe et envoi une erreur vide
+            // Pour passé au catch
+            return Promise.reject(error);
+          }
+
           // On essaie de rafraichir le token
           await axiosConfig.post('/refreshToken',
             {},
@@ -60,11 +69,15 @@ axiosConfig.interceptors.request.use(
           return axiosConfig(originalRequest);
         } catch (error) {
           console.error(error);
+
+
           if (originalRequest.url.includes('/follow')) {
             toast.error("Vous devez être connecté pour suivre quelqu’un.", {theme:"colored"});
-          } else if (originalRequest.url.includes('/vote')) {
-            toast.error("Connectez-vous pour voter pour ce contenu.", {theme:"colored"});
-          } else if (originalRequest.url.includes('/profile')) {
+          } else if (originalRequest.url.includes('/voteParticipation')) {
+            toast.error("Connectez-vous pour voter pour cette participation.", {theme:"colored"});
+          }  else if (originalRequest.url.includes('/voteChallenge')) {
+            toast.error("Connectez-vous pour voter pour ce challenge.", {theme:"colored"})
+          }else if (originalRequest.url.includes('/profile')) {
             toast.error("Session expirée. Rechargez la page.", {theme:"colored"});}
             else if (originalRequest.url.includes('/login')) {
               toast.error("Erreurs dans les informations. Verifier votre email et votre mot de passe", {theme:"colored"});
