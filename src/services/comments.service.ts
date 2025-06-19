@@ -14,6 +14,5 @@ export async function postComment(challenge_id: number, content: string): Promis
         { headers: { 'x-csrf-token': csrfToken } }
     );
 
-    console.log(response.data);
     return response.data
 }
