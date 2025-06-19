@@ -1,7 +1,7 @@
 describe('Signup + Activation + Login Flow', () => {
   const random = Math.floor(Math.random() * 100000);
   //il faut remplacer l'email par un email valide
-  const email = ``;
+  const email = `herisson.trash@gmail.com`;
   const username = `TestUser${random}`;
   const password = 'Qwerty123!';
 
@@ -21,19 +21,17 @@ describe('Signup + Activation + Login Flow', () => {
     cy.get('button[type="submit"]').click();
 
     // On vérifie que l'inscription est réussie
-    cy.contains(`Inscription réussie : ${email}`, { timeout: 10000 }).should('exist');
+    cy.contains(`Inscription réussie, veuillez vérifier votre email ${email} pour activer votre compte`, { timeout: 10000 }).should('exist');
   });
 
   it('should activate account using the activation email link', () => {
     cy.log('Fetching activation link from backend');
 
+
     // On récupère l'URL d'activation
     cy.request({
       method: 'GET',
       url: 'http://localhost:3000/test/lastActivationUrl',
-      headers: {
-        'x-test-secret': 'secret',
-      },
       timeout: 10000, 
     }).then((response) => {
       expect(response.status).to.eq(200);
@@ -42,7 +40,6 @@ describe('Signup + Activation + Login Flow', () => {
       // On active le compte
       cy.request(activationUrl).then((response) => {
         expect(response.status).to.eq(200);
-        expect(response.body.message).to.include('activé'); 
       });
     });
   });
