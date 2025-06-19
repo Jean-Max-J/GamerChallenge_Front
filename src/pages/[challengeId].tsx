@@ -8,7 +8,7 @@ import Button from '../components/button';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import { useEffect, useState } from 'react';
-import { addVote } from '../services/votes.service';
+import { addVote, addVoteRun } from '../services/votes.service';
 import { toast } from 'react-toastify';
 
 export default function ChallengePage() {
@@ -40,6 +40,20 @@ export default function ChallengePage() {
     },
     onError: (err) => {
       if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+    },
+  });
+
+  const voteRunMutation = useMutation({
+    mutationFn: (participationId: number) => addVoteRun(participationId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['challenge'] });
+    },
+    onError: (err) => {
+      if (err.message.includes('400')) {
+        toast.warn('Vous avez déjà voté pour cette participation');
+      } else {
+        toast.error('Erreur lors du vote de participation');
+      }
     },
   });
 
@@ -105,7 +119,12 @@ export default function ChallengePage() {
                       <span>▶ Replay</span>
                     </NavLink>
                     <div className="flex flex-col items-center">
-                      👍
+                      <button
+                        className="active:scale-120"
+                        onClick={() => voteRunMutation.mutate(player.id)}
+                      >
+                        👍
+                      </button>
                       <span>{player.VoteParticipations.length} Votes</span>
                     </div>
                   </div>
