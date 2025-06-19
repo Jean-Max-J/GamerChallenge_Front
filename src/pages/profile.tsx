@@ -3,11 +3,8 @@ import { useState, useEffect } from 'react';
 import Button from '../components/button';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
-<<<<<<< HEAD
-=======
 import FollowList from '../components/FollowList/FollowList';
 import RunList from '../components/Home/RunList';
->>>>>>> 96cf9c43977dc6f8666e08bd6cf531618bd4ba63
 
 export default function Profile() {
   const { user } = useAuth();

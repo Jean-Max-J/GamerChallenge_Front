@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import Button from '../components/button';
 import { authLogin } from '../services/auth.service';
-<<<<<<< HEAD
-import { useNavigate } from 'react-router';
-=======
 import { NavLink, useNavigate } from 'react-router';
->>>>>>> 96cf9c43977dc6f8666e08bd6cf531618bd4ba63
 import { useAuth } from '../contexts/AuthContext';
 
 export default function Login() {
