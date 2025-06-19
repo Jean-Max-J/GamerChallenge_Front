@@ -10,6 +10,7 @@ import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import { useEffect, useState } from 'react';
 import axiosConfig from '../services/axiosConfig';
 import { toast } from 'react-toastify';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function ChallengePage() {
   const { challengeId } = useParams();
@@ -21,6 +22,8 @@ export default function ChallengePage() {
   const [participationDescription, setParticipationDescription] = useState('');
   const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const players = profilePage.profiles;
+  const { user } = useAuth();
+
 
   const {
     data: challenge,
@@ -45,20 +48,28 @@ export default function ChallengePage() {
   }
 
   async function submitParticipation() {
+
+    const user = JSON.parse(localStorage.getItem('user') || '{}'); // ou via context
+    if (!user) {
+      alert("Connectez-vous pour participer.");
+      return;
+    }
+
     if (!participationDescription.trim() || !participationVideoUrl.trim()) {
       alert('Veuillez remplir la description et le lien vidéo.');
       return;
     }
+ 
   
     try {
-      const response = await axiosConfig.post('/participations', {
-        description: participationDescription,
-        videoUrl: participationVideoUrl,
-        challengeId,
+      const response = await axiosConfig.post('/participation/create', {
+        video_url: participationVideoUrl,
+        user_id: user.id, // Assure-toi que ce `user` est bien chargé
+        challenge_id: Number(challengeId!), // convertit "1" → 1
       });
   
       if (response.status === 201) {
-        alert('Participation enregistrée avec succès.');
+        alert('Participation enregistrée avec succès !');
         // Réinitialiser les champs et fermer la modal
         setParticipationDescription('');
         setParticipationVideoUrl('');
@@ -66,7 +77,7 @@ export default function ChallengePage() {
       } else {
         alert('Erreur lors de l\'enregistrement de la participation.');
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Erreur lors de la soumission de la participation:', error);
       alert('Une erreur est survenue. Veuillez réessayer plus tard.');
     }
