@@ -18,7 +18,7 @@ export async function getRunById(id: number): Promise<IParticipation> {
     return response.data;
 }
 
-export async function createRun(run: IRun): Promise<IParticipation> {
+export async function createRun(run: IParticipation): Promise<IParticipation> {
     const response = await axiosConfig.post('/participation', run);
     return response.data;
 }

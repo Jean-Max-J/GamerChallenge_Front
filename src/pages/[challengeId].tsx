@@ -29,6 +29,7 @@ export default function ChallengePage() {
     enabled: !!challengeId,
   });
 
+
   const voteMutation = useMutation({
     mutationFn: () => addVote(Number(challengeId)),
     onSuccess: () => {
@@ -50,16 +51,26 @@ export default function ChallengePage() {
     },
   });
 
+  // On destructure pour permettre de renommer la fonction mutate pour l'appeler directement par ce nouveau nom
   const { mutate: submitCommentMutation } = useMutation({
+    // - mutationFn: @fonction à l'exécution de la mutation.
+    //   Elle prend un objet contenant challengeId et content, puis appelle postComment pour envoyer la requete POST a l'API.
     mutationFn: ({ challengeId, content }: { challengeId: number; content: string }) => {
       return postComment(challengeId, content);
     },
+    // SI la mutation reussi
+    //puis, execute un callack
     onSuccess: () => {
+      // on remet le comment a zero pour vider le input principalement
       setComment('');
+      // Puis on invalide la requete en cache pour pouvoir raffraichir les commentaires
       queryClient.invalidateQueries({ queryKey: ['challenge'] });
     },
+    //Si il une erreur lors de lamutation
     onError: (error) => {
+      //Console log error
       console.error(error);
+      //Puis on lance un toast d'erreur
       toast.error('Erreur commentaire non posté', { theme: 'colored' });
     },
   });
