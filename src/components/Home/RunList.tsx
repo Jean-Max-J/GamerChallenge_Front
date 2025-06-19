@@ -12,8 +12,8 @@ export default function RunList({
   runs: IParticipation[];
 }) {
   return (
-    <div>
-      <div className="font-heading text-gray-50 text-xl pl-4 bg-[#1E0947] mt-4">{title}</div>
+    <div className="max-md:w-screen mx-auto">
+      <h2 className="font-heading text-gray-50 text-xl pl-4 bg-[#1E0947] mt-4">{title}</h2>
       <div className={`flex flex-col p-4 gap-4 bg-[image:${gradient}] text-gray-50`}>
         {runs.map((run) => (
           <CardRun
