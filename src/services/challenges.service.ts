@@ -15,11 +15,14 @@ export async function getChallengeById(id: string): Promise<IChallenge>{
 
 // ** Créer un new challenge
 export async function  createChallenge (input: {
-    title: string; 
+    title: string;
+    description: string;
+    slug:string;
     rules: string;
+    user_id: number,
     game_id: number
 }): Promise<IChallenge> {
-    const response = await axiosConfig.post('/challenges', input);
+    const response = await axiosConfig.post('/challenges/create', input);
     return response.data;
 }
 

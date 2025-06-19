@@ -5,12 +5,17 @@ import { createChallenge } from '../services/challenges.service';
 
 export default function ChallengeCreation() {
   const [formData, setFormData] = useState({
-    name: '',
+    title: '',
     rules: '',
+    description:'',
+    slug: '',
+    
   });
 
   const location = useLocation();
-  const { game_id: gameId } = location.state; // Ajout de GameId
+  console.log("location", location)
+  const { game_id: gameId, user_id: userId, slugGame: slug} = location.state; // Ajout de GameId
+
 
 
   const [message, setMessage] = useState('');
@@ -21,6 +26,7 @@ export default function ChallengeCreation() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
+      // pour tester mes variables, je peux me baser sur ça
       [e.target.name]: e.target.value,
     });
 
@@ -38,15 +44,25 @@ export default function ChallengeCreation() {
     setMessage('');
 
     try {
+       // avec cette variable on génére le slug automatiquement
+    const challengeSlug = `${slug}-${formData.title
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '')}`;
+      console.log("userId",userId);
+
       const challengeCreation = await createChallenge({
-        title: formData.name,
+        title: formData.title,
         rules: formData.rules,
+        description: formData.description,
+        slug: challengeSlug,
+        user_id: userId,
         game_id : gameId,
       });
 
       setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
       // On réinitialise le form pour que l'user puisse le remplir de nouveau
-      setFormData({ name: '', rules: '' });
+      setFormData({ title: '', rules: '', description: '', slug: ''});
       
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
