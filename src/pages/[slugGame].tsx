@@ -59,7 +59,12 @@ export default function DetailsGame() {
             </span>
             <span>Développé par: {game.developper}</span>
             <span>Édité par: {game.editor}</span>
-            <span>Disponible sur: {game.Platforms?.map((platform) => platform.name)}</span>
+            <p>
+              Disponible sur:{' '}
+              {game.Platforms?.map((platform) => (
+                <span className="mx-1">{platform.name}</span>
+              ))}
+            </p>
           </div>
           <p>{game.synopsis}</p>
         </section>
