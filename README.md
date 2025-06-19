@@ -19,6 +19,8 @@ npm run docker:dev
 ### Utilisation de cypress
 
 Pour ouvrir cypress via le navigateur
+Pour tester l'authentification, il faut remplacer l'email dans le fichier auth.cy.ts par un email valide et set
+le docker compose du backend avec la variable ENABLE_TEST_ROUTE à true et TEST_SECRET à secret.
 
 ```bash
 npm run cypress:open

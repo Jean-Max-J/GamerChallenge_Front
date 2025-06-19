@@ -34,7 +34,7 @@ export default function Signup() {
 
     authSignUp(formData)
       .then(() => {
-        toast.success('Inscription réussie : ' + formData.email, { theme: 'colored' });
+        toast.success(`Inscription réussie, veuillez vérifier votre email ${formData.email} pour activer votre compte `, { theme: 'colored' });
       })
       .catch((error) => {
         const message = error.response?.data?.message

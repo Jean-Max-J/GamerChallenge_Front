@@ -51,3 +51,8 @@ export async function authLogout(){
   setIsAuthenticated(false);
   return response.data
 }
+
+export async function authVerifyAccount(token: string){
+  const response = await axiosConfig.get(`/verify/${token}`);
+  return response.data;
+}
