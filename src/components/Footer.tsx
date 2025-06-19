@@ -25,7 +25,7 @@ export default function Footer() {
           Jeux populaires
         </NavLink>
         <NavLink
-          to="/defis"
+          to="/challenges"
           className={`max-sm:col-span-2 lg:col-start-2 row-start-4 lg:row-start-3 ${style.hover}`}
         >
           Défis
