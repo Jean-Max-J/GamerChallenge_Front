@@ -7,7 +7,7 @@ export default function FollowItem({ id, username }: { id: number; username: str
   return (
     <li className="flex flex-col lg:flex-row justify-between items-center lg:items-baseline">
       <NavLink to={`/profile/${username}`}>{username}</NavLink>
-      <Button className="mt-5" onClick={toggleFollow}>
+      <Button className="mt-5 ml-2" onClick={toggleFollow}>
         {isFollowing ? 'Ne plus suivre' : 'Suivre'}
       </Button>
     </li>

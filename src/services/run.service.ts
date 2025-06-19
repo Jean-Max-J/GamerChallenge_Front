@@ -1,7 +1,8 @@
 import axiosConfig from "./axiosConfig";
 import type { IRun } from "../@types/run";
+import type { IParticipation } from "../@types/challenge";
 
-export async function getAllRuns(limit: number, offset: number, sortField: string, sortOrder: string): Promise<IRun[]> {
+export async function getAllRuns(limit: number, offset: number, sortField: string, sortOrder: string): Promise<IParticipation[]> {
     const response = await axiosConfig.get('/participations', {
         params: {
            limit: limit,

@@ -36,7 +36,7 @@ export default function Footer() {
         >
           Contact
         </NavLink>
-        <span className="col-start-4 lg:col-start-4 sm:col-start-6 row-start-5 pointer-events-none">
+        <span className="col-start-4 lg:col-start-4 sm:col-start-6 row-start-5 pointer-events-none max-sm:hidden">
           Crée par Quintessium
         </span>
         <NavLink

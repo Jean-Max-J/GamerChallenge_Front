@@ -41,11 +41,11 @@ export default function UserProfile() {
             </Button>
           </section>
           <div className="flex flex-col md:flex-row w-full m-auto gap-20 justify-center items-baseline">
-            <section className="w-[15%]">
+            <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
               <h4 className="text-3xl !font-heading mb-5">List des suivis:</h4>
               <FollowList list={user.followings} />
             </section>
-            <section className="md:w-[50%] m-2 max-md:text-center">
+            <section className="md:w-[50%] m-2 max-md:text-center max-md:place-self-center">
               <h4 className="text-3xl !font-heading">Runs du joueur: </h4>
               <ul className="mt-5 bg-[image:var(--tb-gradient)]">
                 {user.Participations.map((participation: IParticipation) => (
@@ -121,7 +121,6 @@ export default function UserProfile() {
             </section>
           </div>
         </div>
-        )
       </div>
     )
   );
