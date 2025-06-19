@@ -9,9 +9,9 @@ export function useFollow(following_id: number) {
   const queryKey = ['isFollowing', user?.id, following_id];
 
   // on c heck si l'utilisateur follow déjà
-  const { data: isFollowing = false } = useQuery({
+  const { data: isFollowing } = useQuery({
     queryKey,
-    queryFn: () => {    
+    queryFn: async () => {    
         return checkFollow(following_id);},
     enabled: !!user?.id && !!following_id,
   });
@@ -22,6 +22,7 @@ export function useFollow(following_id: number) {
     mutationFn: () => addFollow(following_id),
     onSuccess: () => {
       queryClient.setQueryData(queryKey, true);
+      queryClient.invalidateQueries({ queryKey: ['user'] });
     },
   });
 
@@ -30,6 +31,7 @@ export function useFollow(following_id: number) {
     mutationFn: () => removeFollow(following_id),
     onSuccess: () => {
       queryClient.setQueryData(queryKey, false);
+      queryClient.invalidateQueries({ queryKey: ['user'] });
     },
   });
 
