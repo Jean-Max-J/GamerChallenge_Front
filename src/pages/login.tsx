@@ -35,6 +35,7 @@ export default function Login() {
         </label>
         <input
           type="text"
+          name="email"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -46,6 +47,7 @@ export default function Login() {
         </label>
         <input
           type="password"
+          name="password"
           placeholder="Mot de passe"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -57,13 +59,13 @@ export default function Login() {
         </Button>
       </form>
       <NavLink
-        to="/forgot-password"
+        to="/mot-de-passe-oublie"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic "
       >
         Mot de passe oublié?
       </NavLink>
       <NavLink
-        to="/register"
+        to="/inscription"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Pas encore inscrit?

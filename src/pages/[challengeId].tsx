@@ -48,7 +48,7 @@ export default function ChallengePage() {
       queryClient.invalidateQueries({ queryKey: ['challenge'] });
     },
     onError: (err) => {
-      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour ce challenge');
+      if (err.message.includes('400')) toast.warn('Vous avez déjà voté pour cette participation');
     },
   });
 
@@ -91,11 +91,15 @@ export default function ChallengePage() {
       alert('Veuillez remplir la description et le lien vidéo.');
       return;
     }
-  
+
     try {
       // Appel API pour créer la participation
-      const response = await CreateParticipation(participationVideoUrl, challengeId, participationDescription);
-  
+      const response = await CreateParticipation(
+        participationVideoUrl,
+        challengeId,
+        participationDescription,
+      );
+
       // Vérification de la réponse
       if (response && response.participationId) {
         toast.success('Participation envoyée avec succès !');

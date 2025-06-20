@@ -20,7 +20,7 @@ describe('Home', () => {
     });
     it('Should navigate to the challenges page', () => {
         cy.visit('http://localhost:5173/');
-        cy.get('a[href="/challenges"]').click();
+        cy.get('a[href="/challenges"]').first().click();
         cy.url().should('include', '/challenges');
         cy.contains('Listes des défis').should('be.visible');
     });
