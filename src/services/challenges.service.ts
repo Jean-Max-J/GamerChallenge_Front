@@ -1,10 +1,11 @@
 import type { IChallenge } from '../@types/challenge';
+import type { IGetAllChallengeParams, IPaginatedChallenges } from '../@types/challengeFilter';
 import getCsrf from '../utils/getCsrf';
 import axiosConfig from './axiosConfig';  // adapte le chemin si besoin
 
 // ** Récupérer la liste des challenges
-export async function getAllChallenges(): Promise<IChallenge[]> {
-    const response = await axiosConfig.get('/challenges');
+export async function getAllChallenges(query?: IGetAllChallengeParams): Promise<IPaginatedChallenges> {
+    const response = await axiosConfig.get('/challenges',{params:query});
     return response.data;
 };
 
