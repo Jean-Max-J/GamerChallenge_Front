@@ -72,7 +72,7 @@ export default function DetailsGame() {
 
       <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)] overflow-y-auto max-md:text-center">
         <ul className="w-full lg:px-30 py-2 px-4 ">
-          {game.Challenges &&
+          {game.Challenges && game.Challenges.length > 0 ? (
             game.Challenges.map((challenge) => (
               <li className="border-b border-white py-2" key={challenge.id}>
                 <article className="flex max-md:flex-col flex-row justify-between items-center">
@@ -142,7 +142,10 @@ export default function DetailsGame() {
                   </div>
                 </article>
               </li>
-            ))}
+            ))
+          ) : (
+            <p className="text-center">Aucun challenge pour le moment...</p>
+          )}
         </ul>
       </div>
     </div>
