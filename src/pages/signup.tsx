@@ -147,13 +147,8 @@ export default function Signup() {
           S'inscrire
         </Button>
       </form>
-<<<<<<< HEAD
       <NavLink 
-        to="/login"
-=======
-      <a
-        href="/se-connecter"
->>>>>>> 134bd782f5e47e6ca3818f54112960741bb46d1f
+        to="/se connecter"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Déjà inscrit?
