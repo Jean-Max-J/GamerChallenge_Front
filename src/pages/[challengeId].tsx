@@ -1,4 +1,4 @@
-import { NavLink, useParams } from 'react-router';
+import { createPath, NavLink, useParams } from 'react-router';
 import { getChallengeById } from '../services/challenges.service';
 import { formatDate } from '../utils/formatDate';
 import Button from '../components/button';
@@ -9,7 +9,7 @@ import { addVote, addVoteRun } from '../services/votes.service';
 import { postComment } from '../services/comments.service';
 import { toast } from 'react-toastify';
 import type ICommentary from '../@types/commentary';
-
+import { CreateParticipation } from '../services/participation.service';
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [vote, setVote] = useState<number>(0);
@@ -86,26 +86,21 @@ export default function ChallengePage() {
   }
 
   async function submitParticipation() {
+    // Vérification des champs AVANT l'appel API
     if (!participationDescription.trim() || !participationVideoUrl.trim()) {
       alert('Veuillez remplir la description et le lien vidéo.');
       return;
     }
-
+  
     try {
-      // ! TODO - Mettre ça dans participation.service.ts dans le dossier services
-      const response = await axiosConfig.post('/participation/create', {
-        video_url: participationVideoUrl,
-        challenge_id: Number(challengeId), // convertit "1" → 1
-      });
-
-      if (response.status === 201) {
-        alert('Participation enregistrée avec succès !');
-        // Réinitialiser les champs et fermer la modal
-        setParticipationDescription('');
-        setParticipationVideoUrl('');
-        setModalOpen(false);
+      // Appel API pour créer la participation
+      const response = await CreateParticipation(participationVideoUrl, challengeId, participationDescription);
+  
+      // Vérification de la réponse
+      if (response && response.participationId) {
+        toast.success('Participation envoyée avec succès !');
       } else {
-        alert("Erreur lors de l'enregistrement de la participation.");
+        alert('Erreur lors de la création de la participation.');
       }
     } catch (error) {
       console.error('Erreur lors de la soumission de la participation:', error);
