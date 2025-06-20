@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Button from '../components/button';
 import { authSignUp } from '../services/auth.service';
 import { toast } from 'react-toastify';
+import { NavLink } from 'react-router';
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -136,12 +137,12 @@ export default function Signup() {
           S'inscrire
         </Button>
       </form>
-      <a
-        href="/login"
+      <NavLink 
+        to="/login"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Déjà inscrit?
-      </a>
+     </NavLink>
     </div>
   );
 }

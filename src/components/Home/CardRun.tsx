@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import type { IRun } from '../../@types/run';
+import type { ICardRun } from '../../@types/cardun';
 import { formatDate } from '../../utils/formatDate';
 
 export default function CardRun({
@@ -12,9 +12,9 @@ export default function CardRun({
   user_avatar,
   rank,
   video_url,
-  //game_avatar,
+game_cover,
   created_at,
-}: IRun) {
+}:ICardRun) {
   return (
     <div className=" card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
       {/* <NavLink

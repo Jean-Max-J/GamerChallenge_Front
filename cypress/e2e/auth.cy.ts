@@ -1,7 +1,7 @@
 describe('Signup + Activation + Login Flow', () => {
   const random = Math.floor(Math.random() * 100000);
   //il faut remplacer l'email par un email valide
-  const email = ``;
+  const email = `jmjannotti@gmail.com`;
   const username = `TestUser${random}`;
   const password = 'Qwerty123!';
 
