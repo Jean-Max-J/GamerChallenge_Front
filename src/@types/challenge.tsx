@@ -37,4 +37,5 @@ export interface IParticipation {
   User: IUser;
   Challenge: IChallenge;
   created_at?: Date;
+  game: IGame;
 }
