@@ -1,25 +1,23 @@
 import { useQuery } from '@tanstack/react-query';
 import { getSearchByQuery, getSearchByUsername } from '../services/search.service';
+import type { SearchResult } from '../@types/searchResult';
+import type { IUser } from '../@types/user';
 
-type SearchType = 'query' | 'username';
 
-export function useSearch(type: SearchType, value: string) {
-  return useQuery({
-    queryKey: ['search', type, value],
-    queryFn: () => {
-        //On choisis dynamiquement si on cherche un username (pour la recherche de personne a follow / pour invitations de groupes)
-      if (type === 'username') {
-        return getSearchByUsername(value);
-      } else {
-        //Sinon on est sur uen recherche global (jeux, challenges, personnes)
-        return getSearchByQuery(value);
-      }
-    },
-
-    //Ne lance la requete seulement quand la valeur de search est superieur ou égale a 2 characters
+export function useSearchByUsername(value: string) {
+  return useQuery<IUser, Error>({
+    queryKey: ['search', 'username', value],
+    queryFn: () => getSearchByUsername(value),
     enabled: value.trim().length >= 2,
+    staleTime: 60_000,
+  });
+}
 
-    //valeur en MS , pour gardé en cache la recherche pendant 60s
+export function useSearchByQuery(value: string) {
+  return useQuery<SearchResult, Error>({
+    queryKey: ['search', 'query', value],
+    queryFn: () => getSearchByQuery(value),
+    enabled: value.trim().length >= 2,
     staleTime: 60_000,
   });
 }

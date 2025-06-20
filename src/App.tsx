@@ -17,8 +17,13 @@ import LegalNotice from './pages/legalNotices';
 import PrivacyPolicy from './pages/privacyPolicy';
 import Contact from './pages/contact';
 import ChallengesList from './pages/challengesList';
-import { AuthProvider } from './contexts/authContext';
+import { AuthProvider } from './contexts/AuthContext';
 import UserProfile from './pages/[username]';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import VerifyAccount from './pages/accountVerification';
+import ResetPassword from './pages/resetPassword';
+import ForgotPassword from './pages/forgotPassword';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -35,7 +40,10 @@ function App() {
             <Route path="/se-connecter" element={<Login />} />
             <Route path="/inscription" element={<Signup />} />
             <Route path="/creer-un-defi" element={<ChallengeCreation />} />
+            <Route path="/verification-compte/:token" element={<VerifyAccount />} />
             <Route path="/jeux/:slugGame" element={<DetailsGame />} />
+            <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
+            <Route path="/reinitialisation-mot-de-passe/:token" element={<ResetPassword />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:username" element={<UserProfile />} />
             <Route path="/challenges/:challengeId" element={<ChallengePage />} />
@@ -47,6 +55,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
             <Route path="/jeux" element={<GameList />} />
           </Routes>
+          <ToastContainer draggable position="top-right" autoClose={5000} />
         </main>
         <Footer />
       </div>

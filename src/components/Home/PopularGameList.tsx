@@ -4,32 +4,26 @@ import { getAllGames } from '../../services/games.service';
 import QueryStatusDisplay from '../QueryStatusDisplay';
 
 export default function GameList() {
-
-  const {
-    data: games = [],
-    isLoading,
-    error,
-  } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ['games'],
-    queryFn: getAllGames,
+    queryFn: () => getAllGames({ limit: 5, random: true }),
   });
 
-
   if (isLoading || error) {
-    return (
-      <QueryStatusDisplay isLoading={isLoading} error={error} />
-    );
+    return <QueryStatusDisplay isLoading={isLoading} error={error} />;
   }
 
-
   return (
-    <div>
-      <div className="font-heading text-gray-50 text-xl pl-4 bg-[#1E0947]">Les jeux les plus populaires</div>
+    <div className="mx-auto">
+      <div className="font-heading text-gray-50 text-xl pl-4 bg-[#1E0947]">
+        Nos recommandations de jeux
+      </div>
       <div className="flex flex-col p-4 gap-4 bg-[image:var(--bt-gradient)] text-gray-50">
-        {games && games.map((game) => (
-          <CardGame key={game.id} game={game} />
-
-        ))}
+        {data && data.games && data.games.length > 0 ? (
+          data.games.map((game) => <CardGame key={game.id} game={game} />)
+        ) : (
+          <span>Aucun jeu trouvé</span>
+        )}
       </div>
     </div>
   );

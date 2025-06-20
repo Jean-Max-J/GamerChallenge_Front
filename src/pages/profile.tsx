@@ -1,36 +1,29 @@
-import RunList from '../components/Home/RunList';
-import { profilePage } from '../data/fullDataset';
 import { type IUser } from '../@types/user';
-import { type IRun } from '../@types/run';
 import { useState, useEffect } from 'react';
 import Button from '../components/button';
 import { useNavigate } from 'react-router';
-import { useAuth } from '../contexts/authContext';
+import { useAuth } from '../contexts/AuthContext';
+import FollowList from '../components/FollowList/FollowList';
+import RunList from '../components/Home/RunList';
 
 export default function Profile() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [profile, setProfile] = useState<IUser>();
-  const [challengesDone, setChallengesDone] = useState<IRun[]>([]);
-  const [challengesCurrent, setChallengesCurrent] = useState<IRun[]>([]);
+  const [profile, setProfile] = useState<IUser | undefined>(undefined);
 
   useEffect(() => {
-    //comme il y'a un delai avec le context
-    //on lui dis de rien faire tant qu'user est undefined'
+    // Si on est encore en train de charger le user (undefined), on attend
     if (user === undefined) return;
 
-    //ensuite si vraiment pas d'user et que la personne tente d'acceder a profile, on redirectr vers se connecter
+    // Si pas d'user connecté, on redirige vers login
     if (!user) {
       navigate('/se-connecter');
       return;
     }
 
+    // Sinon on met à jour le profil
     setProfile(user);
-
-    //Ce sont les challenges toujours mocker, a faire en back & front pour la V2
-    setChallengesDone(challengeDoneCards());
-    setChallengesCurrent(challengeCurrentCards());
   }, [user, navigate]);
 
   return profile ? (
@@ -123,50 +116,34 @@ export default function Profile() {
       </div>
       <div className="flex w-full flex-col sm:flex-row justify-center items-center gap-5">
         <div>
-          <RunList title="Runs réalisés" gradient="var(--tb-gradient)" runs={challengesDone} />
+          {user && user.Participations && user.Participations.length > 0 ? (
+            <RunList
+              title="Runs réalisés"
+              gradient="var(--tb-gradient)"
+              runs={user.Participations}
+            />
+          ) : (
+            <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4 ">
+              Aucune participation pour le moment
+            </span>
+          )}
         </div>
-        <div>
-          <RunList
-            title="Runs en cours..."
-            gradient="var(--bt-gradient)"
-            runs={challengesCurrent}
-          />
-        </div>
+
+        <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
+          {user && user.followings && user.followings.length > 0 ? (
+            <>
+              <h4 className="mb-5 !font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+                List des suivis:
+              </h4>
+              <FollowList list={user.followings} />
+            </>
+          ) : (
+            <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+              Aucun follow pour le moment
+            </span>
+          )}
+        </section>
       </div>
     </div>
   ) : null;
-}
-
-function challengeDoneCards(): IRun[] {
-  const doneRuns = profilePage.doneRuns;
-
-  return doneRuns.map((run: IRun) => {
-    return {
-      id: run.id,
-      username: null,
-      title: run.title,
-      challenge_name: run.challenge_name,
-      game_avatar: run.game_avatar,
-      rank: run.rank,
-      rating: run.rating,
-      video_url: run?.video_url || '',
-    };
-  });
-}
-
-function challengeCurrentCards(): IRun[] {
-  const currentRuns = profilePage.currentRuns;
-
-  return currentRuns.map((run: IRun) => {
-    return {
-      id: run.id,
-      title: run.title,
-      username: null,
-      challenge_name: run.challenge_name,
-      game_avatar: run.game_avatar,
-      rank: null,
-      rating: run.rating,
-      video_url: run?.video_url || '',
-    };
-  });
 }

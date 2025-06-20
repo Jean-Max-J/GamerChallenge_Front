@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Button from '../components/button';
 import { authSignUp } from '../services/auth.service';
+import { toast } from 'react-toastify';
+import { NavLink } from 'react-router';
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -9,15 +11,52 @@ export default function Signup() {
     username: '',
     email: '',
     password: '',
+    passwordConfirm: '',
   });
 
-  const [message, setMessage] = useState('');
-
-  const handleAction = () => {
-    setMessage('Inscription reussie : ' + formData.email);
-    authSignUp(formData);
+  //Pour rename les nom de champs en français pour la gestion du toast
+  const fieldNames: Record<string, string> = {
+    lastname: 'Nom',
+    firstname: 'Prénom',
+    username: 'Pseudo',
+    email: 'Email',
+    password: 'Mot de passe',
   };
 
+  const handleAction = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // On vérifie que tous les champs sont remplis
+    for (const [key, value] of Object.entries(formData)) {
+      if (!value.trim()) {
+        toast.error(`Le champ "${fieldNames[key] || key}" est requis`, { theme: 'colored' });
+        return;
+      }
+    }
+
+    authSignUp(formData)
+      .then(() => {
+        toast.success(`Inscription réussie, veuillez vérifier votre email ${formData.email} pour activer votre compte `, { theme: 'colored' });
+      })
+      .catch((error) => {
+        // Si plusieurs messages sont envoyés, on les affiche tous (notamment pour les schemas de validation,
+        //8char min, une maj, un char special, etc)
+        if (error.response?.data?.messages) {
+          error.response?.data.messages.forEach((message: string) => {
+            toast.error(message, { theme: 'colored' });
+          });
+        }
+        else {
+          const message = error.response?.data?.message
+          ? `Inscription échouée : ${error.response.data.message}`
+          : error.message
+          ? `Inscription échouée : ${error.message}`
+          : "Erreur lors de l'inscription, veuillez réessayer.";
+
+        toast.error(message, { theme: 'colored' });
+        }
+      });
+  };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
@@ -28,7 +67,7 @@ export default function Signup() {
   return (
     <div className="font-roboto flex flex-col h-full items-center justify-center bg-transparent">
       <h1 className="mb-7 font-heading text-4xl font-bold">Inscription</h1>
-      <form className="flex flex-col mb-7" action={handleAction}>
+      <form className="flex flex-col mb-7" onSubmit={handleAction}>
         <div className="flex flex-col sm:flex-row sm:gap-7">
           <div className="LeftPart flex flex-col">
             <label htmlFor="lastname" className="text-center font-medium hidden sm:inline-block">
@@ -108,13 +147,12 @@ export default function Signup() {
           S'inscrire
         </Button>
       </form>
-      <a
-        href="/login"
+      <NavLink 
+        to="/se connecter"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Déjà inscrit?
-      </a>
-      {message && <p className="text-center text-white mt-7">{message}</p>}
+     </NavLink>
     </div>
   );
 }

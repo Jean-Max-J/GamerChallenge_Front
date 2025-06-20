@@ -5,21 +5,20 @@ import { useQuery } from '@tanstack/react-query';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 
 export function Home() {
-
-const {data: runs = [], isLoading, error} = useQuery({
+  const {
+    data: runs = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['runs'],
-    queryFn: () => getAllRuns(10,0, 'created_at', 'desc'),
-    
-});
+    queryFn: () => getAllRuns(5, 0, 'created_at', 'desc'),
+  });
 
+  if (isLoading || error) {
+    return <QueryStatusDisplay isLoading={isLoading} error={error} />;
+  }
 
-if (isLoading || error) {
-    return (
-        <QueryStatusDisplay isLoading={isLoading} error={error} />
-    );
-}
-
-return (
+  return (
     <>
       <div className="flex flex-col items-center mb-12">
         <h1 className="text-4xl text-center mb-6"> Ici, on se défie!</h1>
@@ -31,12 +30,12 @@ return (
         </p>
       </div>
 
-      <div className="flex justify-center">
+      <div className="flex justify-center items-center">
         <div className="grow flex flex-col items-center">
           <div className="flex gap-5 lg:max-w-3/4 xs:max-w-100% lg:flex-row flex-col">
             <div>
               <iframe
-                className="w-full mb-5"
+                className="sm:w-full mb-5 m-auto"
                 height="315"
                 src="https://www.youtube.com/embed/W-MrhVPEqRo?si=ZOYDdp1nlHjUc6VJ"
                 title="YouTube video player"
@@ -49,10 +48,7 @@ return (
                 <RunList title="Derniers run réalisés" gradient="var(--tb-gradient)" runs={runs} />
               </div>
             </div>
-
-            <div>
-              <GameList />
-            </div>
+            <GameList />
           </div>
         </div>
       </div>

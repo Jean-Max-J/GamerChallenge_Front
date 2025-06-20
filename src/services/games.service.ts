@@ -1,9 +1,10 @@
 
 import type { IGame } from '../@types/game';
+import type { IGetAllGamesParams, IPaginatedGames } from '../@types/gameFilter';
 import axiosConfig from './axiosConfig'; 
 
-export async function getAllGames(): Promise<IGame[]> {
-    const response = await axiosConfig.get('/games');
+export async function getAllGames(query?: IGetAllGamesParams): Promise<IPaginatedGames> {
+    const response = await axiosConfig.get('/games', { params: query });
     return response.data;
 };
 
