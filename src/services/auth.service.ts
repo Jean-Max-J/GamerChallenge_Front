@@ -56,3 +56,8 @@ export async function authVerifyAccount(token: string){
   const response = await axiosConfig.get(`/verify/${token}`);
   return response.data;
 }
+
+export async function authResetPassword(token: string, password: string){
+  const response = await axiosConfig.post(`/reset-password/${token}`, { password });
+  return response.data;
+}

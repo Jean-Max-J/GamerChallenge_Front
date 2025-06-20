@@ -59,13 +59,13 @@ export default function Login() {
         </Button>
       </form>
       <NavLink
-        to="/forgot-password"
+        to="/mot-de-passe-oublie"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic "
       >
         Mot de passe oublié?
       </NavLink>
       <NavLink
-        to="/register"
+        to="/inscription"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Pas encore inscrit?

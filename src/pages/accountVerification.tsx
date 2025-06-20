@@ -13,17 +13,16 @@ export default function VerifyAccount() {
     const verifyAccount = async () => {
       try {
         const response = await authVerifyAccount(token);
-
         if (response.status === 200) {
-          toast.success(response.data.message, { theme: 'colored' });
+          toast.success(response.message, { theme: 'colored' });
           navigate('/se-connecter');
         }
         else {
-          toast.error(response.data.message, { theme: 'colored' });
+          toast.error(response.message, { theme: 'colored' });
         }
       } catch (error) {
         console.error(error);
-        toast.error((error as Error).message, { theme: 'colored' });
+        toast.error('Une erreur est survenue', { theme: 'colored' });
       }
     };
     verifyAccount();

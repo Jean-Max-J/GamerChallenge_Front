@@ -25,6 +25,7 @@ export default function Signup() {
   const handleAction = (e: React.FormEvent) => {
     e.preventDefault();
 
+    // On vérifie que tous les champs sont remplis
     for (const [key, value] of Object.entries(formData)) {
       if (!value.trim()) {
         toast.error(`Le champ "${fieldNames[key] || key}" est requis`, { theme: 'colored' });
@@ -37,13 +38,22 @@ export default function Signup() {
         toast.success(`Inscription réussie, veuillez vérifier votre email ${formData.email} pour activer votre compte `, { theme: 'colored' });
       })
       .catch((error) => {
-        const message = error.response?.data?.message
+        // Si plusieurs messages sont envoyés, on les affiche tous (notamment pour les schemas de validation,
+        //8char min, une maj, un char special, etc)
+        if (error.response?.data?.messages) {
+          error.response?.data.messages.forEach((message: string) => {
+            toast.error(message, { theme: 'colored' });
+          });
+        }
+        else {
+          const message = error.response?.data?.message
           ? `Inscription échouée : ${error.response.data.message}`
           : error.message
           ? `Inscription échouée : ${error.message}`
           : "Erreur lors de l'inscription, veuillez réessayer.";
 
         toast.error(message, { theme: 'colored' });
+        }
       });
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -137,7 +147,7 @@ export default function Signup() {
         </Button>
       </form>
       <a
-        href="/login"
+        href="/se-connecter"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Déjà inscrit?
