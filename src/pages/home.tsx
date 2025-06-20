@@ -11,7 +11,7 @@ export function Home() {
     error,
   } = useQuery({
     queryKey: ['runs'],
-    queryFn: () => getAllRuns(10, 0, 'created_at', 'desc'),
+    queryFn: () => getAllRuns(5, 0, 'created_at', 'desc'),
   });
 
   if (isLoading || error) {

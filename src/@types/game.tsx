@@ -15,8 +15,8 @@ export interface IGame {
   //leaderboard?: ILeaderboard[];
   game_cover: string;
   Challenges?: IChallenge[];
-  Genres?: { id: number; name: string }[];
-  Platforms?: { id: number; name: string }[];
+  Genres?: Genre[];
+  Platforms?: Platform[];
 }
 
 export interface ILeaderboard {
@@ -24,3 +24,13 @@ export interface ILeaderboard {
   rank: number;
   avatar: string;
 }
+
+export type Genre = {
+  id: number;
+  name: string;
+};
+
+export type Platform = {
+  id: number;
+  name: string;
+};
