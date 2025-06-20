@@ -23,8 +23,8 @@ export interface IPaginatedGames {
   }
   
   export interface GameFiltersProps {
-    genres: IFilterItem[] | undefined;
-    platforms: IFilterItem[] | undefined;
+    genres?: IFilterItem[]
+    platforms?: IFilterItem[]
     selectedGenres: string[];
     selectedPlatforms: string[];
     onToggleGenre: (name: string) => void;
