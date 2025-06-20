@@ -31,7 +31,8 @@ export default function DetailsGame() {
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
           <Button
-            onClick={() => navigate('/creer-un-defi', { state: { gameName: game.name } })}
+            onClick={() => 
+              navigate('/creer-un-defi', { state: { gameName: game.name, game_id : game.id, slugGame:slugGame } })}
             className="self-center w-52 text-lg"
           >
             Proposer un défi
