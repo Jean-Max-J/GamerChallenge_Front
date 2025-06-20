@@ -2,24 +2,19 @@ import { useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { createChallenge } from '../services/challenges.service';
 
-
 export default function ChallengeCreation() {
   const [formData, setFormData] = useState({
     title: '',
     rules: '',
-    description:'',
-    slug: '',
-    
+    description: '',
   });
 
   const location = useLocation();
-  console.log("location", location)
-  const { game_id: gameId, user_id: userId, slugGame: slug} = location.state; // Ajout de GameId
 
-
+  // Ajout de GameId
+  const { game_id: gameId } = location.state;
 
   const [message, setMessage] = useState('');
-  
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -35,7 +30,7 @@ export default function ChallengeCreation() {
       textAreaRef.current.style.height = textAreaRef.current.scrollHeight + 'px';
     }
   };
-  
+
   //**Handle pour créer un new challenge
   async function handleCreate(e: React.FormEvent) {
     // Pas de rechargement de la page lors de la soumission
@@ -44,39 +39,29 @@ export default function ChallengeCreation() {
     setMessage('');
 
     try {
-       // avec cette variable on génére le slug automatiquement
-    const challengeSlug = `${slug}-${formData.title
-      .toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/[^a-z0-9-]/g, '')}`;
-      console.log("userId",userId);
-
       const challengeCreation = await createChallenge({
         title: formData.title,
         rules: formData.rules,
         description: formData.description,
-        slug: challengeSlug,
-        user_id: userId,
-        game_id : gameId,
+        game_id: gameId,
       });
 
       setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
       // On réinitialise le form pour que l'user puisse le remplir de nouveau
-      setFormData({ title: '', rules: '', description: '', slug: ''});
-      
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      const MessageError = err.response?.data?.message || 'Erreur sur la création du challenge 🫢';
-      setMessage(`🫢 ${MessageError}`);
+      setFormData({ title: '', rules: '', description: '' });
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        const MessageError = err.message || 'Erreur sur la création du challenge 🫢';
+        setMessage(`🫢 ${MessageError}`);
+      }
     }
   }
 
-  
   return (
     <div className="font-roboto h-full flex flex-col items-center justify-center bg-none">
       <h1 className="text-4xl font-bold mb-7">Créer un défi</h1>
       <form onSubmit={handleCreate} className="flex flex-col items-center">
-        <label htmlFor="name" className="text-center font-medium">
+        <label htmlFor="title" className="text-center font-medium">
           Nom du défi
         </label>
 
@@ -84,7 +69,7 @@ export default function ChallengeCreation() {
           type="text"
           placeholder="Nom du défi"
           onChange={handleChange}
-          name="name"
+          name="title"
           className="bg-white sm:w-[300px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
         />
 
@@ -98,6 +83,16 @@ export default function ChallengeCreation() {
           className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left overflow-y-auto"
         ></textarea>
 
+        <label htmlFor="rules" className="text-center font-medium">
+          Description du défi
+        </label>
+        <textarea
+          ref={textAreaRef}
+          onChange={handleChange}
+          name="description"
+          className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left overflow-y-auto"
+        ></textarea>
+
         <button
           type="submit"
           className="bg-secondary border-2 border-transparent rounded-md p-2 w-30 self-center mt-7 hover:border-accent hover:border-2 hover:cursor-pointer"
@@ -108,5 +103,4 @@ export default function ChallengeCreation() {
       {message && <p className="text-center text-white mt-7">{message}</p>}
     </div>
   );
-
 }

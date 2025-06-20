@@ -1,4 +1,5 @@
 import type { IChallenge } from '../@types/challenge';
+import getCsrf from '../utils/getCsrf';
 import axiosConfig from './axiosConfig';  // adapte le chemin si besoin
 
 // ** Récupérer la liste des challenges
@@ -17,12 +18,11 @@ export async function getChallengeById(id: string): Promise<IChallenge>{
 export async function  createChallenge (input: {
     title: string;
     description: string;
-    slug:string;
     rules: string;
-    user_id: number,
     game_id: number
 }): Promise<IChallenge> {
-    const response = await axiosConfig.post('/challenges/create', input);
+    const csrfToken = getCsrf('csrfToken');
+    const response = await axiosConfig.post('/challenges/create', input, { headers: { 'x-csrf-token': csrfToken } });
     return response.data;
 }
 

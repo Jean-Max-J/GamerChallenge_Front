@@ -8,7 +8,6 @@ export default function FilterBox({
   onToggleGenre,
   onTogglePlatform,
 }: GameFiltersProps) {
-  console.log(selectedGenres);
   return (
     <div className="flex flew-row flex-nowrap w-full justify-center p-2 gap-10 h-full">
       <div className="flex flex-col overflow-y-scroll px-5">
