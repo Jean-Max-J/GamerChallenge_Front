@@ -31,8 +31,11 @@ export default function DetailsGame() {
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
           <Button
-            onClick={() => 
-              navigate('/creer-un-defi', { state: { gameName: game.name, game_id : game.id, slugGame:slugGame } })}
+            onClick={() =>
+              navigate('/creer-un-defi', {
+                state: { gameName: game.name, game_id: game.id, slugGame: slugGame },
+              })
+            }
             className="self-center w-52 text-lg"
           >
             Proposer un défi
@@ -96,7 +99,7 @@ export default function DetailsGame() {
                     <span>
                       <div className="flex flex-grow">
                         <div className="flex flex-grow flex-col">
-                          <div className="rating">
+                          {/* <div className="rating">
                             {Array.from({ length: 5 }, (_, index) => (
                               <span
                                 className="text-3xl bg-transparent"
@@ -111,12 +114,12 @@ export default function DetailsGame() {
                                 {index < (challenge.VoteChallenges?.length || 0) ? '★' : '☆'}
                               </span>
                             ))}
-                          </div>
+                          </div> */}
                         </div>
                       </div>
                     </span>
                     <NavLink to={`/profile/${challenge.User.username}`}>
-                      🥇 {challenge.User.username}
+                      {challenge.User.username}
                     </NavLink>
                   </div>
                   <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
@@ -130,8 +133,7 @@ export default function DetailsGame() {
                           : '0 Participants'}
                       </span>
                     </div>
-                    <div className="flex flex-col items-center">
-                      👍
+                    <div className="flex flex-col items-center justify-center">
                       <span>
                         {challenge.VoteChallenges
                           ? challenge.VoteChallenges.length > 1
@@ -145,7 +147,9 @@ export default function DetailsGame() {
               </li>
             ))
           ) : (
-            <p className="text-center">Aucun challenge pour le moment...</p>
+            <p key={'no-challenges'} className="text-center">
+              Aucun challenge pour le moment...
+            </p>
           )}
         </ul>
       </div>

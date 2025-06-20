@@ -55,7 +55,13 @@ function App() {
             <Route path="*" element={<NotFound />} />
             <Route path="/jeux" element={<GameList />} />
           </Routes>
-          <ToastContainer draggable position="top-right" autoClose={5000} />
+          <ToastContainer
+            pauseOnFocusLoss={false}
+            draggable
+            closeOnClick
+            position="bottom-right"
+            autoClose={5000}
+          />
         </main>
         <Footer />
       </div>

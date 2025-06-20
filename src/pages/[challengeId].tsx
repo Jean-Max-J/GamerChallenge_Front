@@ -1,4 +1,4 @@
-import { createPath, NavLink, useParams } from 'react-router';
+import { NavLink, useParams } from 'react-router';
 import { getChallengeById } from '../services/challenges.service';
 import { formatDate } from '../utils/formatDate';
 import Button from '../components/button';
@@ -24,7 +24,7 @@ export default function ChallengePage() {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ['challenge'],
+    queryKey: ['challenge', modalOpen],
     queryFn: () => getChallengeById(challengeId!),
     enabled: !!challengeId,
   });
@@ -88,7 +88,31 @@ export default function ChallengePage() {
   async function submitParticipation() {
     // Vérification des champs AVANT l'appel API
     if (!participationDescription.trim() || !participationVideoUrl.trim()) {
-      alert('Veuillez remplir la description et le lien vidéo.');
+      toast.warning('Veuillez remplir la description et le lien vidéo.', { theme: 'colored' });
+      return;
+    }
+
+    // Validation de l'URL
+    const urlPattern = /^https:\/\/.+/;
+    if (!urlPattern.test(participationVideoUrl.trim())) {
+      toast.warning('Le lien vidéo doit commencer par https://', { theme: 'colored' });
+      return;
+    }
+
+    // Validation plus stricte de l'URL
+    try {
+      new URL(participationVideoUrl.trim());
+    } catch {
+      toast.warning("Le lien vidéo n'est pas une URL valide.", { theme: 'colored' });
+      return;
+    }
+
+    // Validation de l'extension de domaine
+    const domainExtensionPattern = /\.(com|fr|net|org|eu|be|uk|ca|de|it|es)($|\/)/i;
+    if (!domainExtensionPattern.test(participationVideoUrl.trim())) {
+      toast.warning('Le lien vidéo doit avoir une extension valide (.com, .fr, .net, .org, etc.)', {
+        theme: 'colored',
+      });
       return;
     }
 
@@ -96,74 +120,27 @@ export default function ChallengePage() {
       // Appel API pour créer la participation
       const response = await CreateParticipation(
         participationVideoUrl,
-        challengeId,
+        challengeId ? challengeId : '',
         participationDescription,
       );
 
       // Vérification de la réponse
-      if (response && response.participationId) {
-        toast.success('Participation envoyée avec succès !');
+      if (response) {
+        setModalOpen(false);
+        setParticipationDescription('');
+        setParticipationVideoUrl('');
+        toast.success('Participation envoyée avec succès !', { theme: 'colored' });
       } else {
-        alert('Erreur lors de la création de la participation.');
+        toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
       }
     } catch (error) {
       console.error('Erreur lors de la soumission de la participation:', error);
-      alert('Une erreur est survenue. Veuillez réessayer plus tard.');
+      toast.warning('Une erreur est survenue. Veuillez réessayer plus tard.', { theme: 'colored' });
     }
   }
 
   return challenge ? (
     <div className="flex justify-center flex-col gap-12">
-      {modalOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
-          onClick={() => setModalOpen(false)}
-        >
-          <div
-            className="bg-white text-black p-6 rounded-lg max-w-md w-full shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h2 className="text-2xl font-semibold mb-4">Participer au challenge</h2>
-
-            <label className="block mb-3">
-              Description :
-              <textarea
-                className="w-full border border-gray-300 rounded p-2 mt-1 text-black"
-                placeholder="Décrivez votre participation ici..."
-                value={participationDescription}
-                onChange={(e) => setParticipationDescription(e.target.value)}
-                rows={3}
-              />
-            </label>
-            <label className="block mb-4">
-              Lien URL de la vidéo :
-              <input
-                type="url"
-                className="w-full border border-gray-300 rounded p-2 mt-1 text-black"
-                placeholder="https://votre-lien-de-video.com"
-                value={participationVideoUrl}
-                onChange={(e) => setParticipationVideoUrl(e.target.value)}
-              />
-            </label>
-
-            <div className="flex justify-end gap-4">
-              <button
-                className="btn bg-gray-400 hover:bg-gray-500 text-white rounded px-4 py-2"
-                onClick={() => setModalOpen(false)}
-              >
-                Annuler
-              </button>
-              <button
-                className="btn bg-primary hover:bg-primary-dark text-white rounded px-4 py-2"
-                onClick={submitParticipation}
-              >
-                Soumettre
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       <div className="mx-20 flex flex-col items-center">
         <section className="flex-4/3">
           <div className="flex flex-col text-center mb-5">
@@ -273,6 +250,56 @@ export default function ChallengePage() {
           </button>
         </form>
       </section>
+      {modalOpen && (
+        <div
+          className="fixed inset-0 bg-[rgba(0,0,0,0.4)] flex justify-center items-center z-50"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="bg-[#e2007a] border-2 border-[#3bf60d] drop-shadow-[1px_1px_20px] drop-shadow-[#3bf60d] p-6 rounded-lg max-w-md w-full shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-2xl font-semibold mb-10">Participer au challenge</h2>
+
+            <label className="block mb-10">
+              Description :
+              <textarea
+                className="w-full border rounded p-2 mt-1 border-accent"
+                placeholder="Décrivez votre participation ici..."
+                value={participationDescription}
+                onChange={(e) => setParticipationDescription(e.target.value)}
+                rows={3}
+              />
+            </label>
+            <label className="block mb-10">
+              Lien URL de la vidéo :
+              <input
+                type="url"
+                pattern="https://.+"
+                className="w-full border rounded p-2 mt-1 border-accent"
+                placeholder="https://votre-lien-de-video.com"
+                value={participationVideoUrl}
+                onChange={(e) => setParticipationVideoUrl(e.target.value)}
+              />
+            </label>
+
+            <div className="flex justify-end gap-4">
+              <Button
+                className="btn !bg-[#1e0947]  transition-all"
+                onClick={() => setModalOpen(false)}
+              >
+                Annuler
+              </Button>
+              <Button
+                className="btn !bg-[#3cf60d]  text-black transition-all"
+                onClick={submitParticipation}
+              >
+                Soumettre
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   ) : (
     <div>Challenge non trouvé</div>
