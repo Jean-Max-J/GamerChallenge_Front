@@ -38,12 +38,18 @@ export default function ChallengeCreation() {
     // On initialise le message de succès ou erreur adapté
     setMessage('');
 
+     if (!formData.title || !formData.rules || !formData.description) {
+    setMessage('Veuilez remplir tous les champs.');
+    return;
+  }
+
     try {
       const challengeCreation = await createChallenge({
         title: formData.title,
         rules: formData.rules,
         description: formData.description,
         game_id: gameId,
+        
       });
 
       setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
