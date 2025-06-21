@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 import type { ICardRun } from '../../@types/cardun';
 import { formatDate } from '../../utils/formatDate';
+import { youtubeLinkToThumbnail } from '../../utils/getThumbnail';
 
 export default function CardRun({
   title,
@@ -17,15 +18,15 @@ export default function CardRun({
 }: ICardRun) {
   return (
     <div className=" card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
-      {/* <NavLink
-        to={`/jeux/${slug}`}
+      <NavLink
+        to={video_url}
         className="h-50 sm:max-h-50 sm:max-w-50 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d91] border"
         style={{
-          backgroundImage: `url(${game_avatar})`,
+          backgroundImage: `url(${youtubeLinkToThumbnail(video_url)})`,
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
         }}
-      ></NavLink> */}
+      ></NavLink>
 
       <div className="card-body">
         <div className="flex flex-grow max-sm:flex-col gap-5">

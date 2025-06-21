@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const user = data?.user ?? null;
   const isAuthenticated = data && data.isAuthenticated ? data?.isAuthenticated : false;
-  console.log(data);
+
   const login = (userData: IUser) => {
     // Met à jour le cache React Query pour ['user']
     queryClient.setQueryData(['user'], {
