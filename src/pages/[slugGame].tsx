@@ -69,7 +69,9 @@ export default function DetailsGame() {
             <p>
               Disponible sur:{' '}
               {game.Platforms?.map((platform) => (
-                <span className="mx-1">{platform.name}</span>
+                <span key={platform.name} className="mx-1">
+                  {platform.name}
+                </span>
               ))}
             </p>
           </div>
