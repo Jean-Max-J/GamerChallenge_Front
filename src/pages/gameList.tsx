@@ -78,7 +78,9 @@ export function GameList() {
         {games.length > 0 ? (
           games.map((game) => <CardGame key={game.id} game={game} />)
         ) : (
-          <p className="self-center m-auto !font-heading text-4xl my-50">Aucun jeu trouvé</p>
+          <h2 className="lg:col-start-2 max-lg:col-span-2 text-center !font-heading text-4xl my-50">
+            Aucun jeu trouvé
+          </h2>
         )}
       </div>
       <div className="m-auto">
