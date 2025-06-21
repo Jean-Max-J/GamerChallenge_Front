@@ -1,12 +1,15 @@
+import { toast } from 'react-toastify';
 import { useAuth } from '../contexts/AuthContext';
 import { addFollow, removeFollow, checkFollow } from '../services/follow.service';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useFollow(following_id: number) {
-  const { user } = useAuth();
+  const { user, isAuthenticated} = useAuth();
   const queryClient = useQueryClient();
 
   const queryKey = ['isFollowing', user?.id, following_id];
+
+
 
   // on c heck si l'utilisateur follow déjà
   const { data: isFollowing } = useQuery({
@@ -37,6 +40,11 @@ export function useFollow(following_id: number) {
 
   // Toggle entre follow / unfollow
   const toggleFollow = () => {
+    if(!isAuthenticated){
+      toast.error('Veuillez vous connecter pour suivre quelqu\'un', {theme:"colored"})
+      return;
+    }
+
     if (isFollowing) {
       unfollowMutation.mutate();
     } else {

@@ -208,7 +208,7 @@ export default function ChallengePage() {
                       <div className="flex flex-col items-center">
                         <button
                           className="active:scale-120 hover:scale-150"
-                          onClick={() => voteRunMutation.mutate(player.id)}
+                          onClick={() => handleVote(player.id)}
                         >
                           👍
                         </button>
@@ -347,5 +347,14 @@ export default function ChallengePage() {
       return;
     }
     submitCommentMutation({ challengeId: Number(challengeId), content: comment });
+  }
+
+  function handleVote(player_id: number) {
+    if (!isAuthenticated) {
+      toast.error('Veuillez vous connecter pour voter.', { theme: 'colored' });
+      return;
+    }
+
+    voteRunMutation.mutate(player_id);
   }
 }
