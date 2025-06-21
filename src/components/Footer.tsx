@@ -21,8 +21,11 @@ export default function Footer() {
         >
           Jeux
         </NavLink>
-        <NavLink to="/" className={`max-sm:col-span-2  lg:col-start-3 row-start-2 ${style.hover}`}>
-          Jeux populaires
+        <NavLink
+          to="/classement"
+          className={`max-sm:col-span-2  lg:col-start-3 row-start-2 ${style.hover}`}
+        >
+          Classement
         </NavLink>
         <NavLink
           to="/challenges"

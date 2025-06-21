@@ -115,3 +115,24 @@ div{
               animation: glow 0.5s infinite alternate;
             }
   }
+  @layer utilities{
+  @keyframes pulse-scale {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(2);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .animate-pulse-scale {
+    animation: pulse-scale 0.3s ease-in-out;
+  }
+}
+

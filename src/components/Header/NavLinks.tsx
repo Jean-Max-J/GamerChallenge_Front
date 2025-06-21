@@ -63,6 +63,16 @@ export default function NavLinks() {
               Défis
             </NavLink>
           </li>
+          <li className={style.inlineSpace}>
+            <NavLink
+              className={`w-full ${
+                location.pathname === '/classement' ? 'border-b border-[#3bf60d]' : ''
+              }`}
+              to="/classement"
+            >
+              Classement
+            </NavLink>
+          </li>
         </ul>
       </header>
 

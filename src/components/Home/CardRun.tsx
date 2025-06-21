@@ -87,9 +87,9 @@ export default function CardRun({
                 <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>
               </div>
               <div className="flex items-center gap-2">
-                <a href="#" className="hover:underline hover:text-accent hover:cursor-pointer">
+                <NavLink to="#" className="hover:underline hover:text-accent hover:cursor-pointer">
                   Abandonner
-                </a>
+                </NavLink>
               </div>
             </div>
           )}
