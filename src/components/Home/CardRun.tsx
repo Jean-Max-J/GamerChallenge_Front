@@ -19,6 +19,7 @@ export default function CardRun({
   return (
     <div className=" card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
       <NavLink
+        target="_blank"
         to={video_url}
         className="h-50 sm:max-h-50 sm:max-w-50 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d91] border"
         style={{
