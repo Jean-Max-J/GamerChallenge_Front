@@ -8,6 +8,7 @@ import RunList from '../components/Home/RunList';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateUser } from '../services/user.service';
 import { toast } from 'react-toastify';
+import { avatarList } from '../data/avatars';
 
 export default function Profile() {
   const queryClient = useQueryClient();
@@ -18,6 +19,7 @@ export default function Profile() {
   const [firstname, setFirstname] = useState(profile?.firstname);
   const [username, setUsername] = useState(profile?.username);
   const [email, setEmail] = useState(profile?.email);
+  const [showAvatarSelector, setShowAvatarSelector] = useState(false);
 
   useEffect(() => {
     if (isLoading) return;
@@ -50,17 +52,50 @@ export default function Profile() {
     },
   });
 
+  const handleAvatarChange = (avatar: string) => {
+    newProfile.mutate({
+      ...user,
+      avatar,
+    });
+    setShowAvatarSelector(false);
+  };
+
   return profile ? (
     <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
       <div className="flex w-full sm:flex flex-col gap-5 sm:flex-row justify-center items-center">
         <div className="flex justify-center flex-col">
           {/* <label htmlFor="profile-avatar"> */}
-          <img
-            id="profile-avatar"
-            src="https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp"
-            alt="photo de profile"
-            className="w-52 h-52 rounded-full border-2 border-transparent cursor-pointer hover:scale-110 hover:border-accent hover:border-2"
-          />
+          <div className="flex-row-reverse flex max-md:flex-col-reverse max-md:items-center">
+            <img
+              id="profile-avatar"
+              src={profile?.avatar}
+              alt="photo de profil"
+              className="w-52 h-52 rounded-full border-2 border-transparent cursor-pointer hover:scale-110 hover:border-accent hover:border-2"
+              onClick={() => setShowAvatarSelector((prev) => !prev)}
+            />
+
+            <div
+              className={`grid grid-cols-5 max-md:grid-cols-3 gap-4 mt-4 transition-all duration-300 ease-in-out ${
+                showAvatarSelector ? 'opacity-100 w-auto' : 'absolute opacity-0 w-0 overflow-hidden'
+              }`}
+            >
+              {avatarList.map((avatar, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleAvatarChange(avatar)}
+                  className={`rounded-full border-2 ${
+                    profile?.avatar === avatar ? 'border-accent' : 'border-transparent'
+                  } hover:border-green-500 transition`}
+                >
+                  <img
+                    src={avatar}
+                    alt={`Avatar ${index + 1}`}
+                    className="w-20 h-20 object-cover rounded-full"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
           {/* </label> */}
           {/* <input
             id="profile-avatar"
