@@ -21,7 +21,8 @@ export default function Leadersboard() {
     error: errorChallenges,
   } = useQuery<IPaginatedChallenges>({
     queryKey: ['challenges'],
-    queryFn: () => getAllChallenges({ limit: 10 }),
+    //Le 999 est un fix temporaire pour avoir tout les challenges
+    queryFn: () => getAllChallenges({ limit: 999 }),
   });
 
   if (isLoading || error || isLoadingChallenges || errorChallenges) {
@@ -46,9 +47,7 @@ export default function Leadersboard() {
     challengesList && challengesList.challenges
       ? challengesList.challenges
           .map((challenge) => {
-            const totalVotes = challenge.Participations.reduce((sum, participation) => {
-              return sum + (participation.VoteParticipations?.length || 0);
-            }, 0);
+            const totalVotes = challenge.VoteChallenges.length;
 
             return {
               id: challenge.id,
