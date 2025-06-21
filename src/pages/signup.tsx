@@ -36,7 +36,9 @@ export default function Signup() {
 
     authSignUp(formData)
       .then(() => {
-        toast.success(`Inscription réussie, veuillez vérifier votre email ${formData.email} pour activer votre compte `, { theme: 'colored' });
+        toast.success(
+          `Inscription réussie, veuillez vérifier votre email ${formData.email} pour activer votre compte `,
+        );
       })
       .catch((error) => {
         // Si plusieurs messages sont envoyés, on les affiche tous (notamment pour les schemas de validation,
@@ -45,15 +47,14 @@ export default function Signup() {
           error.response?.data.messages.forEach((message: string) => {
             toast.error(message, { theme: 'colored' });
           });
-        }
-        else {
+        } else {
           const message = error.response?.data?.message
-          ? `Inscription échouée : ${error.response.data.message}`
-          : error.message
-          ? `Inscription échouée : ${error.message}`
-          : "Erreur lors de l'inscription, veuillez réessayer.";
+            ? `Inscription échouée : ${error.response.data.message}`
+            : error.message
+            ? `Inscription échouée : ${error.message}`
+            : "Erreur lors de l'inscription, veuillez réessayer.";
 
-        toast.error(message, { theme: 'colored' });
+          toast.error(message, { theme: 'colored' });
         }
       });
   };
@@ -147,12 +148,12 @@ export default function Signup() {
           S'inscrire
         </Button>
       </form>
-      <NavLink 
+      <NavLink
         to="/se-connecter"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Déjà inscrit?
-     </NavLink>
+      </NavLink>
     </div>
   );
 }

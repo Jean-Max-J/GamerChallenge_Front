@@ -27,7 +27,6 @@ export default function DetailsGame() {
   if (isLoading || error) {
     return <QueryStatusDisplay isLoading={isLoading} error={error} />;
   }
-
   return game ? (
     <div className="flex justify-center flex-col max-sm:items-center">
       <div className="mx-20 md:flex md:flex-row">
@@ -122,9 +121,13 @@ export default function DetailsGame() {
                         </div>
                       </div>
                     </span>
-                    <NavLink to={`/profile/${challenge.User.username}`}>
-                      {challenge.User.username}
-                    </NavLink>
+                    {challenge.Participations?.[0]?.User?.username ? (
+                      <NavLink to={`/profile/${challenge.Participations[0].User.username}`}>
+                        &#x1F947; {challenge.Participations[0].User.username}
+                      </NavLink>
+                    ) : (
+                      <span>Aucun participant</span>
+                    )}
                   </div>
                   <div className="flex flex-row max-md:flex-col justify-around sm:w-1/3 max-md:my-2">
                     <div className="flex flex-col items-center">

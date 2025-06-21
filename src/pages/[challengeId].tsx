@@ -124,7 +124,7 @@ export default function ChallengePage() {
         setModalOpen(false);
         setParticipationDescription('');
         setParticipationVideoUrl('');
-        toast.success('Participation envoyée avec succès !', { theme: 'colored' });
+        toast.success('Participation envoyée avec succès !');
       } else {
         toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
       }
@@ -191,33 +191,37 @@ export default function ChallengePage() {
       </div>
       <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)] overflow-y-auto max-md:text-center">
         <ul className="w-full lg:px-30 py-2 px-4 ">
-          {challenge.Participations.map((player) => {
-            return (
-              <li key={player.id} className="border-b border-white py-2">
-                <article className="flex max-md:flex-col flex-row justify-between items-center">
-                  <div className="sm:w-1/3 max-md:my-2 text-center">
-                    <NavLink to={`/profile/${player.User.username}`}>
-                      {player.User.username}
-                    </NavLink>
-                  </div>
-                  <div className="flex flex-row max-md:flex-col justify-around sm:flex-1 text-center max-md:my-2 items-center">
-                    <NavLink to={player.video_url}>
-                      <span>▶ Replay</span>
-                    </NavLink>
-                    <div className="flex flex-col items-center">
-                      <button
-                        className="active:scale-120 hover:scale-150"
-                        onClick={() => voteRunMutation.mutate(player.id)}
-                      >
-                        👍
-                      </button>
-                      <span>{player.VoteParticipations.length} Votes</span>
+          {challenge.Participations.length > 0 ? (
+            challenge.Participations.map((player) => {
+              return (
+                <li key={player.id} className="border-b border-white py-2">
+                  <article className="flex max-md:flex-col flex-row justify-between items-center">
+                    <div className="sm:w-1/3 max-md:my-2 text-center">
+                      <NavLink to={`/profile/${player.User.username}`}>
+                        {player.User.username}
+                      </NavLink>
                     </div>
-                  </div>
-                </article>
-              </li>
-            );
-          })}
+                    <div className="flex flex-row max-md:flex-col justify-around sm:flex-1 text-center max-md:my-2 items-center">
+                      <NavLink to={player.video_url}>
+                        <span>▶ Replay</span>
+                      </NavLink>
+                      <div className="flex flex-col items-center">
+                        <button
+                          className="active:scale-120 hover:scale-150"
+                          onClick={() => voteRunMutation.mutate(player.id)}
+                        >
+                          👍
+                        </button>
+                        <span>{player.VoteParticipations.length} Votes</span>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              );
+            })
+          ) : (
+            <span className="block text-center my-20">Aucun participant</span>
+          )}
         </ul>
       </div>
       <section className="flex flex-col items-center px-20">
@@ -226,7 +230,7 @@ export default function ChallengePage() {
         </h2>
         <div className="border-1 border-[#3bf60d] bg-[image:var(--bt-gradient)] mx-20 my-5 w-full h-70 overflow-auto">
           <ul>
-            {challenge.Comments &&
+            {challenge.Comments && challenge.Comments.length > 0 ? (
               challenge.Comments.map((comment: ICommentary, index) => {
                 return (
                   <li
@@ -240,7 +244,13 @@ export default function ChallengePage() {
                     <p>{comment.content}</p>
                   </li>
                 );
-              })}
+              })
+            ) : (
+              <span className="block  my-20 text-center">
+                {' '}
+                Aucun commentaire pour le moment...{' '}
+              </span>
+            )}
           </ul>
         </div>
         {isAuthenticated ? (

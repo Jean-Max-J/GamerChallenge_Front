@@ -39,4 +39,5 @@ export interface IParticipation {
   created_at?: Date;
   game: IGame;
   Games?: IGame[];
+  Users: IUser[];
 }

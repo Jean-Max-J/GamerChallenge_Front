@@ -43,8 +43,8 @@
 h1{font-family: var(--font-heading)}
 
 div{
-        scrollbar-color: #3bf60d transparent;
-    scrollbar-width: thin;
+  scrollbar-color: #3bf60d transparent;
+  scrollbar-width: thin;
 }
 ::-webkit-scrollbar {
     width: 8px;

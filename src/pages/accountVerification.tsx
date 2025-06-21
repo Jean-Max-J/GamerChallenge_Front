@@ -13,11 +13,12 @@ export default function VerifyAccount() {
     const verifyAccount = async () => {
       try {
         const response = await authVerifyAccount(token);
+        console.log(response);
         if (response.status === 200) {
-          toast.success(response.message, { theme: 'colored' });
+          toast.success(response.message);
           navigate('/se-connecter');
-        }
-        else {
+          return;
+        } else {
           toast.error(response.message, { theme: 'colored' });
         }
       } catch (error) {

@@ -81,8 +81,6 @@ axiosConfig.interceptors.request.use(
             toast.error("Session expirée. Rechargez la page.", {theme:"colored"});}
             else if (originalRequest.url.includes('/login')) {
               toast.error("Erreurs dans les informations. Verifier votre email et votre mot de passe", {theme:"colored"});
-          } else {
-            toast.error("Session expirée. Veuillez vous reconnecter.", {theme:"colored"});
           }
         }
       }

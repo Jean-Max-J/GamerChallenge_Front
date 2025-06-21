@@ -55,9 +55,7 @@ export default function ChallengeCreation() {
         game_id: gameId,
       });
 
-      toast.success(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`, {
-        theme: 'colored',
-      });
+      toast.success(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
       // On réinitialise le form pour que l'user puisse le remplir de nouveau
       setFormData({ title: '', rules: '', description: '' });
     } catch (err: unknown) {
