@@ -9,6 +9,7 @@ export function useSearchByUsername(value: string) {
     queryKey: ['search', 'username', value],
     queryFn: () => getSearchByUsername(value),
     enabled: value.trim().length >= 2,
+    // staleTime : permet de garder les données dans le cache pendant 60 secondes
     staleTime: 60_000,
   });
 }
