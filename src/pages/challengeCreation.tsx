@@ -16,7 +16,8 @@ export default function ChallengeCreation() {
 
   const [message, setMessage] = useState('');
 
-  const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
+  const descriptionRef = useRef<HTMLTextAreaElement | null>(null);
+  const rulesRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -25,9 +26,13 @@ export default function ChallengeCreation() {
       [e.target.name]: e.target.value,
     });
 
-    if (e.target.name === 'rules' && textAreaRef.current) {
-      textAreaRef.current.style.height = 'auto';
-      textAreaRef.current.style.height = textAreaRef.current.scrollHeight + 'px';
+    if (e.target.name === 'description' && descriptionRef.current) {
+      descriptionRef.current.style.height = 'auto';
+      descriptionRef.current.style.height = descriptionRef.current.scrollHeight + 'px';
+    }
+    if (e.target.name === 'rules' && rulesRef.current) {
+      rulesRef.current.style.height = 'auto';
+      rulesRef.current.style.height = rulesRef.current.scrollHeight + 'px';
     }
   };
 
@@ -38,10 +43,10 @@ export default function ChallengeCreation() {
     // On initialise le message de succès ou erreur adapté
     setMessage('');
 
-     if (!formData.title || !formData.rules || !formData.description) {
-    setMessage('Veuilez remplir tous les champs.');
-    return;
-  }
+    if (!formData.title || !formData.rules || !formData.description) {
+      setMessage('Veuilez remplir tous les champs.');
+      return;
+    }
 
     try {
       const challengeCreation = await createChallenge({
@@ -49,7 +54,6 @@ export default function ChallengeCreation() {
         rules: formData.rules,
         description: formData.description,
         game_id: gameId,
-        
       });
 
       setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
@@ -64,9 +68,9 @@ export default function ChallengeCreation() {
   }
 
   return (
-    <div className="font-roboto h-full flex flex-col items-center justify-center bg-none">
+    <div className="font-roboto h-full flex flex-col items-center justify-center bg-none w-full">
       <h1 className="text-4xl font-bold mb-7">Créer un défi</h1>
-      <form onSubmit={handleCreate} className="flex flex-col items-center">
+      <form onSubmit={handleCreate} className="flex flex-col items-center w-full">
         <label htmlFor="title" className="text-center font-medium">
           Nom du défi
         </label>
@@ -75,28 +79,31 @@ export default function ChallengeCreation() {
           type="text"
           placeholder="Nom du défi"
           onChange={handleChange}
+          id="title"
           name="title"
           className="bg-white sm:w-[300px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
         />
+
+        <label htmlFor="description" className="text-center font-medium">
+          Description du défi
+        </label>
+        <textarea
+          ref={descriptionRef}
+          onChange={handleChange}
+          name="description"
+          id="description"
+          className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent overflow-hidden hover:border-2 min-h-30 resize-none max-md:w-[90%]"
+        ></textarea>
 
         <label htmlFor="rules" className="text-center font-medium">
           Règles du défi
         </label>
         <textarea
-          ref={textAreaRef}
+          ref={rulesRef}
+          id="rules"
           onChange={handleChange}
           name="rules"
-          className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left overflow-y-auto"
-        ></textarea>
-
-        <label htmlFor="rules" className="text-center font-medium">
-          Description du défi
-        </label>
-        <textarea
-          ref={textAreaRef}
-          onChange={handleChange}
-          name="description"
-          className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left overflow-y-auto"
+          className="bg-white sm:w-[800px] placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent overflow-hidden hover:border-2  min-h-30 resize-none  max-md:w-[90%]"
         ></textarea>
 
         <button

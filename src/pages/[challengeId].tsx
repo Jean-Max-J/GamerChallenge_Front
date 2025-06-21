@@ -10,6 +10,7 @@ import { postComment } from '../services/comments.service';
 import { toast } from 'react-toastify';
 import type ICommentary from '../@types/commentary';
 import { CreateParticipation } from '../services/participation.service';
+import VoteDisplay from '../ui/VotesDisplay';
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [vote, setVote] = useState<number>(0);
@@ -107,15 +108,6 @@ export default function ChallengePage() {
       return;
     }
 
-    // Validation de l'extension de domaine
-    const domainExtensionPattern = /\.(com|fr|net|org|eu|be|uk|ca|de|it|es)($|\/)/i;
-    if (!domainExtensionPattern.test(participationVideoUrl.trim())) {
-      toast.warning('Le lien vidéo doit avoir une extension valide (.com, .fr, .net, .org, etc.)', {
-        theme: 'colored',
-      });
-      return;
-    }
-
     try {
       // Appel API pour créer la participation
       const response = await CreateParticipation(
@@ -161,21 +153,25 @@ export default function ChallengePage() {
           </div>
           <p className="mb-5 text-center">{challenge.description}</p>
         </section>
-        <div className="flex flex-row gap-5 mb-6">
-          <Button className="self-center w-52 text-lg mt-5" onClick={() => setModalOpen(true)}>
+        <div className="grid grid-rows-3 grid-cols-3 gap-5 mb-6">
+          <Button
+            className="max-md:col-end-3 place-self-center w-52 text-lg mt-5"
+            onClick={() => setModalOpen(true)}
+          >
             Je participe
           </Button>
+
           <Button
-            className="self-center w-52 text-lg mt-5"
+            className="max-md:row-start-2 max-md:col-end-3 md:col-start-3 place-self-center w-52 text-lg mt-5"
             onClick={() => {
               voteMutation.mutate();
             }}
           >
             Voter
           </Button>
-        </div>
-        <div className="flex flex-row">
-          <span>{`🔥 ${vote}`}</span>
+          <div className="max-md:row-start-3 md:col-start-3 max-md:col-end-3 place-self-center ">
+            <VoteDisplay vote={vote} />
+          </div>
         </div>
       </div>
       <div className="mx-20 md:flex md:flex-row h-90 bg-[image:var(--tb-gradient)] overflow-y-auto max-md:text-center">
@@ -195,7 +191,7 @@ export default function ChallengePage() {
                     </NavLink>
                     <div className="flex flex-col items-center">
                       <button
-                        className="active:scale-120"
+                        className="active:scale-120 hover:scale-150"
                         onClick={() => voteRunMutation.mutate(player.id)}
                       >
                         👍
@@ -261,9 +257,11 @@ export default function ChallengePage() {
           >
             <h2 className="text-2xl font-semibold mb-10">Participer au challenge</h2>
 
-            <label className="block mb-10">
+            <label htmlFor="participation-description" className="block mb-10">
               Description :
               <textarea
+                id="participation-description"
+                name="participation-description"
                 className="w-full border rounded p-2 mt-1 border-accent"
                 placeholder="Décrivez votre participation ici..."
                 value={participationDescription}
@@ -271,9 +269,11 @@ export default function ChallengePage() {
                 rows={3}
               />
             </label>
-            <label className="block mb-10">
+            <label htmlFor="participation-url" className="block mb-10">
               Lien URL de la vidéo :
               <input
+                id="participation-url"
+                name="participation-url"
                 type="url"
                 pattern="https://.+"
                 className="w-full border rounded p-2 mt-1 border-accent"

@@ -13,9 +13,11 @@ export default function FilterBox({
       <div className="flex flex-col overflow-y-scroll md:px-5">
         <h2 className="mb-2 font-semibold text-lg">Genres</h2>
         {genres?.map((genre) => (
-          <label key={genre.id} className="mr-4 cursor-pointer select-none">
+          <label htmlFor={genre.name} key={genre.id} className="mr-4 cursor-pointer select-none">
             <input
               type="checkbox"
+              id={genre.name}
+              name={genre.name}
               checked={selectedGenres.includes(genre.name)}
               onChange={() => onToggleGenre(genre.name)}
               className="mr-1"
@@ -28,9 +30,15 @@ export default function FilterBox({
       <div className="flex flex-col overflow-y-scroll md:px-5">
         <h2 className="mb-2 font-semibold text-lg">Platforms</h2>
         {platforms?.map((platform) => (
-          <label key={platform.id} className="mr-4 cursor-pointer select-none">
+          <label
+            htmlFor={platform.name}
+            key={platform.id}
+            className="mr-4 cursor-pointer select-none"
+          >
             <input
               type="checkbox"
+              id={platform.name}
+              name={platform.name}
               checked={selectedPlatforms.includes(platform.name)}
               onChange={() => onTogglePlatform(platform.name)}
               className="mr-1"

@@ -32,7 +32,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     queryClient.setQueryData(['user'], null);
     authLogout();
     navigate('/');
-    // Eventuellement appeler backend logout ici
   };
 
   return (

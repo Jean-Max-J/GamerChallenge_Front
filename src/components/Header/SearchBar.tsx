@@ -29,18 +29,19 @@ export default function SearchBar() {
   const { data: suggestions } = useSearchByQuery(debouncedQuery);
 
   return (
-    <div className="relative md:w-1/3 mx-auto">
-      <input
-        onChange={(e) => setQuery(e.target.value)}
-        className="bg-white text-black border border-gray-300 rounded-md p-2 w-full"
-        type="search"
-        name="search"
-        id="search"
-        placeholder="Nom de jeux, de joueurs ou de challenges"
-        value={query}
-        autoComplete="off"
-      />
-
+    <div className="relative lg:w-1/3 max-md:mx-auto max-xl:mr-5">
+      <label htmlFor="search">
+        <input
+          onChange={(e) => setQuery(e.target.value)}
+          className="bg-white text-black border border-gray-300 rounded-md p-2 w-full"
+          type="search"
+          name="search"
+          id="search"
+          placeholder="Nom de jeux, de joueurs ou de challenges"
+          value={query}
+          autoComplete="off"
+        />
+      </label>
       {suggestions && (
         <div className="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-md mt-1 shadow-lg max-h-60 overflow-auto z-50 text-black">
           {Array.isArray(suggestions.games) && suggestions.games.length > 0 && (

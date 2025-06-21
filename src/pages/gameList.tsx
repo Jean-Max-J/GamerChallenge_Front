@@ -62,7 +62,7 @@ export function GameList() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center mx-8 h-screen">
+    <div className="flex flex-col items-center justify-center mx-8">
       <h1 className="title text-center w-full mt-8 text-4xl">Liste des jeux</h1>
       <div className=" bg-[#e2007a] p-3 mt-8 place-self-start h-90 md:h-50 max-md:w-full">
         <FilterBox
@@ -74,7 +74,7 @@ export function GameList() {
           onTogglePlatform={togglePlatform}
         />
       </div>
-      <div className="flex max-sm:flex-col justify-start flex-row flex-wrap py-5 px-8 gap-8 bg-[image:var(--tb-gradient)] mb-8 mx-8 w-full">
+      <div className="grid grid-cols-3 md:grid-rows-3 max-sm:grid-cols-1 max-xl:grid-cols-2 justify-start py-5 px-8 gap-8 bg-[image:var(--tb-gradient)] mb-8 mx-8 w-full min-h-screen">
         {games.length > 0 ? (
           games.map((game) => <CardGame key={game.id} game={game} />)
         ) : (

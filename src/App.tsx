@@ -24,6 +24,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import VerifyAccount from './pages/accountVerification';
 import ResetPassword from './pages/resetPassword';
 import ForgotPassword from './pages/forgotPassword';
+import Leadersboard from './pages/leadersboard';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -54,6 +55,7 @@ function App() {
             <Route path="/challenges" element={<ChallengesList />} />
             <Route path="*" element={<NotFound />} />
             <Route path="/jeux" element={<GameList />} />
+            <Route path="/classement" element={<Leadersboard />} />
           </Routes>
           <ToastContainer
             pauseOnFocusLoss={false}

@@ -30,24 +30,26 @@ export default function Login() {
       <h1 className="mb-7 font-heading text-4xl font-bold">Se connecter</h1>
 
       <form className="flex flex-col mb-7" onSubmit={handleAction}>
-        <label htmlFor="email" className="text-white text-center font-medium">
+        <label htmlFor="login-email" className="text-white text-center font-medium">
           Votre email
         </label>
         <input
           type="text"
-          name="email"
+          id="login-email"
+          name="login-email"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="input input-border bg-white placeholder:text-white text-black border-2 border-transparent rounded-md p-2 mb-7 hover:border-accent hover:border-2 text-left"
         />
 
-        <label htmlFor="password" className="text-white text-center font-medium">
+        <label htmlFor="login-password" className="text-white text-center font-medium">
           Mot de passe
         </label>
         <input
+          id="login-password"
           type="password"
-          name="password"
+          name="login-password"
           placeholder="Mot de passe"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

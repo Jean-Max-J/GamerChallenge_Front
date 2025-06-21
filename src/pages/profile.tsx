@@ -5,38 +5,68 @@ import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 import FollowList from '../components/FollowList/FollowList';
 import RunList from '../components/Home/RunList';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { updateUser } from '../services/user.service';
+import { toast } from 'react-toastify';
 
 export default function Profile() {
-  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const { user, isLoading } = useAuth();
   const navigate = useNavigate();
-  const [profile, setProfile] = useState<IUser | null>(user);
-  console.log(profile);
+  const [profile, setProfile] = useState<IUser | null>(null);
+  const [lastname, setLastname] = useState(profile?.lastname);
+  const [firstname, setFirstname] = useState(profile?.firstname);
+  const [username, setUsername] = useState(profile?.username);
+  const [email, setEmail] = useState(profile?.email);
+
   useEffect(() => {
+    if (isLoading) return;
+
     // Si pas d'user connecté, on redirige vers login
-    if (!profile || profile === null) {
+    if (!user || user === null) {
       navigate('/se-connecter');
       return;
     }
 
     // Sinon on met à jour le profil
     setProfile(user);
-  }, [user, navigate, profile]);
+    setLastname(user.lastname);
+    setFirstname(user.firstname);
+    setUsername(user.username);
+    setEmail(user.email);
+  }, [user, navigate, isLoading]);
+
+  const newProfile = useMutation({
+    mutationFn: updateUser,
+    onSuccess: () => {
+      toast.success('Profil mis à jour !');
+      //On invalide la clé de profile pour qu'il refetch
+      //Histoire de recuperer le user a jour dans le context
+      queryClient.invalidateQueries({ queryKey: ['user'] });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error('Erreur lors de la mise à jour du profil');
+    },
+  });
 
   return profile ? (
     <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">
       <div className="flex w-full sm:flex flex-col gap-5 sm:flex-row justify-center items-center">
         <div className="flex justify-center flex-col">
-          <label htmlFor="avatar">
-            <img
-              src="https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp"
-              alt="photo de profile"
-              className="w-52 h-52 rounded-full border-2 border-transparent cursor-pointer hover:scale-110 hover:border-accent hover:border-2"
-            />
-          </label>
+          {/* <label htmlFor="profile-avatar"> */}
+          <img
+            id="profile-avatar"
+            src="https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp"
+            alt="photo de profile"
+            className="w-52 h-52 rounded-full border-2 border-transparent cursor-pointer hover:scale-110 hover:border-accent hover:border-2"
+          />
+          {/* </label> */}
           {/* <input
+            id="profile-avatar"
             type="file"
             id="avatar"
-            name="avatar"
+            name="profile-avatar"
             className="hidden"
             onChange={(e) => {
               const file = e.target.files?.[0];
@@ -50,39 +80,56 @@ export default function Profile() {
             type="submit"
             id="profileFormSubmit"
             className="hidden sm:block p-2 w-30 self-center mt-7 mb-7"
+            //on attache le bouton au formulaire plus bas
+            form="profileForm"
           >
             Enregistrer
           </Button>
         </div>
-        <form id="profileForm" action="" className="flex flex-col gap-2">
-          <label htmlFor="name" className="hidden sm:block text-center">
+        <form
+          id="profileForm"
+          onSubmit={(e) => {
+            e.preventDefault();
+            newProfile.mutate({
+              firstname: firstname,
+              lastname: lastname,
+              username: username,
+              email: email,
+            });
+          }}
+          className="flex flex-col gap-2"
+        >
+          <label htmlFor="profile-lastname" className="hidden sm:block text-center">
             Nom
           </label>
           <input
             type="text"
-            value={profile.lastname}
-            onChange={(e) => setProfile({ ...profile, lastname: e.target.value })}
-            name="name"
+            value={lastname}
+            onChange={(e) => setLastname(e.target.value)}
+            name="profile-lastname"
+            id="profile-lastname"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           />
-          <label htmlFor="firstname" className="hidden sm:block text-center">
+          <label htmlFor="profile-firstname" className="hidden sm:block text-center">
             Prenom
           </label>
           <input
+            id="profile-firstname"
             type="text"
-            value={profile.firstname}
-            onChange={(e) => setProfile({ ...profile, firstname: e.target.value })}
-            name="firstname"
+            value={firstname}
+            onChange={(e) => setFirstname(e.target.value)}
+            name="profile-firstname"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           />
-          <label htmlFor="username" className="hidden sm:block text-center">
+          <label htmlFor="profile-username" className="hidden sm:block text-center">
             Username
           </label>
           <input
+            id="profile-username"
             type="text"
-            value={profile.username}
-            onChange={(e) => setProfile({ ...profile, username: e.target.value })}
-            name="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            name="profile-username"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           />
           {/* <label htmlFor="age" className="hidden sm:block text-center">
@@ -90,19 +137,20 @@ export default function Profile() {
           </label>
           <input
             type="number"
-            value={profile.age}
+            value={age}
             onChange={(e) => setProfile({ ...profile, age: parseInt(e.target.value) })}
             name="age"
             className="input input-border no-spinner bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           /> */}
-          <label htmlFor="email" className="hidden sm:block text-center">
+          <label htmlFor="profile-email" className="hidden sm:block text-center">
             Email
           </label>
           <input
+            id="profile-email"
             type="email"
-            value={profile.email}
-            onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-            name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            name="profile-email"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           />
           <Button type="submit" className="sm:hidden p-2 w-30 self-center mt-7 mb-7">
