@@ -6,4 +6,5 @@ export type AuthContextType = {
   logout: () => void;
   isLoading: boolean;
   refetch: () => void;
+  isAuthenticated: boolean;
   };

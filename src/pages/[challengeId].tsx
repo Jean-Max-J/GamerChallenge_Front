@@ -11,6 +11,8 @@ import { toast } from 'react-toastify';
 import type ICommentary from '../@types/commentary';
 import { CreateParticipation } from '../services/participation.service';
 import VoteDisplay from '../ui/VotesDisplay';
+import { useAuth } from '../contexts/AuthContext';
+
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [vote, setVote] = useState<number>(0);
@@ -19,6 +21,7 @@ export default function ChallengePage() {
   const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
+  const { isAuthenticated } = useAuth();
 
   const {
     data: challenge,
@@ -156,7 +159,13 @@ export default function ChallengePage() {
         <div className="grid grid-rows-3 grid-cols-3 gap-5 mb-6">
           <Button
             className="max-md:col-end-3 place-self-center w-52 text-lg mt-5"
-            onClick={() => setModalOpen(true)}
+            onClick={() => {
+              if (!isAuthenticated) {
+                toast.error('Veuillez vous connecter', { theme: 'colored' });
+                return;
+              }
+              setModalOpen(true);
+            }}
           >
             Je participe
           </Button>
@@ -164,7 +173,13 @@ export default function ChallengePage() {
           <Button
             className="max-md:row-start-2 max-md:col-end-3 md:col-start-3 place-self-center w-52 text-lg mt-5"
             onClick={() => {
-              voteMutation.mutate();
+              {
+                if (!isAuthenticated) {
+                  toast.error('Veuillez vous connecter', { theme: 'colored' });
+                  return;
+                }
+                voteMutation.mutate();
+              }
             }}
           >
             Voter
@@ -209,7 +224,7 @@ export default function ChallengePage() {
         <h2 className="place-self-center text-4xl !font-(family-name:--font-heading)">
           Commentaires
         </h2>
-        <div className="border-1 border-[#3bf60d] bg-[image:var(--bt-gradient)] mx-20 my-5 w-full">
+        <div className="border-1 border-[#3bf60d] bg-[image:var(--bt-gradient)] mx-20 my-5 w-full h-70 overflow-auto">
           <ul>
             {challenge.Comments &&
               challenge.Comments.map((comment: ICommentary, index) => {
@@ -228,23 +243,25 @@ export default function ChallengePage() {
               })}
           </ul>
         </div>
-        <form
-          action=""
-          className="flex flex-row w-full px-20 justify-center items-end max-md:flex-col"
-          onSubmit={(e) => submitComment(e)}
-        >
-          <input
-            type="text"
-            placeholder="Votre commentaire..."
-            className="max-sm:w-52 max-sm:place-self-center w-full bg-[image:var(--lr-gradient)] border-2 border-transparent rounded-l-2xl h-10 px-4 max-md:rounded-r-2xl hover:border-accent hover:border-2"
-            name="content"
-            onChange={(e) => setComment(e.target.value)}
-            value={comment}
-          ></input>
-          <button className="btn bg-secondary border-2 border-transparent rounded-r-2xl hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg mt-5 place-self-center -mx-1">
-            Commenter
-          </button>
-        </form>
+        {isAuthenticated ? (
+          <form
+            action=""
+            className="flex flex-row w-full px-20 justify-center items-end max-md:flex-col"
+            onSubmit={(e) => submitComment(e)}
+          >
+            <input
+              type="text"
+              placeholder="Votre commentaire..."
+              className="max-sm:w-52 max-sm:place-self-center w-full bg-[image:var(--lr-gradient)] border-2 border-transparent rounded-l-2xl h-10 px-4 max-md:rounded-r-2xl hover:border-accent hover:border-2"
+              name="content"
+              onChange={(e) => setComment(e.target.value)}
+              value={comment}
+            ></input>
+            <button className="btn bg-secondary border-2 border-transparent rounded-r-2xl hover:scale-110 self-center hover:border-accent hover:border-2 hover:cursor-pointer w-52 text-lg mt-5 place-self-center -mx-1">
+              Commenter
+            </button>
+          </form>
+        ) : null}
       </section>
       {modalOpen && (
         <div
@@ -309,12 +326,14 @@ export default function ChallengePage() {
     e.preventDefault();
 
     if (!comment?.trim()) {
-      alert('Veuillez entrer un commentaire.');
+      toast.error('Veuillez entrer un commentaire.', { theme: 'colored' });
       return;
     }
 
     if (!challengeId) {
-      alert('Challenge ID manquant.');
+      toast.error('Challenge ID manquant (BipBoop vous ne verrez jamais ce message :D).', {
+        theme: 'colored',
+      });
       return;
     }
     submitCommentMutation({ challengeId: Number(challengeId), content: comment });

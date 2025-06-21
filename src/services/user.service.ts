@@ -3,7 +3,7 @@ import getCsrf from "../utils/getCsrf";
 import { setIsAuthenticated } from "../utils/isAuthenthicated";
 import axiosConfig from "./axiosConfig";
 
-export async function getUserData(): Promise<{ user: IUser }> {
+export async function getUserData(): Promise<{ user: IUser , isAuthenticated: boolean}> {
     const response = await axiosConfig.get(
       `/user/me`,
       { withCredentials: true},

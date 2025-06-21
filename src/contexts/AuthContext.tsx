@@ -21,10 +21,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   });
 
   const user = data?.user ?? null;
-
+  const isAuthenticated = data && data.isAuthenticated ? data?.isAuthenticated : false;
+  console.log(data);
   const login = (userData: IUser) => {
     // Met à jour le cache React Query pour ['user']
-    queryClient.setQueryData(['user'], { user: userData });
+    queryClient.setQueryData(['user'], {
+      user: userData,
+      isAuthenthicated: data?.isAuthenticated,
+    });
   };
 
   const logout = () => {
@@ -35,7 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isLoading, refetch }}>
+    <AuthContext.Provider value={{ user, login, logout, isLoading, refetch, isAuthenticated }}>
       {children}
     </AuthContext.Provider>
   );

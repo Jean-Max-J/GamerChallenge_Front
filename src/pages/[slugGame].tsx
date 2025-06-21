@@ -5,10 +5,12 @@ import { useQuery } from '@tanstack/react-query';
 import { getGameBySlug } from '../services/games.service';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import GameGenreTag from '../components/gameGenreTag';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function DetailsGame() {
   const { slugGame } = useParams();
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
   const {
     data: game,
@@ -30,16 +32,18 @@ export default function DetailsGame() {
     <div className="flex justify-center flex-col max-sm:items-center">
       <div className="mx-20 md:flex md:flex-row">
         <aside className="flex-2/3">
-          <Button
-            onClick={() =>
-              navigate('/creer-un-defi', {
-                state: { gameName: game.name, game_id: game.id, slugGame: slugGame },
-              })
-            }
-            className="self-center w-52 text-lg"
-          >
-            Proposer un défi
-          </Button>
+          {isAuthenticated ? (
+            <Button
+              onClick={() =>
+                navigate('/creer-un-defi', {
+                  state: { gameName: game.name, game_id: game.id, slugGame: slugGame },
+                })
+              }
+              className="self-center w-52 text-lg"
+            >
+              Proposer un défi
+            </Button>
+          ) : null}
           <div
             className="lg:h-96 h-60 my-5 self-center bg-cover bg-center aspect-square rounded border-[#3cf60d] border"
             style={{ backgroundImage: `url(${game.game_cover})` }}

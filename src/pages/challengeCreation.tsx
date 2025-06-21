@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { createChallenge } from '../services/challenges.service';
+import { toast } from 'react-toastify';
 
 export default function ChallengeCreation() {
   const [formData, setFormData] = useState({
@@ -13,8 +14,6 @@ export default function ChallengeCreation() {
 
   // Ajout de GameId
   const { game_id: gameId } = location.state;
-
-  const [message, setMessage] = useState('');
 
   const descriptionRef = useRef<HTMLTextAreaElement | null>(null);
   const rulesRef = useRef<HTMLTextAreaElement | null>(null);
@@ -40,13 +39,13 @@ export default function ChallengeCreation() {
   async function handleCreate(e: React.FormEvent) {
     // Pas de rechargement de la page lors de la soumission
     e.preventDefault();
-    // On initialise le message de succès ou erreur adapté
-    setMessage('');
 
     if (!formData.title || !formData.rules || !formData.description) {
-      setMessage('Veuilez remplir tous les champs.');
+      toast.error('Veuilez remplir tous les champs.', { theme: 'colored' });
       return;
     }
+
+    // On initialise le message de succès ou erreur adapté
 
     try {
       const challengeCreation = await createChallenge({
@@ -56,13 +55,14 @@ export default function ChallengeCreation() {
         game_id: gameId,
       });
 
-      setMessage(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
+      toast.success(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`, {
+        theme: 'colored',
+      });
       // On réinitialise le form pour que l'user puisse le remplir de nouveau
       setFormData({ title: '', rules: '', description: '' });
     } catch (err: unknown) {
       if (err instanceof Error) {
-        const MessageError = err.message || 'Erreur sur la création du challenge 🫢';
-        setMessage(`🫢 ${MessageError}`);
+        toast.error('Erreur sur la création du challenge 🫢', { theme: 'colored' });
       }
     }
   }
@@ -113,7 +113,6 @@ export default function ChallengeCreation() {
           Créer le défi
         </button>
       </form>
-      {message && <p className="text-center text-white mt-7">{message}</p>}
     </div>
   );
 }

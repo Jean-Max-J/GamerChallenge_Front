@@ -71,12 +71,14 @@ export default function UserProfile() {
                       <div className="card-body">
                         <div className="flex flex-grow max-md:flex-col">
                           <div className="flex flex-grow flex-col pr-2 pb-2 mb-5 max-md:border-b border-[#3cf60d91]">
-                            <h2 className="card-title hover:underline hover:text-accent hover:cursor-pointer">
-                              <NavLink to={`/jeux/${participation.Challenge.Game.slug}`}>
-                                {participation.Challenge.Game.name}
-                              </NavLink>
-                            </h2>
-                            <p className="italic hover:underline hover:text-accent hover:cursor-pointer">
+                            <NavLink
+                              className="place-self-start text-lg text-shadow !font-heading hover:underline hover:text-accent hover:cursor-pointer"
+                              to={`/jeux/${participation.Challenge.Game.slug}`}
+                            >
+                              {participation.Challenge.Game.name}
+                            </NavLink>
+
+                            <p className="place-self-start italic hover:underline hover:text-accent hover:cursor-pointer">
                               <NavLink to={`/challenges/${participation.challenge_id}`}>
                                 {participation.Challenge.title}
                               </NavLink>

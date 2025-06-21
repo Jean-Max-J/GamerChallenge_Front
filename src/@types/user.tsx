@@ -11,6 +11,7 @@ export interface IUser {
   createdAt?: Date;
   followings: FollowProps[];
   Participations: IParticipation[];
+  isAuthenticated: boolean;
 }
 
 export interface IProfile extends IUser {
