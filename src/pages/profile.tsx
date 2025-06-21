@@ -9,22 +9,18 @@ import RunList from '../components/Home/RunList';
 export default function Profile() {
   const { user } = useAuth();
   const navigate = useNavigate();
-
-  const [profile, setProfile] = useState<IUser | undefined>(undefined);
-
+  const [profile, setProfile] = useState<IUser | null>(user);
+  console.log(profile);
   useEffect(() => {
-    // Si on est encore en train de charger le user (undefined), on attend
-    if (user === undefined) return;
-
     // Si pas d'user connecté, on redirige vers login
-    if (!user) {
+    if (!profile || profile === null) {
       navigate('/se-connecter');
       return;
     }
 
     // Sinon on met à jour le profil
     setProfile(user);
-  }, [user, navigate]);
+  }, [user, navigate, profile]);
 
   return profile ? (
     <div className="flex flex-col justify-center items-center sm:items-start gap-5 mb-7">

@@ -24,14 +24,14 @@ export default function RunList({
             title={run.Challenge.Game.name}
             slug={run.Challenge.Game.slug}
             challenge_name={run.Challenge.title}
-            challenge_id={run.Challenge.id}
+            challenge_id={run.Challenge.id.toString()}
             rating={run.VoteParticipations.length}
             rank={Math.random()}
             username={run.User.username}
-            user_avatar={run.User.avatar}
+            user_avatar={run.User.avatar ? run.User.avatar : ''}
             video_url={run.video_url}
-            game_avatar={run.Challenge.Game.game_cover}
-            created_at={run.created_at}
+            game_cover={run.Challenge.Game.game_cover}
+            created_at={run.created_at ? new Date(run.created_at) : new Date('')}
           />
         ))}
       </div>

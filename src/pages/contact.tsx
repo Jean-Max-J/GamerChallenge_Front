@@ -30,7 +30,7 @@ export default function Contact() {
     }
   };
   return (
-    <div className="font-roboto h-full flex flex-col items-center bg-primary bg-transparent">
+    <div className="font-roboto h-full flex flex-col items-center bg-transparent">
       <h1 className="font-heading text-4xl font-bold mb-7">Formulaire de contact</h1>
       <form action={handleSubmit} className="flex flex-col gap-2 p-4 text-gray-50 items-center">
         <label htmlFor="name" className="font-heading text-gray-50 text-xl">

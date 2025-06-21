@@ -9,10 +9,13 @@ import { addVote, addVoteRun } from '../services/votes.service';
 import { postComment } from '../services/comments.service';
 import { toast } from 'react-toastify';
 import type ICommentary from '../@types/commentary';
-
+import { CreateParticipation } from '../services/participation.service';
 export default function ChallengePage() {
   const { challengeId } = useParams();
   const [vote, setVote] = useState<number>(0);
+  const [participationDescription, setParticipationDescription] = useState('');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
 
@@ -21,12 +24,12 @@ export default function ChallengePage() {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ['challenge'],
+    queryKey: ['challenge', modalOpen],
     queryFn: () => getChallengeById(challengeId!),
-    //sert a tout de même verifié si slugGame existe avant de lancer la requete
-    //malgrés le non null asertion juste au dessus
     enabled: !!challengeId,
   });
+  //sert a tout de même verifié si slugGame existe avant de lancer la requete
+  //malgrés le non null asertion juste au dessus
 
   const voteMutation = useMutation({
     mutationFn: () => addVote(Number(challengeId)),
@@ -82,9 +85,63 @@ export default function ChallengePage() {
     return <QueryStatusDisplay isLoading={isLoading} error={error} />;
   }
 
+  async function submitParticipation() {
+    // Vérification des champs AVANT l'appel API
+    if (!participationDescription.trim() || !participationVideoUrl.trim()) {
+      toast.warning('Veuillez remplir la description et le lien vidéo.', { theme: 'colored' });
+      return;
+    }
+
+    // Validation de l'URL
+    const urlPattern = /^https:\/\/.+/;
+    if (!urlPattern.test(participationVideoUrl.trim())) {
+      toast.warning('Le lien vidéo doit commencer par https://', { theme: 'colored' });
+      return;
+    }
+
+    // Validation plus stricte de l'URL
+    try {
+      new URL(participationVideoUrl.trim());
+    } catch {
+      toast.warning("Le lien vidéo n'est pas une URL valide.", { theme: 'colored' });
+      return;
+    }
+
+    // Validation de l'extension de domaine
+    const domainExtensionPattern = /\.(com|fr|net|org|eu|be|uk|ca|de|it|es)($|\/)/i;
+    if (!domainExtensionPattern.test(participationVideoUrl.trim())) {
+      toast.warning('Le lien vidéo doit avoir une extension valide (.com, .fr, .net, .org, etc.)', {
+        theme: 'colored',
+      });
+      return;
+    }
+
+    try {
+      // Appel API pour créer la participation
+      const response = await CreateParticipation(
+        participationVideoUrl,
+        challengeId ? challengeId : '',
+        participationDescription,
+      );
+
+      // Vérification de la réponse
+      if (response) {
+        setModalOpen(false);
+        setParticipationDescription('');
+        setParticipationVideoUrl('');
+        toast.success('Participation envoyée avec succès !', { theme: 'colored' });
+      } else {
+        toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
+      }
+    } catch (error) {
+      console.error('Erreur lors de la soumission de la participation:', error);
+      toast.warning('Une erreur est survenue. Veuillez réessayer plus tard.', { theme: 'colored' });
+    }
+  }
+
   return challenge ? (
     <div className="flex justify-center flex-col gap-12">
-      <div className="mx-20 flex flex-col items-center ">
+      <div className="mx-20 flex flex-col items-center">
         <section className="flex-4/3">
           <div className="flex flex-col text-center mb-5">
             <h1 className="text-4xl mb-5">{challenge.title}</h1>
@@ -104,8 +161,10 @@ export default function ChallengePage() {
           </div>
           <p className="mb-5 text-center">{challenge.description}</p>
         </section>
-        <div className="max-sm:flex-col flex flex-row gap-5 mb-6">
-          <Button className="self-center w-52 text-lg mt-5">Je participe</Button>
+        <div className="flex flex-row gap-5 mb-6">
+          <Button className="self-center w-52 text-lg mt-5" onClick={() => setModalOpen(true)}>
+            Je participe
+          </Button>
           <Button
             className="self-center w-52 text-lg mt-5"
             onClick={() => {
@@ -191,6 +250,56 @@ export default function ChallengePage() {
           </button>
         </form>
       </section>
+      {modalOpen && (
+        <div
+          className="fixed inset-0 bg-[rgba(0,0,0,0.4)] flex justify-center items-center z-50"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="bg-[#e2007a] border-2 border-[#3bf60d] drop-shadow-[1px_1px_20px] drop-shadow-[#3bf60d] p-6 rounded-lg max-w-md w-full shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-2xl font-semibold mb-10">Participer au challenge</h2>
+
+            <label className="block mb-10">
+              Description :
+              <textarea
+                className="w-full border rounded p-2 mt-1 border-accent"
+                placeholder="Décrivez votre participation ici..."
+                value={participationDescription}
+                onChange={(e) => setParticipationDescription(e.target.value)}
+                rows={3}
+              />
+            </label>
+            <label className="block mb-10">
+              Lien URL de la vidéo :
+              <input
+                type="url"
+                pattern="https://.+"
+                className="w-full border rounded p-2 mt-1 border-accent"
+                placeholder="https://votre-lien-de-video.com"
+                value={participationVideoUrl}
+                onChange={(e) => setParticipationVideoUrl(e.target.value)}
+              />
+            </label>
+
+            <div className="flex justify-end gap-4">
+              <Button
+                className="btn !bg-[#1e0947]  transition-all"
+                onClick={() => setModalOpen(false)}
+              >
+                Annuler
+              </Button>
+              <Button
+                className="btn !bg-[#3cf60d]  text-black transition-all"
+                onClick={submitParticipation}
+              >
+                Soumettre
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   ) : (
     <div>Challenge non trouvé</div>

@@ -12,9 +12,9 @@ export default function CardRun({
   user_avatar,
   rank,
   video_url,
-game_cover,
+  //game_cover,
   created_at,
-}:ICardRun) {
+}: ICardRun) {
   return (
     <div className=" card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
       {/* <NavLink
@@ -36,17 +36,13 @@ game_cover,
             <p className="italic hover:underline hover:text-accent hover:cursor-pointer">
               <NavLink to={`/challenges/${challenge_id}`}>{challenge_name}</NavLink>
             </p>
-            <div className="rating">
-              {Array.from({ length: 5 }, (_, index) => (
-                <span
-                  className="text-3xl bg-transparent"
-                  key={index}
-                  style={{ color: index < (rating || 0) ? 'gold' : 'white' }}
-                >
-                  {index < (rating || 0) ? '★' : '☆'}
-                </span>
-              ))}
-            </div>
+            {rating > 0 ? (
+              <span>
+                {rating} {rating > 1 ? 'Votes' : 'Vote'}
+              </span>
+            ) : (
+              <span>Aucun vote</span>
+            )}
           </div>
 
           {username ? (
@@ -54,7 +50,7 @@ game_cover,
               <div className="flex items-center gap-2">
                 <div className="avatar">
                   <div className="ring-primary ring-offset-base-100 w-8 rounded-full ring-2">
-                    <img src={user_avatar} />
+                    {user_avatar && <img src={user_avatar} />}
                   </div>
                 </div>
                 <NavLink to={`/profile/${username}`}>{username}</NavLink>
