@@ -148,7 +148,7 @@ export default function Signup() {
         </Button>
       </form>
       <NavLink 
-        to="/se connecter"
+        to="/se-connecter"
         className="text-accent hover:underline hover:scale-110 hover:text-white italic font-black"
       >
         Déjà inscrit?
