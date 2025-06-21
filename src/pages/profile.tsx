@@ -19,6 +19,7 @@ export default function Profile() {
   const [firstname, setFirstname] = useState(profile?.firstname);
   const [username, setUsername] = useState(profile?.username);
   const [email, setEmail] = useState(profile?.email);
+  const [avatar, setAvatar] = useState(profile?.avatar);
   const [showAvatarSelector, setShowAvatarSelector] = useState(false);
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export default function Profile() {
     setFirstname(user.firstname);
     setUsername(user.username);
     setEmail(user.email);
+    setAvatar(user.avatar);
   }, [user, navigate, isLoading]);
 
   const newProfile = useMutation({
@@ -68,8 +70,8 @@ export default function Profile() {
           <div className="flex-row-reverse flex max-md:flex-col-reverse max-md:items-center">
             <img
               id="profile-avatar"
-              src={profile?.avatar}
-              alt="photo de profil"
+              src={avatar}
+              alt="avatar du profile"
               className="w-52 h-52 rounded-full border-2 border-transparent cursor-pointer hover:scale-110 hover:border-accent hover:border-2"
               onClick={() => setShowAvatarSelector((prev) => !prev)}
             />
@@ -84,7 +86,7 @@ export default function Profile() {
                   key={index}
                   onClick={() => handleAvatarChange(avatar)}
                   className={`rounded-full border-2 ${
-                    profile?.avatar === avatar ? 'border-accent' : 'border-transparent'
+                    avatar === avatar ? 'border-accent' : 'border-transparent'
                   } hover:border-green-500 transition`}
                 >
                   <img
@@ -107,7 +109,7 @@ export default function Profile() {
               const file = e.target.files?.[0];
               if (file) {
                 const imageURL = URL.createObjectURL(file);
-                setProfile({ ...profile, avatar: imageURL });
+                setAvatar(imageURL);
               }
             }}
           /> */}
@@ -130,6 +132,7 @@ export default function Profile() {
               lastname: lastname,
               username: username,
               email: email,
+              avatar: avatar,
             });
           }}
           className="flex flex-col gap-2"
