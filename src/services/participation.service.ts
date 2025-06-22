@@ -13,3 +13,16 @@ const response = await axiosConfig.post('/participation/create', {
   { headers: { 'x-csrf-token': csrfToken } });
   return response;
 };
+
+export const UpdateParticipation = async (participationVideoUrl: string, challengeId: string, participationDescription: string, participationId: number) => {
+  const csrfToken = getCsrf('csrfToken');
+const response = await axiosConfig.put('/participation/update', {
+    video_url: participationVideoUrl,
+    challenge_id: Number(challengeId), // convertit "1" → 1
+    description : participationDescription,
+    participation_id: Number(participationId),
+  },
+  { headers: { 'x-csrf-token': csrfToken } });
+  return response;
+};
+  
