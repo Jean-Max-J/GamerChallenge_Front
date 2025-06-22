@@ -21,7 +21,7 @@ export default function ChallengePage() {
   const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, refetch } = useAuth();
 
   const {
     data: challenge,
@@ -146,6 +146,8 @@ export default function ChallengePage() {
         // Vérification de la réponse
         if (response) {
           toast.success('Participation envoyée avec succès !');
+          //On refetch le user pour mettre à jour le nombre de participations
+          refetch();
         } else {
           toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
         }

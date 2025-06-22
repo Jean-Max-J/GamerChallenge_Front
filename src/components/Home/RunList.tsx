@@ -26,7 +26,6 @@ export default function RunList({
             challenge_name={run.Challenge.title}
             challenge_id={run.Challenge.id.toString()}
             rating={run.VoteParticipations.length}
-            rank={Math.random()}
             username={run.User.username}
             user_avatar={run.User.avatar ? run.User.avatar : ''}
             video_url={run.video_url}

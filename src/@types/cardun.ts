@@ -13,7 +13,6 @@ export interface ICardRun {
   rating: number;
   username: string;
   user_avatar: string;
-  rank: number;
   video_url: string;
   created_at: Date;
   Game?: IGame;

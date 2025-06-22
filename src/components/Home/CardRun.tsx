@@ -11,7 +11,6 @@ export default function CardRun({
   rating,
   username,
   user_avatar,
-  rank,
   video_url,
   created_at,
 }: ICardRun) {
@@ -46,7 +45,7 @@ export default function CardRun({
             )}
           </div>
 
-          {username ? (
+          {username && (
             <div className="flex flex-col gap-4 justify-center">
               <div className="flex items-center gap-2">
                 <div className="avatar">
@@ -71,17 +70,6 @@ export default function CardRun({
                     ? `Date de publication: ${formatDate(created_at as Date)}`
                     : 'Date de publication non disponible'}
                 </span>
-              </div>
-            </div>
-          ) :  (
-            <div className="flex flex-col gap-2 justify-center">
-              <div className="flex items-center gap-2">
-                <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>
-              </div>
-              <div className="flex items-center gap-2">
-                <NavLink to="#" className="hover:underline hover:text-accent hover:cursor-pointer">
-                  Abandonner
-                </NavLink>
               </div>
             </div>
           )}
