@@ -10,7 +10,7 @@ export default function Contact() {
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleSubmit = () => {
-    console.log(formData);
+
     setFormData({
       name: '',
       email: '',

@@ -9,7 +9,7 @@ import { addVote, addVoteRun } from '../services/votes.service';
 import { postComment } from '../services/comments.service';
 import { toast } from 'react-toastify';
 import type ICommentary from '../@types/commentary';
-import { CreateParticipation } from '../services/participation.service';
+import { CreateParticipation, UpdateParticipation } from '../services/participation.service';
 import VoteDisplay from '../ui/VotesDisplay';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -21,7 +21,7 @@ export default function ChallengePage() {
   const [participationVideoUrl, setParticipationVideoUrl] = useState('');
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   const {
     data: challenge,
@@ -111,23 +111,48 @@ export default function ChallengePage() {
       return;
     }
 
-    try {
-      // Appel API pour créer la participation
-      const response = await CreateParticipation(
-        participationVideoUrl,
-        challengeId ? challengeId : '',
-        participationDescription,
-      );
+    // Vérification si le user a déjà participé
+    const participation = challenge?.Participations.find(
+      (participation) => participation.User.id === user?.id,
+    );
 
-      // Vérification de la réponse
-      if (response) {
-        setModalOpen(false);
-        setParticipationDescription('');
-        setParticipationVideoUrl('');
-        toast.success('Participation envoyée avec succès !');
-      } else {
-        toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
+
+    try {
+      // Si le user a deja participé
+      if (participation) {
+        // Appel API pour mettre à jour la participation
+        const response = await UpdateParticipation(
+          participationVideoUrl,
+          challengeId ? challengeId : '',
+          participationDescription,
+          participation.id,
+        );
+        // Vérification de la réponse
+        if (response) {
+          toast.success('Participation mise à jour avec succès !');
+        } else {
+          toast.warning('Erreur lors de la mise à jour de la participation.', { theme: 'colored' });
+        }
       }
+      else {
+        // Si le user n'a pas participé
+        // Appel API pour créer la participation
+        const response = await CreateParticipation(
+          participationVideoUrl,
+          challengeId ? challengeId : '',
+          participationDescription,
+        );
+
+        // Vérification de la réponse
+        if (response) {
+          toast.success('Participation envoyée avec succès !');
+        } else {
+          toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
+        }
+      }
+      setModalOpen(false);
+      setParticipationDescription('');
+      setParticipationVideoUrl('');
     } catch (error) {
       console.error('Erreur lors de la soumission de la participation:', error);
       toast.warning('Une erreur est survenue. Veuillez réessayer plus tard.', { theme: 'colored' });
@@ -155,6 +180,8 @@ export default function ChallengePage() {
             </div>
           </div>
           <p className="mb-5 text-center">{challenge.description}</p>
+          {/* whitespace-pre-line permet de garder les retours de ligne */}
+          <p className="mb-5 text-left whitespace-pre-line">{challenge.rules}</p>
         </section>
         <div className="grid grid-rows-3 grid-cols-3 gap-5 mb-6">
           <Button
@@ -207,7 +234,7 @@ export default function ChallengePage() {
                       </NavLink>
                       <div className="flex flex-col items-center">
                         <button
-                          className="active:scale-120 hover:scale-150"
+                          className="active:scale-120 hover:scale-150 hover:cursor-pointer"
                           onClick={() => handleVote(player.id)}
                         >
                           👍

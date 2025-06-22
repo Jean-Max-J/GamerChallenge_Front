@@ -34,6 +34,12 @@ export default function Signup() {
       }
     }
 
+    if (formData.firstname.length < 2 || formData.lastname.length < 2 || formData.username.length < 2) {
+      toast.error('Le prénom, le nom et le pseudo doivent contenir au moins 2 caractères', {
+        theme: 'colored',
+      });
+      return;
+    }
     authSignUp(formData)
       .then(() => {
         toast.success(

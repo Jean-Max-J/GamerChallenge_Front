@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { createChallenge } from '../services/challenges.service';
 import { toast } from 'react-toastify';
-
 export default function ChallengeCreation() {
   const [formData, setFormData] = useState({
     title: '',
@@ -10,10 +9,11 @@ export default function ChallengeCreation() {
     description: '',
   });
 
+  const navigate = useNavigate();
   const location = useLocation();
 
   // Ajout de GameId
-  const { game_id: gameId } = location.state;
+  const { game_id: gameId, slugGame } = location.state;
 
   const descriptionRef = useRef<HTMLTextAreaElement | null>(null);
   const rulesRef = useRef<HTMLTextAreaElement | null>(null);
@@ -25,6 +25,7 @@ export default function ChallengeCreation() {
       [e.target.name]: e.target.value,
     });
 
+    // descriptionRef.current correspond a la reference de l'element textarea description
     if (e.target.name === 'description' && descriptionRef.current) {
       descriptionRef.current.style.height = 'auto';
       descriptionRef.current.style.height = descriptionRef.current.scrollHeight + 'px';
@@ -58,6 +59,9 @@ export default function ChallengeCreation() {
       toast.success(`Ton challenge a bien été crée 🎉: "${challengeCreation.title}"`);
       // On réinitialise le form pour que l'user puisse le remplir de nouveau
       setFormData({ title: '', rules: '', description: '' });
+
+      navigate(`/jeux/${slugGame}`);
+
     } catch (err: unknown) {
       if (err instanceof Error) {
         toast.error('Erreur sur la création du challenge 🫢', { theme: 'colored' });
