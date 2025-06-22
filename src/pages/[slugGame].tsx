@@ -35,7 +35,7 @@ export default function DetailsGame() {
             <Button
               onClick={() =>
                 navigate('/creer-un-defi', {
-                  state: { gameName: game.name, game_id: game.id },
+                  state: { slugGame: game.slug, game_id: game.id },
                 })
               }
               className="self-center w-52 text-lg"

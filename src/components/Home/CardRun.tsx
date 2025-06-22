@@ -73,16 +73,7 @@ export default function CardRun({
                 </span>
               </div>
             </div>
-          ) : rank ? (
-            <div className="flex flex-col gap-2 justify-center">
-              <div className="flex items-center gap-2">
-                <span>rank: {rank}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>
-              </div>
-            </div>
-          ) : (
+          ) :  (
             <div className="flex flex-col gap-2 justify-center">
               <div className="flex items-center gap-2">
                 <NavLink to={`${video_url}`}>Lien vers la vidéo</NavLink>

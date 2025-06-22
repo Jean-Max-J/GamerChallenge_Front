@@ -5,7 +5,7 @@ export default function Button({ children, className = '', ...props }: ButtonPro
   return (
     <button
       {...props}
-      className={`btn bg-secondary border-2 border-transparent rounded-md hover:scale-110 hover:border-accent hover:border-2 hover:cursor-pointer ${className}`}
+      className={`btn bg-secondary text-white border-2 border-transparent rounded-md hover:scale-110 hover:border-accent hover:border-2 hover:cursor-pointer ${className}`}
     >
       {children}
     </button>
