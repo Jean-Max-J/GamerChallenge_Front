@@ -16,4 +16,5 @@ export interface ICardRun {
   video_url: string;
   created_at: Date;
   Game?: IGame;
+  listTitle: string;
 }

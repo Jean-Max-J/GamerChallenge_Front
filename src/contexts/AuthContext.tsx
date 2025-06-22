@@ -17,6 +17,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     queryKey: ['user'],
     queryFn: getUserData,
     retry: false,
+    //On refetch le user quand on reçoit un focus sur la fenetre
     refetchOnWindowFocus: false,
   });
 

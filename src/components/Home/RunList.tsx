@@ -19,6 +19,7 @@ export default function RunList({
           <CardRun
             key={run.id}
             id={run.id}
+            listTitle={title}
             User={run.User}
             Challenge={run.Challenge}
             title={run.Challenge.Game.name}

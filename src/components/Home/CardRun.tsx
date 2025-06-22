@@ -2,6 +2,12 @@ import { NavLink } from 'react-router';
 import type { ICardRun } from '../../@types/cardun';
 import { formatDate } from '../../utils/formatDate';
 import { youtubeLinkToThumbnail } from '../../utils/getThumbnail';
+import Button from '../button';
+import { useMutation } from '@tanstack/react-query';
+import { DeleteParticipation } from '../../services/participation.service';
+import { toast } from 'react-toastify';
+import { useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '../../contexts/AuthContext';
 
 export default function CardRun({
   title,
@@ -13,7 +19,27 @@ export default function CardRun({
   user_avatar,
   video_url,
   created_at,
+  listTitle,
 }: ICardRun) {
+
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+
+  const deleteParticipation = useMutation({
+    mutationFn: DeleteParticipation,
+    onSuccess: () => {
+      toast.success('Participation supprimée !');
+      // mise à jour du cache pour qu'il refetch le user et les participations
+      queryClient.invalidateQueries({ queryKey: ['participations'] });
+      queryClient.invalidateQueries({ queryKey: ['user'] });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error('Erreur lors de la suppression de la participation');
+    },
+  });
+  //On trouve l'id de la participation
+  const participationId = user?.Participations.find((participation) => participation.challenge_id === Number(challenge_id))?.id;
   return (
     <div className=" card lg:card-side rounded-none shadow-none border-b-2 border-b-gray-50 pb-1">
       <NavLink
@@ -26,7 +52,6 @@ export default function CardRun({
           backgroundRepeat: 'no-repeat',
         }}
       ></NavLink>
-
       <div className="card-body">
         <div className="flex flex-grow max-sm:flex-col gap-5">
           <div className="flex flex-grow flex-col pr-2">
@@ -73,6 +98,7 @@ export default function CardRun({
               </div>
             </div>
           )}
+          {listTitle === 'Runs réalisés' && participationId ? <Button onClick={() => deleteParticipation.mutate(participationId)} className="h-5 w-5 p-0"> X </Button> : null}
         </div>
       </div>
     </div>
