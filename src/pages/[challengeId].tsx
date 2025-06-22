@@ -155,6 +155,8 @@ export default function ChallengePage() {
             </div>
           </div>
           <p className="mb-5 text-center">{challenge.description}</p>
+          {/* whitespace-pre-line permet de garder les retours de ligne */}
+          <p className="mb-5 text-left whitespace-pre-line">{challenge.rules}</p>
         </section>
         <div className="grid grid-rows-3 grid-cols-3 gap-5 mb-6">
           <Button
