@@ -30,7 +30,6 @@ export default function RunList({
             username={run.User.username}
             user_avatar={run.User.avatar ? run.User.avatar : ''}
             video_url={run.video_url}
-            game_cover={run.Challenge.Game.game_cover}
             created_at={run.created_at ? new Date(run.created_at) : new Date('')}
           />
         ))}

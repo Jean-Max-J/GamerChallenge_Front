@@ -15,7 +15,6 @@ export interface ICardRun {
   user_avatar: string;
   rank: number;
   video_url: string;
-  game_cover: string;
   created_at: Date;
   Game?: IGame;
 }

@@ -13,7 +13,6 @@ export default function CardRun({
   user_avatar,
   rank,
   video_url,
-  //game_cover,
   created_at,
 }: ICardRun) {
   return (
