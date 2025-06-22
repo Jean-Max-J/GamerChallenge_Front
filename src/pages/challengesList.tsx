@@ -25,7 +25,7 @@ const challenges = data &&  data.challenges ? data.challenges:[]
 const pages = Array.from({ length: numOfPages }, (_, index) => index + 1);
   return (
     <div className="flex flex-col w-[80%] m-auto">
-      <h1 className="text-4xl text-center mb-5">Listes des défis</h1>
+      <h1 className="text-4xl text-center mb-5">Liste des défis</h1>
       <ul className="mx-auto bg-[image:var(--tb-gradient)] p-5 flex sm:flex-row flex-col flex-wrap justify-evenly max-w-full gap-5">
         {Array.isArray(challenges) && challenges.map((challenge: IChallenge) => (
           <li key={challenge.id} className="flex flex-col gap-2 sm:w-1/2 lg:w-1/4">
