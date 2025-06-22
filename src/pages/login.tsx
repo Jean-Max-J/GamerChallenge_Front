@@ -16,8 +16,9 @@ export default function Login() {
       //on se co vers la backend
       const { user } = await authLogin({ email, password });
 
-      //ensuite on utilise celle du contexte pour mettre le login dans le local
+      //on met le user dans le contexte recupere tokens (csrf) et setup le header avec les cookies
       login(user);
+      //on refetch le user pour recuperer le user a jour
       await (refetch() as unknown as Promise<void>);
       //et on est redirect vers la page profile
       navigate('/profile');
