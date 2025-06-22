@@ -49,8 +49,8 @@ describe('Signup + Activation + Login Flow', () => {
     cy.visit('http://localhost:5173/se-connecter');
 
     // On rempli le formulaire
-    cy.get('input[name="email"]').type(email);
-    cy.get('input[name="password"]').type(password);
+    cy.get('input[name="login-email"]').type(email);
+    cy.get('input[name="login-password"]').type(password);
 
     // On soumet le formulaire
     cy.get('button[type="submit"]').click();
