@@ -234,7 +234,7 @@ export default function ChallengePage() {
                       </NavLink>
                       <div className="flex flex-col items-center">
                         <button
-                          className="active:scale-120 hover:scale-150"
+                          className="active:scale-120 hover:scale-150 hover:cursor-pointer"
                           onClick={() => handleVote(player.id)}
                         >
                           👍
