@@ -25,4 +25,5 @@ export interface INotification {
   type: string;
   content: string;
   createdAt: Date;
+  followed: { id: number; username: string };
 }
