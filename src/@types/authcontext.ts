@@ -1,4 +1,4 @@
-import type { IUser } from "./user";
+import type { IUser, INotification } from "./user";
 
 export type AuthContextType = {
   user: IUser | null;
@@ -7,4 +7,7 @@ export type AuthContextType = {
   isLoading: boolean;
   refetch: () => void;
   isAuthenticated: boolean;
+  notifications: INotification[] | null;
+  notificationsLoading: boolean;
+  refetchNotifications: () => void;
   };

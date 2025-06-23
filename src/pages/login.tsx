@@ -26,6 +26,8 @@ export default function Login() {
       console.log(e);
     }
   };
+
+
   return (
     <div className="font-roboto h-full flex flex-col items-center justify-center bg-transparent">
       <h1 className="mb-7 font-heading text-4xl font-bold">Se connecter</h1>

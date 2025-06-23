@@ -18,3 +18,12 @@ export interface IProfile extends IUser {
   age: number;
   avatar: string;
 }
+
+export interface INotification {
+  id: number;
+  following_id: number;
+  type: string;
+  content: string;
+  createdAt: Date;
+  followed: { id: number; username: string };
+}

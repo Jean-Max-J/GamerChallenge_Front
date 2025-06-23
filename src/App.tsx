@@ -25,12 +25,14 @@ import VerifyAccount from './pages/accountVerification';
 import ResetPassword from './pages/resetPassword';
 import ForgotPassword from './pages/forgotPassword';
 import Leadersboard from './pages/leadersboard';
+import { WebSocketProvider } from './contexts/websocketContext';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
 
   return (
     <AuthProvider>
+      <WebSocketProvider>
       <div className="w-full">
         <Header />
 
@@ -67,6 +69,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      </WebSocketProvider>
     </AuthProvider>
   );
 }

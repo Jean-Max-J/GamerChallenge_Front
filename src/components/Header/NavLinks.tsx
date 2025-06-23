@@ -3,6 +3,7 @@ import { useIsMobile } from '../../hooks/useIsMobile';
 import logo from '../../assets/Gamer_Challenge.png';
 import { useAuth } from '../../contexts/AuthContext';
 import SearchBar from './SearchBar';
+import NotifBox from './notifBox';
 
 const style = {
   inlineSpace:
@@ -77,7 +78,7 @@ export default function NavLinks() {
       </header>
       {!isMobile && <SearchBar />}
 
-      <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
+      <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-5`}>
         {!user && (
           <>
             <li className={style.inlineSpace}>
@@ -104,9 +105,12 @@ export default function NavLinks() {
         )}
         {user && (
           <>
+            <li className="self-center relative w-full">
+              <NotifBox />
+            </li>
             <li className="self-center">
               <NavLink
-                className={`w-full ${
+                className={`w-full text-nowrap ${
                   location.pathname === '/inscription' ? 'border-b border-[#3bf60d]' : ''
                 }`}
                 to="/profile"
