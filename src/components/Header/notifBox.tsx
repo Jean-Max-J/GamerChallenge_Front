@@ -27,7 +27,7 @@ export default function NotifBox() {
         >
           Notifications
           <span className="text-xs rounded-full flex place-self-start justify-self-end">
-            {notifications && notifications.length > 0 ? notifications.length : '1'}
+            {notifications && notifications.length > 0 ? notifications.length : ''}
           </span>
         </button>
       </label>
