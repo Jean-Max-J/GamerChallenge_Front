@@ -16,16 +16,19 @@ export default function NotifBox() {
   }, [refetchNotifications, notifications]);
   console.log(notifications);
   return (
-    <div className="w-full lg:w-1/3 max-md:mx-auto max-xl:mr-5">
+    <div className="w-full lg:w-1/3 max-md:mx-auto max-xl:mr-5 text-center">
       <label htmlFor="notifications">
         <button
-          className="sm:px-4 hover:scale-110 hover:text-[#3bf60d] rounded active:scale-95 text-[white] text-shadow-[0_0_15px_#3bf60d] drop-shadow-[0_0_15px_#3bf60d] text-center animate-glow"
+          className="sm:px-4 hover:scale-110 hover:text-[#3bf60d] rounded active:scale-95 text-[white] text-shadow-[0_0_15px_#3bf60d] drop-shadow-[0_0_15px_#3bf60d] text-center animate-glow flex flex-row "
           type="button"
           name="notifications"
           id="notifications"
           onClick={handleToggle}
         >
           Notifications
+          <span className="text-xs rounded-full flex place-self-start justify-self-end">
+            {notifications && notifications.length > 0 ? notifications.length : '1'}
+          </span>
         </button>
       </label>
       {isOpen && (
