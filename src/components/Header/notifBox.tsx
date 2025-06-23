@@ -1,6 +1,7 @@
 import type { INotification } from "../../@types/user";
 import { useAuth } from "../../contexts/AuthContext";
 import { useState, useEffect } from "react";
+import { NavLink } from "react-router";
 
 export default function NotifBox() {
     const [isOpen, setIsOpen] = useState(false);
@@ -34,7 +35,9 @@ export default function NotifBox() {
               <ul>
                 {notifications.map((notification: INotification) => (
                   <li key={notification.id} className="py-1 px-2 hover:bg-gray-100 cursor-pointer border-b border-[#3bf60d] border-size-2 !bg-secondary">
-                    {notification.content}
+                    <NavLink to={`/profile/${notification.following_id}`}>
+                      {notification.content}
+                    </NavLink>
                   </li>
                 ))}
               </ul>

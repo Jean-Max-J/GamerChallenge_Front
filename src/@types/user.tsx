@@ -21,6 +21,7 @@ export interface IProfile extends IUser {
 
 export interface INotification {
   id: number;
+  following_id: number;
   type: string;
   content: string;
   createdAt: Date;
