@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AuthContextType } from '../@types/authcontext';
 import type { IUser } from '../@types/user';
 import { getUserData } from '../services/user.service';
+import { getNotifications } from '../services/notification.service';
 import { useNavigate } from 'react-router';
 import { authLogout } from '../services/auth.service';
 
@@ -17,8 +18,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     queryKey: ['user'],
     queryFn: getUserData,
     retry: false,
-    //On refetch le user quand on reçoit un focus sur la fenetre
+    //On ne refetch pas le user quand on reçoit un focus sur la fenetre
     refetchOnWindowFocus: false,
+  });
+
+  const { data: notifications = [], isLoading: notificationsLoading, refetch: refetchNotifications } = useQuery({
+    queryKey: ['notifications', data?.user],
+    queryFn: () => getNotifications(),
+    enabled: !!data,
   });
 
   const user = data?.user ?? null;
@@ -40,7 +47,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isLoading, refetch, isAuthenticated }}>
+    <AuthContext.Provider value={{ user, login, logout, isLoading, refetch, isAuthenticated, notifications, notificationsLoading, refetchNotifications }}>
       {children}
     </AuthContext.Provider>
   );

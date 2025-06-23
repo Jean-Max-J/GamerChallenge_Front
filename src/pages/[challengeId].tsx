@@ -362,7 +362,7 @@ export default function ChallengePage() {
               </Button>
               <Button
                 className="btn !bg-[#3cf60d]  text-black transition-all"
-                onClick={() => { submitParticipation(); setModalOpen(false); }}
+                onClick={() => { submitParticipation(); }}
               >
                 Soumettre
               </Button>

@@ -18,3 +18,10 @@ export interface IProfile extends IUser {
   age: number;
   avatar: string;
 }
+
+export interface INotification {
+  id: number;
+  type: string;
+  content: string;
+  createdAt: Date;
+}
