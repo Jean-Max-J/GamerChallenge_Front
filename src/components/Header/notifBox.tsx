@@ -3,6 +3,9 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router';
 
+// ! TODO - Mettre en palce le "isRead" pour peut être changer leurs couleurs / background quand c'est le cas
+// ! TODO - Mettre en placela suppresion des notif
+
 export default function NotifBox() {
   const [isOpen, setIsOpen] = useState(false);
   const { notifications, refetchNotifications } = useAuth();

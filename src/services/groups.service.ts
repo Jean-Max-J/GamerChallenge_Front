@@ -1,4 +1,4 @@
-import type { GroupsPagination, PaginatedGroups } from '../@types/groups';
+import type { GroupMessage, Groups, GroupsPagination, PaginatedGroups } from '../@types/groups';
 import axiosConfig from './axiosConfig'; 
 
 
@@ -17,3 +17,12 @@ export async function leaveGroup(id: number): Promise<void> {
     return response.data;
 };
 
+export async function getGroupById(id: number): Promise<Groups> {
+    const response = await axiosConfig.get(`/groups/${id}`);
+    return response.data;
+};
+
+export async function getGroupMessages(groupId: number): Promise<GroupMessage[]> {
+    const response = await axiosConfig.get(`/groups/${groupId}/messages`);
+    return response.data;
+  }

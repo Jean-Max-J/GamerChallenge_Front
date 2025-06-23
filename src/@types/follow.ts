@@ -1,5 +1,5 @@
 export type FollowProps = {
-    id: number;
+    id?: number;
     username: string
 }
 

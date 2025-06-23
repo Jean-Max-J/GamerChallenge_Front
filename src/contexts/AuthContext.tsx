@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     //On ne refetch pas le user quand on reçoit un focus sur la fenetre
     refetchOnWindowFocus: false,
   });
-  console.log(data);
+
   const {
     data: notifications = [],
     isLoading: notificationsLoading,
@@ -69,6 +69,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
+//A deplacer dans un hook custom
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
   if (!context) throw new Error('useAuth must be used within an AuthProvider');

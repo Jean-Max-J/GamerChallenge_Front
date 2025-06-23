@@ -4,12 +4,13 @@ import Button from '../components/button';
 import { useState } from 'react';
 import QueryStatusDisplay from '../components/QueryStatusDisplay';
 import { useGroupMembership } from '../hooks/useGroupMembership';
+import { NavLink } from 'react-router';
 
 export default function GroupsList() {
   const [page, setPage] = useState(1);
   const pageSize = 18;
   const { data, isLoading, error } = useQuery({
-    // On utilise la clé pour refetch quand les données changent (la surtout)
+    // On utilise la clé pour refetch quand les données changent
     queryKey: ['groups', page],
     queryFn: () => getAllGroups({ limit: pageSize, offset: (page - 1) * pageSize }),
   });
@@ -33,6 +34,7 @@ export default function GroupsList() {
         {groups?.map((group) => {
           return (
             <li
+              key={group.id}
               className="
         bg-[#360591bd]
         items-center
@@ -45,7 +47,9 @@ export default function GroupsList() {
         hover:rounded-br-md hover:rounded-tl-md p-5
       "
             >
-              <h4 className="justify-self-start">{group.name}</h4>
+              <h4 className="justify-self-start hover:text-accent">
+                <NavLink to={`/groupes/${group.id}`}>{group.name}</NavLink>
+              </h4>
               <div className="border-b border-b-accent w-full justify-self-center"></div>
               <p className="justify-self-end">{group.description}</p>
               {group.id !== undefined ? (

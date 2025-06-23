@@ -2,6 +2,9 @@ import React, { createContext, useContext, useEffect, useState, useRef } from 'r
 import { useAuth } from './AuthContext';
 import { toast } from 'react-toastify';
 
+// ! TODO - Chercher pourquoi les notifs des participations ne sont plus fonctionnel
+// ! et pourquoi celui uqi envoi un message dans le chat recois des notifs a son propre nom
+
 type WebSocketContextType = {
   ws: WebSocket | null;
   ready: boolean;
@@ -10,6 +13,7 @@ type WebSocketContextType = {
 
 const WebSocketContext = createContext<WebSocketContextType | undefined>(undefined);
 
+//A deplacer dans un hook custom
 export function useWebSocket() {
   const context = useContext(WebSocketContext);
   if (context === undefined) {
@@ -33,7 +37,7 @@ export function WebSocketProvider({ children }: { children: React.ReactNode }) {
     }
 
     const connect = () => {
-      const ws = new WebSocket(`ws://localhost:3000/?user_id=${user.id}`);
+      const ws = new WebSocket(`ws://localhost:3000/ws/notifications?user_id=${user.id}`);
 
       ws.onopen = () => {
         setReady(true);
@@ -65,6 +69,8 @@ export function WebSocketProvider({ children }: { children: React.ReactNode }) {
       if (retryTimeout.current) clearTimeout(retryTimeout.current);
       if (wsInstance) wsInstance.close();
     };
+    //Je deteste disable ça, mais c'est parceque si on met WS on est bloquer dans une boucle infinie
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const sendMessage = (data: sendMessageProps) => {
