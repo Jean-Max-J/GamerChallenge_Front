@@ -19,8 +19,8 @@ export default function NavLinks() {
 
   return (
     <div
-      className={`bg-[image:var(--lr-gradient)] h-full flex ${
-        isMobile ? 'flex-col' : 'flex-row items-center px-4'
+      className={` h-full flex ${
+        isMobile ? 'flex-col' : 'bg-[image:var(--lr-gradient)] flex-row items-center px-4'
       } justify-between m-5 sm:m-0`}
     >
       <header className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'}`}>
@@ -75,8 +75,7 @@ export default function NavLinks() {
           </li>
         </ul>
       </header>
-
-      <SearchBar />
+      {!isMobile && <SearchBar />}
 
       <ul className={`flex ${isMobile ? 'flex-col' : 'flex-row items-center'} gap-3`}>
         {!user && (
