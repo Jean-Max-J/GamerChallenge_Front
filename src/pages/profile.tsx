@@ -38,7 +38,7 @@ export default function Profile() {
     setUsername(user.username);
     setEmail(user.email);
     setAvatar(user.avatar);
-  }, [user, navigate, isLoading]);
+  }, [user, navigate, isLoading, user?.Participations]);
 
   const newProfile = useMutation({
     mutationFn: updateUser,

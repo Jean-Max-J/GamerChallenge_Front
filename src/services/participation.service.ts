@@ -26,3 +26,10 @@ const response = await axiosConfig.put('/participation/update', {
   return response;
 };
   
+export const DeleteParticipation = async (participationId: number) => {
+  const csrfToken = getCsrf('csrfToken');
+const response = await axiosConfig.delete(`/participation/${participationId}`, 
+  { headers: { 'x-csrf-token': csrfToken } });
+  return response;
+};
+  
