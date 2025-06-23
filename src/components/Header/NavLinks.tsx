@@ -19,7 +19,7 @@ export default function NavLinks() {
 
   return (
     <div
-      className={` h-full flex ${
+      className={` w-full h-full flex ${
         isMobile ? 'flex-col' : 'bg-[image:var(--lr-gradient)] flex-row items-center px-4'
       } justify-between m-5 sm:m-0`}
     >
