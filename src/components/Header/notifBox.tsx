@@ -41,7 +41,10 @@ export default function NotifBox() {
                     key={notification.id}
                     className="py-1 px-2 hover:bg-gray-100 cursor-pointer border-b border-[#3bf60d] border-size-2 !bg-secondary"
                   >
-                    <NavLink to={`/profile/${notification.followed.username}`}>
+                    <NavLink
+                      className="z-1 select-none"
+                      to={`/profile/${notification.followed.username}`}
+                    >
                       {notification.content}
                     </NavLink>
                   </li>
