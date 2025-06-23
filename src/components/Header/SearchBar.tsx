@@ -5,6 +5,7 @@ import type { IUser } from '../../@types/user';
 import { NavLink } from 'react-router';
 import type { IChallenge } from '../../@types/challenge';
 import type { IGame } from '../../@types/game';
+import type { Groups } from '../../@types/groups';
 
 export default function SearchBar() {
   const [query, setQuery] = useState('');
@@ -79,6 +80,27 @@ export default function SearchBar() {
                   >
                     <li key={user.id} className="py-1 px-2 hover:bg-gray-100 cursor-pointer">
                       {user.username}
+                    </li>
+                  </NavLink>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {Array.isArray(suggestions.groups) && suggestions.groups.length > 0 && (
+            <div className="p-2 border-b border-gray-200">
+              <h4 className="font-semibold mb-1">Groupes</h4>
+              <ul>
+                {suggestions.groups.map((group: Groups) => (
+                  <NavLink
+                    onClick={() => {
+                      setQuery('');
+                      setDebouncedQuery('');
+                    }}
+                    to={`/groupes/${group.id && group.id.toString()}`}
+                  >
+                    <li key={group.id} className="py-1 px-2 hover:bg-gray-100 cursor-pointer">
+                      {group.name}
                     </li>
                   </NavLink>
                 ))}

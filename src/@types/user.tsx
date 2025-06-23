@@ -1,5 +1,6 @@
 import type { IParticipation } from './challenge';
 import type { FollowProps } from './follow';
+import type { Groups } from './groups';
 
 export interface IUser {
   id?: number;
@@ -12,6 +13,7 @@ export interface IUser {
   followings: FollowProps[];
   Participations: IParticipation[];
   isAuthenticated: boolean;
+  groups: Groups[];
 }
 
 export interface IProfile extends IUser {

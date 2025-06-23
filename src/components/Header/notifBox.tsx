@@ -14,7 +14,7 @@ export default function NotifBox() {
   useEffect(() => {
     refetchNotifications();
   }, [refetchNotifications, notifications]);
-  console.log(notifications);
+
   return (
     <div className="w-full lg:w-1/3 max-md:mx-auto max-xl:mr-5 text-center">
       <label htmlFor="notifications">

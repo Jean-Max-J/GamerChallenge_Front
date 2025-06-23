@@ -21,8 +21,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     //On ne refetch pas le user quand on reçoit un focus sur la fenetre
     refetchOnWindowFocus: false,
   });
-
-  const { data: notifications = [], isLoading: notificationsLoading, refetch: refetchNotifications } = useQuery({
+  console.log(data);
+  const {
+    data: notifications = [],
+    isLoading: notificationsLoading,
+    refetch: refetchNotifications,
+  } = useQuery({
     queryKey: ['notifications', data?.user],
     queryFn: () => getNotifications(),
     enabled: !!data,
@@ -47,7 +51,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isLoading, refetch, isAuthenticated, notifications, notificationsLoading, refetchNotifications }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        logout,
+        isLoading,
+        refetch,
+        isAuthenticated,
+        notifications,
+        notificationsLoading,
+        refetchNotifications,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

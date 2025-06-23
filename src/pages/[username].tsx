@@ -7,6 +7,7 @@ import { formatDate } from '../utils/formatDate';
 import { NavLink, useParams } from 'react-router';
 import FollowList from '../components/FollowList/FollowList';
 import { useFollow } from '../hooks/useFollow';
+import ProfileGroupsList from '../components/ProfileGroupsList';
 
 export default function UserProfile() {
   const { username } = useParams();
@@ -40,7 +41,7 @@ export default function UserProfile() {
               {isFollowing ? 'Ne plus suivre' : 'Suivre'}
             </Button>
           </section>
-          <div className="flex flex-col md:flex-row w-full m-auto gap-20 justify-center items-baseline">
+          <div className="flex flex-col md:flex-row w-full m-auto gap-20 justify-center items-baseline px-12">
             <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
               <h4 className="text-3xl !font-heading mb-5">List des suivis:</h4>
               {user.followings.length > 0 ? (
@@ -128,6 +129,20 @@ export default function UserProfile() {
                   <span>Aucune participation enregistrer </span>
                 )}
               </ul>
+            </section>
+            <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
+              {user && user.groups && user.groups.length > 0 ? (
+                <>
+                  <h4 className="mb-5 !font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+                    Liste des groupes:
+                  </h4>
+                  <ProfileGroupsList groups={user.groups} />
+                </>
+              ) : (
+                <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+                  Aucun groupe pour le moment
+                </span>
+              )}
             </section>
           </div>
         </div>

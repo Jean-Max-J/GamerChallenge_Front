@@ -26,6 +26,7 @@ import ResetPassword from './pages/resetPassword';
 import ForgotPassword from './pages/forgotPassword';
 import Leadersboard from './pages/leadersboard';
 import { WebSocketProvider } from './contexts/websocketContext';
+import GroupsList from './pages/groupsList';
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
@@ -33,42 +34,43 @@ function App() {
   return (
     <AuthProvider>
       <WebSocketProvider>
-      <div className="w-full">
-        <Header />
+        <div className="w-full">
+          <Header />
 
-        <main className="min-h-screen flex justify-around flex-col">
-          {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/se-connecter" element={<Login />} />
-            <Route path="/inscription" element={<Signup />} />
-            <Route path="/creer-un-defi" element={<ChallengeCreation />} />
-            <Route path="/verification-compte/:token" element={<VerifyAccount />} />
-            <Route path="/jeux/:slugGame" element={<DetailsGame />} />
-            <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
-            <Route path="/reinitialisation-mot-de-passe/:token" element={<ResetPassword />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/profile/:username" element={<UserProfile />} />
-            <Route path="/challenges/:challengeId" element={<ChallengePage />} />
-            <Route path="/a-propos" element={<AboutPage />} />
-            <Route path="/mentions-legales" element={<LegalNotice />} />
-            <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/challenges" element={<ChallengesList />} />
-            <Route path="*" element={<NotFound />} />
-            <Route path="/jeux" element={<GameList />} />
-            <Route path="/classement" element={<Leadersboard />} />
-          </Routes>
-          <ToastContainer
-            pauseOnFocusLoss={false}
-            draggable
-            closeOnClick
-            position="bottom-right"
-            autoClose={5000}
-          />
-        </main>
-        <Footer />
-      </div>
+          <main className="min-h-screen flex justify-around flex-col">
+            {!isLoading && <LoadingScreen onComplete={() => setIsLoading(true)} />}
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/se-connecter" element={<Login />} />
+              <Route path="/inscription" element={<Signup />} />
+              <Route path="/creer-un-defi" element={<ChallengeCreation />} />
+              <Route path="/verification-compte/:token" element={<VerifyAccount />} />
+              <Route path="/jeux/:slugGame" element={<DetailsGame />} />
+              <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
+              <Route path="/reinitialisation-mot-de-passe/:token" element={<ResetPassword />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/profile/:username" element={<UserProfile />} />
+              <Route path="/challenges/:challengeId" element={<ChallengePage />} />
+              <Route path="/a-propos" element={<AboutPage />} />
+              <Route path="/mentions-legales" element={<LegalNotice />} />
+              <Route path="/politique-de-confidentialites" element={<PrivacyPolicy />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/challenges" element={<ChallengesList />} />
+              <Route path="*" element={<NotFound />} />
+              <Route path="/jeux" element={<GameList />} />
+              <Route path="/classement" element={<Leadersboard />} />
+              <Route path="/groupes" element={<GroupsList />} />
+            </Routes>
+            <ToastContainer
+              pauseOnFocusLoss={false}
+              draggable
+              closeOnClick
+              position="bottom-right"
+              autoClose={5000}
+            />
+          </main>
+          <Footer />
+        </div>
       </WebSocketProvider>
     </AuthProvider>
   );

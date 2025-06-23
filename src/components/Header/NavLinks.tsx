@@ -74,6 +74,16 @@ export default function NavLinks() {
               Classement
             </NavLink>
           </li>
+          <li className={style.inlineSpace}>
+            <NavLink
+              className={`w-full ${
+                location.pathname === '/groupes' ? 'border-b border-[#3bf60d]' : ''
+              }`}
+              to="/groupes"
+            >
+              Groupes
+            </NavLink>
+          </li>
         </ul>
       </header>
       {!isMobile && <SearchBar />}

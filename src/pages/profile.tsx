@@ -9,6 +9,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateUser } from '../services/user.service';
 import { toast } from 'react-toastify';
 import { avatarList } from '../data/avatars';
+import ProfileGroupsList from '../components/ProfileGroupsList';
 
 export default function Profile() {
   const queryClient = useQueryClient();
@@ -222,6 +223,20 @@ export default function Profile() {
           ) : (
             <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
               Aucun follow pour le moment
+            </span>
+          )}
+        </section>
+        <section className="md:min-w-[20%] md:max-w-[40%] max-md:mx-auto">
+          {user && user.groups && user.groups.length > 0 ? (
+            <>
+              <h4 className="mb-5 !font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+                Liste des groupes:
+              </h4>
+              <ProfileGroupsList groups={user.groups} />
+            </>
+          ) : (
+            <span className="!font-heading text-gray-50 text-xl px-4 bg-[#1E0947] mt-4">
+              Aucun groupe pour le moment
             </span>
           )}
         </section>
