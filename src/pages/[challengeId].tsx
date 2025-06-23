@@ -12,6 +12,8 @@ import type ICommentary from '../@types/commentary';
 import { CreateParticipation, UpdateParticipation } from '../services/participation.service';
 import VoteDisplay from '../ui/VotesDisplay';
 import { useAuth } from '../contexts/AuthContext';
+//import { UseAlertFollowers } from '../hooks/alertFollowers';
+import { useWebSocket } from '../contexts/websocketContext';
 
 export default function ChallengePage() {
   const { challengeId } = useParams();
@@ -22,6 +24,9 @@ export default function ChallengePage() {
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
   const { isAuthenticated, user, refetch } = useAuth();
+  //UseAlertFollowers(challengeId);
+
+  const { ready, sendMessage } = useWebSocket();
 
   const {
     data: challenge,
@@ -30,10 +35,11 @@ export default function ChallengePage() {
   } = useQuery({
     queryKey: ['challenge', modalOpen],
     queryFn: () => getChallengeById(challengeId!),
+    //sert a tout de même verifié si slugGame existe avant de lancer la requete
+    //malgrés le non null asertion juste au dessus
     enabled: !!challengeId,
   });
-  //sert a tout de même verifié si slugGame existe avant de lancer la requete
-  //malgrés le non null asertion juste au dessus
+
 
   const voteMutation = useMutation({
     mutationFn: () => addVote(Number(challengeId)),
@@ -83,7 +89,11 @@ export default function ChallengePage() {
   useEffect(() => {
     if (!challenge) return;
     setVote(challenge.VoteChallenges.length);
-  }, [challenge]);
+    //On envoie un message de notification au serveur à chaque mise à jour du challenge
+    if (ready) {
+      sendMessage({ type: 'notification', challengeId: challenge.id });
+    }
+  }, [challenge, ready]);
 
   if (isLoading || error) {
     return <QueryStatusDisplay isLoading={isLoading} error={error} />;
@@ -148,6 +158,10 @@ export default function ChallengePage() {
           toast.success('Participation envoyée avec succès !');
           //On refetch le user pour mettre à jour le nombre de participations
           refetch();
+          // if (ws) {
+          //   ws.send(JSON.stringify({ type: 'participation', challengeId: challengeId }));
+          // }
+
         } else {
           toast.warning('Erreur lors de la création de la participation.', { theme: 'colored' });
         }
@@ -348,7 +362,7 @@ export default function ChallengePage() {
               </Button>
               <Button
                 className="btn !bg-[#3cf60d]  text-black transition-all"
-                onClick={submitParticipation}
+                onClick={() => { submitParticipation(); setModalOpen(false); }}
               >
                 Soumettre
               </Button>
