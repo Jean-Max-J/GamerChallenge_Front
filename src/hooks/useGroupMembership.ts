@@ -11,7 +11,7 @@ export function useGroupMembership() {
   const isMember = (groupId: number) => user && user.groups && Array.isArray(user.groups) ? user.groups.some(group => group.id === groupId) : false;
 
 
-  //On mutationne (???) pour rejoindr le groupe
+  //On mutationne (???) pour rejoindre le groupe
   const joinMutation = useMutation({
     mutationFn: (groupId: number) => joinGroup(groupId),
     onSuccess: () => {

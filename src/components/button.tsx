@@ -1,5 +1,6 @@
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
+
 //... props, ça permet de pasés tout ce qui est type, onSubmit etc ... sans avoir a les mettres un par un
 export default function Button({ children, className = '', ...props }: ButtonProps) {
   return (

@@ -11,6 +11,7 @@ import { toast } from 'react-toastify';
 import { avatarList } from '../data/avatars';
 import ProfileGroupsList from '../components/ProfileGroupsList';
 
+
 export default function Profile() {
   const queryClient = useQueryClient();
   const { user, isLoading } = useAuth();
@@ -22,6 +23,7 @@ export default function Profile() {
   const [email, setEmail] = useState(profile?.email);
   const [avatar, setAvatar] = useState(profile?.avatar);
   const [showAvatarSelector, setShowAvatarSelector] = useState(false);
+  const [isOnline, setIsOnline] = useState(false);
 
   useEffect(() => {
     if (isLoading) return;
@@ -123,6 +125,7 @@ export default function Profile() {
           >
             Enregistrer
           </Button>
+
         </div>
         <form
           id="profileForm"
@@ -171,16 +174,6 @@ export default function Profile() {
             name="profile-username"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           />
-          {/* <label htmlFor="age" className="hidden sm:block text-center">
-            Age
-          </label>
-          <input
-            type="number"
-            value={age}
-            onChange={(e) => setProfile({ ...profile, age: parseInt(e.target.value) })}
-            name="age"
-            className="input input-border no-spinner bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
-          /> */}
           <label htmlFor="profile-email" className="hidden sm:block text-center">
             Email
           </label>
@@ -192,6 +185,28 @@ export default function Profile() {
             name="profile-email"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
           />
+          <label htmlFor="profile-stream" className="hidden sm:block text-center">
+            Lien de votre stream
+            <section className='flex gap-2 flex-row-reverse'>
+              <Button
+        type="button"
+        className={`p-2 w-30 ${isOnline ? '!bg-green-500 text-white' : ''}`}
+        onClick={() => setIsOnline((prev) => !prev)}
+      >
+        {isOnline ? 'Stream en cours' : 'Passer en ligne'}
+      </Button>
+
+            <input
+            id="profil_stream" 
+            type="url"
+            // value={stream}
+            name="profile-video"
+            className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
+             />
+             
+            </section>
+            
+          </label>
           <Button type="submit" className="sm:hidden p-2 w-30 self-center mt-7 mb-7">
             Enregistrer
           </Button>
