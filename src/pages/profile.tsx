@@ -21,6 +21,7 @@ export default function Profile() {
   const [firstname, setFirstname] = useState(profile?.firstname);
   const [username, setUsername] = useState(profile?.username);
   const [email, setEmail] = useState(profile?.email);
+  const [stream, setStream] = useState(profile?.stream);
   const [avatar, setAvatar] = useState(profile?.avatar);
   const [showAvatarSelector, setShowAvatarSelector] = useState(false);
   const [isOnline, setIsOnline] = useState(false);
@@ -137,6 +138,7 @@ export default function Profile() {
               username: username,
               email: email,
               avatar: avatar,
+              stream: stream
             });
           }}
           className="flex flex-col gap-2"
@@ -199,7 +201,8 @@ export default function Profile() {
             <input
             id="profil_stream" 
             type="url"
-            // value={stream}
+            value={stream}
+            onChange={(e) => setStream(e.target.value)}
             name="profile-video"
             className="input input-border bg-white placeholder:text-gray-500 text-black border-2 border-transparent hover:border-accent hover:border-2"
              />

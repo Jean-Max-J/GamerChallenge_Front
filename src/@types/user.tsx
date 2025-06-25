@@ -9,6 +9,7 @@ export interface IUser {
   username: string;
   email: string;
   avatar?: string;
+  stream: string;
   createdAt?: Date;
   followings: FollowProps[];
   Participations: IParticipation[];
